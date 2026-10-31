@@ -316,23 +316,6 @@ Before starting, ensure you have:
 
 ---
 
-## ⚙️ Environment Configuration
-
-| Variable | Target | Purpose & Description | Default Value |
-| :--- | :---: | :--- | :--- |
-| `VITE_API_BASE_URL` | 🖥️ Frontend | Target URL for backend REST API | `http://127.0.0.1:5000` |
-| `PORT` | 🐍 Backend | Port number for Flask server | `5000` |
-| `FLASK_ENV` | 🐍 Backend | Runtime environment (`development` / `production`) | `development` |
-| `CORS_ORIGINS` | 🐍 Backend | Permitted origins for Cross-Origin requests | `http://localhost:5173,...` |
-| `CORPUS_NAME` | 🐍 Backend | Target classical literature corpus | `Tolkāppiyam` |
-| `MIN_CONFIDENCE_THRESHOLD` | 🐍 Backend | Minimum epistemic confidence required for acceptance | `0.75` (75%) |
-| `MAX_HETVABHASA_TOLERANCE` | 🐍 Backend | Maximum allowable fallacy score before rejection | `0.05` (5%) |
-| `EMBEDDING_MODEL_NAME` | 🐍 Backend | HuggingFace sentence embedding model | `paraphrase-multilingual-MiniLM-L12-v2` |
-| `OPENROUTER_API_KEY` | 🐍 Backend | API key for OpenRouter generative LLM calls | *(Optional)* |
-| `NEO4J_URI` | 🐍 Backend | Bolt connection URI for Neo4j instance | *(Optional)* |
-
----
-
 ## 📡 API Reference
 
 The backend provides clean, RESTful JSON endpoints under `/api/`:

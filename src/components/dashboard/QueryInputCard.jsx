@@ -189,7 +189,7 @@ export default function QueryInputCard() {
             type="button"
             onClick={() => runAnalyze()}
             disabled={isAnalyzing || !queryText.trim()}
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg bg-gradient-to-r from-purple-700 via-purple-600 to-indigo-700 hover:from-purple-800 hover:via-purple-700 hover:to-indigo-800 text-white font-semibold text-xs shadow-sm hover:shadow transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-purple-500/40 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg bg-linear-to-r from-purple-700 via-purple-600 to-indigo-700 hover:from-purple-800 hover:via-purple-700 hover:to-indigo-800 text-white font-semibold text-xs shadow-sm hover:shadow transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-purple-500/40 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
           >
             {isAnalyzing ? (
               <>

@@ -256,9 +256,9 @@ export default function BilingualQueryLibrarySection({ queries }) {
       )}
 
       {/* Main Header */}
-      <div className="px-5 sm:px-6 py-5 border-b border-slate-100 bg-gradient-to-r from-slate-50 via-indigo-50/20 to-purple-50/30 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="px-5 sm:px-6 py-5 border-b border-slate-100 bg-linear-to-r from-slate-50 via-indigo-50/20 to-purple-50/30 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="flex items-start gap-3.5">
-          <div className="p-2.5 rounded-xl bg-gradient-to-br from-indigo-600 to-purple-700 text-white shadow-md mt-0.5">
+          <div className="p-2.5 rounded-xl bg-linear-to-br from-indigo-600 to-purple-700 text-white shadow-md mt-0.5">
             <BookOpen className="w-5 h-5" />
           </div>
           <div>
@@ -381,7 +381,7 @@ export default function BilingualQueryLibrarySection({ queries }) {
                       setSelectedThinai(e.target.value);
                       setCurrentPage(1);
                     }}
-                    className="bg-white border border-purple-200/90 hover:border-purple-400 rounded-xl pl-3 pr-8 py-2 text-xs font-semibold text-purple-950 shadow-2xs outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 cursor-pointer appearance-none max-w-[160px] truncate transition-all"
+                    className="bg-white border border-purple-200/90 hover:border-purple-400 rounded-xl pl-3 pr-8 py-2 text-xs font-semibold text-purple-950 shadow-2xs outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 cursor-pointer appearance-none max-w-40 truncate transition-all"
                   >
                     <option value="all">All Landscapes</option>
                     {thinaiList.map((t) => (

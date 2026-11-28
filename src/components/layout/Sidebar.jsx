@@ -85,7 +85,6 @@ const ROUTE_GROUPS = [
       },
     ],
   },
-  /* Formal verification section disabled. */
 ];
 
 export default function Sidebar({ sidebarOpen, setSidebarOpen }) {

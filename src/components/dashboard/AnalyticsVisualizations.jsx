@@ -139,7 +139,7 @@ export default function AnalyticsVisualizations() {
         accent="purple"
       >
         <div className="space-y-5">
-          <div className="h-64 w-full rounded-xl border border-slate-200 bg-gradient-to-b from-slate-50 to-white px-2 py-4">
+          <div className="h-64 w-full rounded-xl border border-slate-200 bg-linear-to-b from-slate-50 to-white px-2 py-4">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
                 data={STATIC_SEARCH_COMPARISONS}

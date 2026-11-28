@@ -57,7 +57,7 @@ export default function QueryLibraryView() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto">
       {/* Top Banner / Hero Card */}
-      <div className="bg-gradient-to-br from-indigo-900 via-indigo-950 to-slate-900 text-white rounded-2xl p-6 sm:p-7 shadow-xl border border-indigo-800/60 relative overflow-hidden">
+      <div className="bg-linear-to-br from-indigo-900 via-indigo-950 to-slate-900 text-white rounded-2xl p-6 sm:p-7 shadow-xl border border-indigo-800/60 relative overflow-hidden">
         <div className="absolute right-0 top-0 translate-x-8 -translate-y-8 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute right-1/4 bottom-0 translate-y-12 w-48 h-48 bg-purple-500/10 rounded-full blur-2xl pointer-events-none" />
 
@@ -84,7 +84,7 @@ export default function QueryLibraryView() {
               size="md"
               icon={Sparkles}
               iconRight={ArrowRight}
-              className="text-xs font-bold bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-600 hover:to-indigo-600 shadow-md border-0"
+              className="text-xs font-bold bg-linear-to-r from-purple-500 to-indigo-500 hover:from-purple-600 hover:to-indigo-600 shadow-md border-0"
             >
               Go to Query Center
             </Button>

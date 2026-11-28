@@ -290,23 +290,17 @@ export const BENCHMARK_RESEARCH_PROMPTS = [
 ];
 
 export function ReasonerProvider({ children }) {
-  const [theme, setTheme] = useState(() => {
-    try { return localStorage.getItem('tolnyaya-theme') === 'dark' ? 'dark' : 'light'; }
-    catch { return 'light'; }
-  });
   const [language, setLanguage] = useState(() => {
     try { return localStorage.getItem('tolnyaya-language') === 'ta' ? 'ta' : 'en'; }
     catch { return 'en'; }
   });
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
     document.documentElement.lang = language;
     try {
-      localStorage.setItem('tolnyaya-theme', theme);
       localStorage.setItem('tolnyaya-language', language);
     } catch { /* Preferences remain active for this session. */ }
-  }, [theme, language]);
+  }, [language]);
 
   // 1. Corpus State
   const [corpus, setCorpus] = useState(CANONICAL_CORPUS);
@@ -1767,8 +1761,6 @@ export function ReasonerProvider({ children }) {
   }, [evidenceRecords.length]);
 
   const value = {
-    theme,
-    setTheme,
     language,
     setLanguage,
     // 1. Corpus

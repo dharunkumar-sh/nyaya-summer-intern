@@ -1,5 +1,6 @@
 import { Menu, X, Languages, Sun, Moon } from 'lucide-react';
 import { useReasoner } from '../../context/ReasonerContext';
+import { useTheme } from '../../context/ThemeContext';
 
 export default function Header({
   sidebarOpen,
@@ -7,7 +8,9 @@ export default function Header({
   activeCorpus = null,
 }) {
   const reasoner = useReasoner();
-  const { corpus, theme = 'light', setTheme, language = 'en', setLanguage } = reasoner || {};
+  const { corpus, language = 'en', setLanguage } = reasoner || {};
+  const { resolvedTheme, toggleTheme } = useTheme();
+  const isDark = resolvedTheme === 'dark';
   const currentCorpus = corpus || activeCorpus;
 
   return (
@@ -50,7 +53,7 @@ export default function Header({
                 </span>
               </div>
               <p className="text-[10px] sm:text-[11px] text-slate-400 font-medium tracking-wide truncate">
-                Neuro-Symbolic Reasoner for Classical Tamil Knowledge
+                Neuro-Symbolic Reasoner for Tolkāppiyam
               </p>
             </div>
           </div>
@@ -61,8 +64,24 @@ export default function Header({
           <button type="button" onClick={() => setLanguage?.(language === 'en' ? 'ta' : 'en')} aria-label={language === 'en' ? 'Switch to Tamil' : 'Switch to English'} title={language === 'en' ? 'Switch to Tamil' : 'Switch to English'} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 px-2 py-1.5 text-xs text-slate-200 hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 cursor-pointer">
             <Languages className="h-4 w-4" aria-hidden="true" /><span>{language === 'en' ? 'தமிழ்' : 'EN'}</span>
           </button>
-          <button type="button" onClick={() => setTheme?.(theme === 'light' ? 'dark' : 'light')} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`} title={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`} className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700 text-slate-200 hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 cursor-pointer">
-            {theme === 'light' ? <Moon className="h-4 w-4" aria-hidden="true" /> : <Sun className="h-4 w-4" aria-hidden="true" />}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-pressed={isDark}
+            aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+            title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+            className={`inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-offset-[#0a1020] ${
+              isDark
+                ? 'border-amber-500/50 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25 focus-visible:ring-amber-400'
+                : 'border-purple-400/50 bg-purple-500/15 text-purple-200 hover:bg-purple-500/25 focus-visible:ring-purple-400'
+            }`}
+          >
+            {isDark ? (
+              <Sun className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
+            ) : (
+              <Moon className="h-3.5 w-3.5 text-purple-300" aria-hidden="true" />
+            )}
+            <span>{isDark ? 'Light' : 'Dark'}</span>
           </button>
           {currentCorpus && (
             <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 text-xs text-slate-300">

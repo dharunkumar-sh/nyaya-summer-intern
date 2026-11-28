@@ -1,4 +1,4 @@
-import { BarChart3, Gauge, Search } from 'lucide-react';
+import { BarChart3, Gauge } from 'lucide-react';
 import {
   Bar,
   BarChart,
@@ -10,14 +10,6 @@ import {
   YAxis,
 } from 'recharts';
 import Card from '../common/Card';
-
-const chartTooltipStyle = {
-  backgroundColor: '#0f172a',
-  border: '1px solid #334155',
-  borderRadius: '10px',
-  color: '#f8fafc',
-  fontSize: '11px',
-};
 
 const STATIC_SYSTEM_METRICS = {
   neuralConfidence: 92,
@@ -109,7 +101,6 @@ export default function AnalyticsVisualizations() {
                   content={<AnalyticsTooltip />}
                   cursor={{ fill: '#f1f5f9' }}
                   formatter={(value) => [`${value}%`, 'Score']}
-                  contentStyle={chartTooltipStyle}
                 />
                 <Bar dataKey="value" name="Score" radius={[0, 6, 6, 0]} maxBarSize={24}>
                   {performanceData.map((item) => (
@@ -138,25 +129,14 @@ export default function AnalyticsVisualizations() {
               </span>
             </div>
           </div>
-          <div className="rounded-lg border border-blue-100 bg-blue-50/60 px-3 py-2.5 text-[10px] leading-4 text-slate-600">
-            <span className="font-bold text-blue-900">Benchmark parameters:</span>{' '}
-            fixed canonical corpus, 25 indexed passages, normalized percentage
-            scores, and median query latency measured over the standard benchmark set.
-          </div>
         </div>
       </Card>
 
       <Card
         title="Search Strategy Comparison"
-        subtitle="Fixed benchmark comparison across the three retrieval strategies"
+        subtitle="Retrieval relevance across the three search strategies"
         icon={BarChart3}
         accent="purple"
-        actions={
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[10px] font-semibold text-slate-500">
-            <Search className="h-3 w-3" />
-            Static benchmark
-          </span>
-        }
       >
         <div className="space-y-5">
           <div className="h-64 w-full rounded-xl border border-slate-200 bg-gradient-to-b from-slate-50 to-white px-2 py-4">
@@ -183,7 +163,6 @@ export default function AnalyticsVisualizations() {
                 <Tooltip
                   content={<AnalyticsTooltip />}
                   cursor={{ fill: '#f1f5f9' }}
-                  contentStyle={chartTooltipStyle}
                 />
                 <Bar dataKey="value" name="Relevance score" radius={[6, 6, 0, 0]} maxBarSize={64}>
                   {STATIC_SEARCH_COMPARISONS.map((search) => (
@@ -204,12 +183,6 @@ export default function AnalyticsVisualizations() {
                 <p className="mt-1 text-[10px] leading-4 text-slate-500">{search.description}</p>
               </div>
             ))}
-          </div>
-
-          <div className="rounded-lg border border-purple-100 bg-purple-50/60 px-3 py-2.5 text-[10px] leading-4 text-slate-600">
-            <span className="font-bold text-purple-900">Benchmark parameters:</span>{' '}
-            normalized relevance score (0–100%), fixed canonical corpus, top-K = 5,
-            identical query set, and equal evaluation weighting for all three strategies.
           </div>
         </div>
       </Card>

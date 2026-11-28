@@ -147,7 +147,7 @@ export default function OverviewTinaiLandscapeExplorer() {
 
   return (
     <Card
-      title="Classical Tamil Tiṇai Eco-Poetic System (ஐந்திணை நிலவியல்)"
+      title="Tolkāppiyam Tiṇai Eco-Poetic System"
       subtitle="The Tripartite Semiotic Triangulation: Mutalporuḷ (Space-Time) → Karupporuḷ (Biota) → Uripporuḷ (Affect)"
       icon={Compass}
       accent="purple"
@@ -190,9 +190,8 @@ export default function OverviewTinaiLandscapeExplorer() {
                     </span>
                   )}
 
-                  {/* Icon & Tamil Pill on Bottom of Image */}
-                  <div className="absolute bottom-1.5 left-2 right-2 flex items-center justify-between text-slate-700 text-[10px] font-semibold">
-                    <span className="truncate">{tinai.tamilName}</span>
+                  {/* Icon on Bottom of Image */}
+                  <div className="absolute bottom-1.5 right-2 flex items-center justify-end text-slate-700 text-[10px] font-semibold">
                     <IconComp className="w-3.5 h-3.5 text-slate-500 shrink-0" />
                   </div>
                 </div>
@@ -201,9 +200,6 @@ export default function OverviewTinaiLandscapeExplorer() {
                 <div className="px-0.5">
                   <div className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-purple-700 transition-colors truncate">
                     {tinai.name}
-                  </div>
-                  <div className="text-[11px] font-serif text-slate-600 truncate">
-                    {tinai.tamilName}
                   </div>
                   <div className="text-[10px] text-slate-400 truncate mt-0.5">
                     {tinai.landscape ? tinai.landscape.split("&")[0] : ""}
@@ -230,7 +226,7 @@ export default function OverviewTinaiLandscapeExplorer() {
               />
               <div className="mt-2.5 text-center">
                 <span className="inline-block text-[10px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-slate-900 text-white shadow-2xs">
-                  {activeTinai.tamilLandscape}
+                  {activeTinai.name}
                 </span>
               </div>
             </div>
@@ -240,11 +236,10 @@ export default function OverviewTinaiLandscapeExplorer() {
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
                   <h3 className="text-base sm:text-lg font-bold text-slate-900 font-serif">
-                    {activeTinai.name} ({activeTinai.tamilName}) —{" "}
-                    {activeTinai.landscape}
+                    {activeTinai.name} — {activeTinai.landscape}
                   </h3>
                   <Badge variant={activeTinai.badgeColor} size="xs">
-                    {activeTinai.tamilLandscape}
+                    {activeTinai.landscape}
                   </Badge>
                 </div>
                 <div className="flex flex-wrap items-center gap-3 mt-1.5 text-xs text-slate-600">
@@ -280,7 +275,7 @@ export default function OverviewTinaiLandscapeExplorer() {
               <div className="flex items-center justify-between">
                 <span className="font-bold text-slate-900 flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-blue-600" />
-                  1. Mutalporuḷ (முதற்பொருள்)
+                  1. Mutalporuḷ
                 </span>
                 <Badge variant="blue" size="xs">
                   Space & Time
@@ -296,7 +291,7 @@ export default function OverviewTinaiLandscapeExplorer() {
               <div className="flex items-center justify-between">
                 <span className="font-bold text-slate-900 flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-600" />
-                  2. Karupporuḷ (கருப்பொருள்)
+                  2. Karupporuḷ
                 </span>
                 <Badge variant="green" size="xs">
                   Biota & Deities
@@ -312,7 +307,7 @@ export default function OverviewTinaiLandscapeExplorer() {
               <div className="flex items-center justify-between">
                 <span className="font-bold text-slate-900 flex items-center gap-1.5">
                   <Heart className="w-3.5 h-3.5 text-rose-500" />
-                  3. Uripporuḷ (உரிப்பொருள்)
+                  3. Uripporuḷ
                 </span>
                 <Badge variant="orange" size="xs">
                   Affective Mood

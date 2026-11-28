@@ -1,6 +1,5 @@
 import {
   Sparkles,
-  Database,
   ArrowRight,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -9,16 +8,10 @@ import { useReasoner } from "../../../context/ReasonerContext";
 
 export default function OverviewHeroBanner() {
   const navigate = useNavigate();
-  const { corpus, dashboardSummary, systemStatus, isNeo4jOnline } = useReasoner();
+  const { corpus, dashboardSummary } = useReasoner();
 
   const corpusData = dashboardSummary?.corpus || corpus;
-  const dbInfo = systemStatus?.services?.database;
-  const neo4jActive = isNeo4jOnline ?? (dbInfo?.connected ?? (dashboardSummary?.system_status?.neo4j_connected ?? false));
-  const reasoningData = dashboardSummary?.reasoning_and_soundness;
-
-  const corpusName = corpusData?.name || "Tolkāppiyam";
   const totalSutras = corpusData?.total_sutras_canonical || corpusData?.totalSutras || (corpusData?.canonical_sutras ?? 1610);
-  const soundnessText = reasoningData ? `${reasoningData.soundness_rate}% Sound` : (dashboardSummary ? '100% Sound' : 'Pending Verification');
 
   return (
     <div className="relative overflow-hidden rounded-2xl bg-linear-to-br from-slate-900 via-[#111827] to-purple-950 text-white border border-slate-800 shadow-xl p-6 sm:p-8">
@@ -31,48 +24,32 @@ export default function OverviewHeroBanner() {
         <div className="max-w-3xl space-y-3">
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="greenDark" size="xs" dot>
-              Nyāya Validated ({soundnessText})
+              Nyāya Validated
             </Badge>
-            <Badge variant={neo4jActive ? "blueDark" : "slate"} size="xs">
-              {neo4jActive
-                ? `Neo4j Knowledge Graph Active (${dbInfo?.database || 'Aura'})`
-                : "In-Memory Knowledge Graph Active (Neo4j Offline)"}
+            <Badge variant="blueDark" size="xs">
+              Knowledge Graph
             </Badge>
           </div>
 
           <div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white font-serif">
-              Classical Tamil Neuro-Symbolic Epistemology
+              Tolkāppiyam Neuro-Symbolic Reasoner
             </h1>
             <p className="mt-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl">
-              Integrating{" "}
+              Combining{" "}
               <span className="text-purple-300 font-semibold">
-                Tamil-BERT cross-attention retrieval
+                Tamil-BERT semantic search
               </span>{" "}
-              with classical{" "}
+              with{" "}
               <span className="text-amber-300 font-semibold">
-                Nyāya 5-stage Pañcāvayava syllogistic inference
+                5-step logical inference
               </span>{" "}
-              and defeasible{" "}
+              and{" "}
               <span className="text-emerald-300 font-semibold">
-                Hetvābhāsa fallacy verification
+                automated fallacy checking
               </span>{" "}
-              over all {totalSutras.toLocaleString()} sūtras of Tolkāppiyam.
+              across all {totalSutras.toLocaleString()} sūtras of Tolkāppiyam.
             </p>
-          </div>
-
-          {/* Real-time Subsystem Status Pills */}
-          <div className="flex flex-wrap items-center gap-3 pt-2 text-xs">
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/80 text-slate-300">
-              <Database className="w-3.5 h-3.5 text-purple-400" />
-              <span className="text-slate-400">Corpus:</span>
-              <span className="font-semibold text-slate-100">
-                {corpusName}
-              </span>
-              <span className="text-purple-300 font-mono text-[11px]">
-                ({totalSutras.toLocaleString()} Sūtras)
-              </span>
-            </div>
           </div>
         </div>
 

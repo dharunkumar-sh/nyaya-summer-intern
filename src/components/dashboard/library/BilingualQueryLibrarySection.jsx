@@ -7,16 +7,15 @@ import {
   Check,
   Play,
   RotateCcw,
-  Download,
-  ChevronDown,
-  ChevronUp,
   LayoutGrid,
   List,
+  ChevronDown,
   Compass,
   ArrowUp,
   ChevronLeft,
   ChevronRight,
-  Info,
+  ChevronsLeft,
+  ChevronsRight,
 } from "lucide-react";
 import Badge from "../../common/Badge";
 import Button from "../../common/Button";
@@ -35,19 +34,16 @@ export default function BilingualQueryLibrarySection({ queries }) {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedTheme, setSelectedTheme] = useState("all");
   const [selectedType, setSelectedType] = useState("all");
-  const [selectedDifficulty, setSelectedDifficulty] = useState("all");
   const [selectedThinai, setSelectedThinai] = useState("all");
   const [viewMode, setViewMode] = useState("grid"); // 'grid' | 'table'
-  const [isExpanded, setIsExpanded] = useState(true);
 
   // Pagination States
   const [currentPage, setCurrentPage] = useState(1);
-  const [pageSize, setPageSize] = useState(24);
+  const pageSize = 12;
 
   // Interactivity feedback states
   const [copiedId, setCopiedId] = useState(null);
   const [toastMessage, setToastMessage] = useState(null);
-  const [expandedDetailsId, setExpandedDetailsId] = useState(null);
 
   const sectionRef = useRef(null);
   const toastTimerRef = useRef(null);
@@ -79,14 +75,14 @@ export default function BilingualQueryLibrarySection({ queries }) {
       counts[q.theme] = (counts[q.theme] || 0) + 1;
     }
     return [
-      { id: "all", label: "All Inquiries (அனைத்தும்)", count: queries.length },
-      { id: "Grammar", label: "Grammar (இலக்கணம்)", count: counts["Grammar"] || 0 },
-      { id: "Akam", label: "Akam Love (அகத்திணை)", count: counts["Akam"] || 0 },
-      { id: "Puram", label: "Puram Heroics (புறத்திணை)", count: counts["Puram"] || 0 },
-      { id: "Culture", label: "Culture & Ethics (அறம்)", count: counts["Culture"] || 0 },
-      { id: "Literature", label: "Literature (இலக்கியம்)", count: counts["Literature"] || 0 },
-      { id: "Commentary", label: "Commentary (உரை மரபு)", count: counts["Commentary"] || 0 },
-      { id: "Meta", label: "Meta & Poetics (மெய்யியல்)", count: (counts["Meta"] || 0) + (counts["Porul"] || 0) },
+      { id: "all", label: "All Inquiries", count: queries.length },
+      { id: "Grammar", label: "Grammar", count: counts["Grammar"] || 0 },
+      { id: "Akam", label: "Akam Love", count: counts["Akam"] || 0 },
+      { id: "Puram", label: "Puram Heroics", count: counts["Puram"] || 0 },
+      { id: "Culture", label: "Culture & Ethics", count: counts["Culture"] || 0 },
+      { id: "Literature", label: "Literature", count: counts["Literature"] || 0 },
+      { id: "Commentary", label: "Commentary", count: counts["Commentary"] || 0 },
+      { id: "Meta", label: "Meta & Poetics", count: (counts["Meta"] || 0) + (counts["Porul"] || 0) },
     ];
   }, [queries]);
 
@@ -117,11 +113,6 @@ export default function BilingualQueryLibrarySection({ queries }) {
         return false;
       }
 
-      // Difficulty filter
-      if (selectedDifficulty !== "all" && q.difficulty !== selectedDifficulty) {
-        return false;
-      }
-
       // Thinai filter
       if (selectedThinai !== "all" && q.thinai !== selectedThinai) {
         return false;
@@ -147,7 +138,7 @@ export default function BilingualQueryLibrarySection({ queries }) {
 
       return true;
     });
-  }, [queries, searchTerm, selectedTheme, selectedType, selectedDifficulty, selectedThinai]);
+  }, [queries, searchTerm, selectedTheme, selectedType, selectedThinai]);
 
   // Pagination calculation
   const totalPages = Math.ceil(filteredQueries.length / pageSize) || 1;
@@ -155,7 +146,7 @@ export default function BilingualQueryLibrarySection({ queries }) {
   const paginatedQueries = useMemo(() => {
     const start = (safeCurrentPage - 1) * pageSize;
     return filteredQueries.slice(start, start + pageSize);
-  }, [filteredQueries, safeCurrentPage, pageSize]);
+  }, [filteredQueries, safeCurrentPage]);
 
   // Reset pagination when filters change
   const handleThemeChange = (themeId) => {
@@ -172,7 +163,6 @@ export default function BilingualQueryLibrarySection({ queries }) {
     setSearchTerm("");
     setSelectedTheme("all");
     setSelectedType("all");
-    setSelectedDifficulty("all");
     setSelectedThinai("all");
     setCurrentPage(1);
   };
@@ -209,67 +199,6 @@ export default function BilingualQueryLibrarySection({ queries }) {
     const randomIndex = Math.floor(Math.random() * queries.length);
     const randomQ = queries[randomIndex];
     handleLoadQuery(randomQ, false);
-  };
-
-  const handleDownloadDataset = (format = "json") => {
-    if (format === "json") {
-      const blob = new Blob([JSON.stringify(queries, null, 2)], {
-        type: "application/json;charset=utf-8",
-      });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `tolkappiyam_bilingual_queries.json`;
-      link.click();
-      URL.revokeObjectURL(url);
-      showToast("Downloaded queries dataset as JSON file.");
-    } else if (format === "csv") {
-      const headers = [
-        "id",
-        "title",
-        "query",
-        "tamilQuery",
-        "category",
-        "theme",
-        "thinai",
-        "tamilConcept",
-        "englishConcept",
-        "queryType",
-        "difficulty",
-        "relation",
-        "canonicalForm",
-      ];
-      const rows = queries.map((q) =>
-        headers
-          .map((h) => {
-            const val = q[h] || "";
-            return `"${String(val).replace(/"/g, '""')}"`;
-          })
-          .join(",")
-      );
-      const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
-      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `tolkappiyam_bilingual_queries.csv`;
-      link.click();
-      URL.revokeObjectURL(url);
-      showToast("Downloaded queries dataset as CSV file.");
-    }
-  };
-
-  // Helper for difficulty badge
-  const getDifficultyBadge = (diff) => {
-    switch (diff) {
-      case "Beginner":
-        return <Badge variant="green" size="xs">Beginner</Badge>;
-      case "Intermediate":
-        return <Badge variant="blue" size="xs">Intermediate</Badge>;
-      case "Advanced":
-      default:
-        return <Badge variant="purple" size="xs">Advanced</Badge>;
-    }
   };
 
   // Helper for queryType badge
@@ -351,7 +280,7 @@ export default function BilingualQueryLibrarySection({ queries }) {
         </div>
 
         {/* Top Controls Toolbar */}
-        <div className="flex items-center gap-2 sm:gap-2.5 flex-wrap self-start lg:self-auto">
+        <div className="flex items-center gap-2 shrink-0 self-start lg:self-center">
           {/* Pick Random Query */}
           <Button
             variant="outline"
@@ -361,38 +290,8 @@ export default function BilingualQueryLibrarySection({ queries }) {
             className="text-xs font-bold text-indigo-700 border-indigo-200 bg-indigo-50/50 hover:bg-indigo-100 hover:border-indigo-300"
             title="Pick a random inquiry and load it"
           >
-            Inspire Me (ஏதேனும் ஒன்று)
+            Inspire Me
           </Button>
-
-          {/* Export Dropdown */}
-          <div className="relative group">
-            <Button
-              variant="outline"
-              size="sm"
-              icon={Download}
-              className="text-xs font-semibold text-slate-700 border-slate-200 hover:bg-slate-100"
-            >
-              Export
-            </Button>
-            <div className="hidden group-hover:block absolute right-0 mt-1 w-44 bg-white border border-slate-200 rounded-xl shadow-xl py-1.5 z-30 text-xs">
-              <button
-                type="button"
-                onClick={() => handleDownloadDataset("json")}
-                className="w-full text-left px-3.5 py-2 hover:bg-indigo-50 text-slate-700 hover:text-indigo-900 flex items-center justify-between cursor-pointer"
-              >
-                <span>Download as JSON</span>
-                <span className="text-[10px] font-mono text-slate-400">1.6 MB</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => handleDownloadDataset("csv")}
-                className="w-full text-left px-3.5 py-2 hover:bg-indigo-50 text-slate-700 hover:text-indigo-900 flex items-center justify-between cursor-pointer"
-              >
-                <span>Download as CSV</span>
-                <span className="text-[10px] font-mono text-slate-400">Sheet</span>
-              </button>
-            </div>
-          </div>
 
           {/* View Toggle */}
           <div className="flex items-center rounded-lg border border-slate-200 bg-slate-100 p-0.5">
@@ -421,21 +320,10 @@ export default function BilingualQueryLibrarySection({ queries }) {
               <List className="w-3.5 h-3.5" />
             </button>
           </div>
-
-          {/* Collapse / Expand Toggle */}
-          <button
-            type="button"
-            onClick={() => setIsExpanded(!isExpanded)}
-            className="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-600 cursor-pointer"
-            title={isExpanded ? "Collapse Section" : "Expand Section"}
-          >
-            {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-          </button>
         </div>
       </div>
 
-      {isExpanded && (
-        <div className="p-4 sm:p-6 space-y-5">
+      <div className="p-4 sm:p-6 space-y-5">
           {/* Filter & Search Bar */}
           <div className="space-y-3.5 bg-slate-50/80 p-4 rounded-xl border border-slate-200/90">
             {/* Search Input Row */}
@@ -447,7 +335,7 @@ export default function BilingualQueryLibrarySection({ queries }) {
                   value={searchTerm}
                   onChange={(e) => handleSearchChange(e.target.value)}
                   aria-label="Search research queries"
-                  placeholder="Search queries by English keyword, Tamil term (எழுத்து, திணை), sutra ID, or concept..."
+                  placeholder="Search queries by English keyword, Tamil term, sutra ID, or concept..."
                   className="w-full bg-white border border-slate-200 hover:border-slate-300 rounded-xl pl-9 pr-9 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 shadow-xs outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all font-sans"
                 />
                 {searchTerm && (
@@ -465,60 +353,50 @@ export default function BilingualQueryLibrarySection({ queries }) {
               {/* Secondary Select Dropdowns */}
               <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
                 {/* Query Type Select */}
-                <select
-                  aria-label="Query type"
-                  value={selectedType}
-                  onChange={(e) => {
-                    setSelectedType(e.target.value);
-                    setCurrentPage(1);
-                  }}
-                  className="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium text-slate-800 shadow-2xs outline-none focus:border-indigo-500 cursor-pointer"
-                >
-                  <option value="all">All Query Types</option>
-                  <option value="Why">Why / Justification</option>
-                  <option value="How">How / Process</option>
-                  <option value="What">What / Fact</option>
-                  <option value="Who">Who / Entity</option>
-                </select>
-
-                {/* Difficulty Select */}
-                <select
-                  aria-label="Difficulty"
-                  value={selectedDifficulty}
-                  onChange={(e) => {
-                    setSelectedDifficulty(e.target.value);
-                    setCurrentPage(1);
-                  }}
-                  className="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium text-slate-800 shadow-2xs outline-none focus:border-indigo-500 cursor-pointer"
-                >
-                  <option value="all">All Difficulties</option>
-                  <option value="Beginner">Beginner</option>
-                  <option value="Intermediate">Intermediate</option>
-                  <option value="Advanced">Advanced</option>
-                </select>
+                <div className="relative">
+                  <select
+                    aria-label="Query type"
+                    value={selectedType}
+                    onChange={(e) => {
+                      setSelectedType(e.target.value);
+                      setCurrentPage(1);
+                    }}
+                    className="bg-white border border-purple-200/90 hover:border-purple-400 rounded-xl pl-3 pr-8 py-2 text-xs font-semibold text-purple-950 shadow-2xs outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 cursor-pointer appearance-none transition-all"
+                  >
+                    <option value="all">All Query Types</option>
+                    <option value="Why">Why / Justification</option>
+                    <option value="How">How / Process</option>
+                    <option value="What">What / Fact</option>
+                    <option value="Who">Who / Entity</option>
+                  </select>
+                  <ChevronDown className="w-4 h-4 text-purple-500 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                </div>
 
                 {/* Landscape / Thinai Select */}
-                <select
-                  aria-label="Landscape"
-                  value={selectedThinai}
-                  onChange={(e) => {
-                    setSelectedThinai(e.target.value);
-                    setCurrentPage(1);
-                  }}
-                  className="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium text-slate-800 shadow-2xs outline-none focus:border-indigo-500 cursor-pointer max-w-[150px] truncate"
-                >
-                  <option value="all">All Landscapes (திணை)</option>
-                  {thinaiList.map((t) => (
-                    <option key={t} value={t}>
-                      {t}
-                    </option>
-                  ))}
-                </select>
+                <div className="relative">
+                  <select
+                    aria-label="Landscape"
+                    value={selectedThinai}
+                    onChange={(e) => {
+                      setSelectedThinai(e.target.value);
+                      setCurrentPage(1);
+                    }}
+                    className="bg-white border border-purple-200/90 hover:border-purple-400 rounded-xl pl-3 pr-8 py-2 text-xs font-semibold text-purple-950 shadow-2xs outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 cursor-pointer appearance-none max-w-[160px] truncate transition-all"
+                  >
+                    <option value="all">All Landscapes</option>
+                    {thinaiList.map((t) => (
+                      <option key={t} value={t}>
+                        {t}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown className="w-4 h-4 text-purple-500 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                </div>
               </div>
             </div>
 
             {/* Category / Theme Horizontal Filter Tabs */}
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-thin">
+            <div className="flex flex-wrap items-center gap-1.5">
               {themeList.map((item) => {
                 const isActive = selectedTheme === item.id;
                 return (
@@ -565,7 +443,6 @@ export default function BilingualQueryLibrarySection({ queries }) {
               {(searchTerm ||
                 selectedTheme !== "all" ||
                 selectedType !== "all" ||
-                selectedDifficulty !== "all" ||
                 selectedThinai !== "all") && (
                 <button
                   type="button"
@@ -600,7 +477,6 @@ export default function BilingualQueryLibrarySection({ queries }) {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {paginatedQueries.map((q) => {
                 const isCopied = copiedId === q.id;
-                const isExpandedDetails = expandedDetailsId === q.id;
 
                 return (
                   <div
@@ -619,7 +495,6 @@ export default function BilingualQueryLibrarySection({ queries }) {
                           </span>
                         </div>
                         <div className="flex items-center gap-1">
-                          {getDifficultyBadge(q.difficulty)}
                           {getQueryTypeBadge(q.queryType)}
                         </div>
                       </div>
@@ -629,17 +504,10 @@ export default function BilingualQueryLibrarySection({ queries }) {
                         <span>{q.title}</span>
                       </h3>
 
-                      {/* Primary Mixed Tamil + English Query */}
+                      {/* Primary Query */}
                       <p className="mt-2 text-xs sm:text-sm font-semibold text-slate-800 leading-snug font-serif group-hover:text-indigo-950 transition-colors">
                         {q.query}
                       </p>
-
-                      {/* Classical Tamil formulation */}
-                      {q.tamilQuery && (
-                        <p className="tamil-font text-[11px] text-slate-500 italic mt-1.5 border-l-2 border-indigo-300 pl-2 leading-relaxed">
-                          {q.tamilQuery}
-                        </p>
-                      )}
 
                       {/* Concept mapping tag */}
                       <div className="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-500 font-mono">
@@ -650,64 +518,28 @@ export default function BilingualQueryLibrarySection({ queries }) {
                           Depth: {q.depth || 2}
                         </span>
                       </div>
-
-                      {/* Expandable Details Drawer */}
-                      {isExpandedDetails && (
-                        <div className="mt-2.5 p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-[11px] space-y-1.5 animate-in fade-in duration-150">
-                          <div>
-                            <span className="font-bold text-slate-700">Canonical: </span>
-                            <span className="font-mono text-slate-600">{q.canonicalForm}</span>
-                          </div>
-                          <div>
-                            <span className="font-bold text-slate-700">Epistemic Note: </span>
-                            <span className="text-slate-600">{q.description}</span>
-                          </div>
-                          {q.keywords && (
-                            <div className="flex items-center gap-1 flex-wrap pt-1">
-                              <span className="font-bold text-slate-700">Keywords:</span>
-                              {q.keywords.map((k) => (
-                                <span
-                                  key={k}
-                                  className="text-[9px] bg-white border border-slate-200 px-1 py-0.5 rounded text-slate-600"
-                                >
-                                  {k}
-                                </span>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      )}
                     </div>
 
                     {/* Bottom Action Controls */}
                     <div className="mt-3.5 pt-2.5 border-t border-slate-100 flex items-center justify-between gap-1.5">
-                      <div className="flex items-center gap-1">
-                        {/* Copy Query Button */}
-                        <button
-                          type="button"
-                          onClick={() => handleCopyQuery(q)}
-                          className="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-600 hover:text-slate-900 cursor-pointer transition-colors"
-                          title="Copy query text"
-                        >
-                          {isCopied ? (
-                            <Check className="w-3.5 h-3.5 text-emerald-600" />
-                          ) : (
+                      <button
+                        type="button"
+                        onClick={() => handleCopyQuery(q)}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 shadow-2xs cursor-pointer transition-all"
+                        title="Copy query text"
+                      >
+                        {isCopied ? (
+                          <>
+                            <Check className="w-3.5 h-3.5" />
+                            <span>Copied</span>
+                          </>
+                        ) : (
+                          <>
                             <Copy className="w-3.5 h-3.5" />
-                          )}
-                        </button>
-
-                        {/* Details Toggle */}
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setExpandedDetailsId(isExpandedDetails ? null : q.id)
-                          }
-                          className="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-600 hover:text-slate-900 cursor-pointer transition-colors"
-                          title="View canonical details"
-                        >
-                          <Info className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
+                            <span>Copy</span>
+                          </>
+                        )}
+                      </button>
 
                       <div className="flex items-center gap-1.5">
                         {/* Load in Query Center */}
@@ -741,15 +573,14 @@ export default function BilingualQueryLibrarySection({ queries }) {
 
           {/* TABLE VIEW */}
           {viewMode === "table" && filteredQueries.length > 0 && (
-            <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+            <div className="overflow-x-hidden rounded-xl border border-slate-200 bg-white">
               <table className="w-full text-left text-xs">
                 <thead className="bg-slate-50 border-b border-slate-200 text-slate-700 font-bold uppercase tracking-wider text-[10px]">
                   <tr>
                     <th className="px-3.5 py-3">ID</th>
                     <th className="px-3.5 py-3">Theme & Concept</th>
-                    <th className="px-3.5 py-3">Bilingual Research Inquiry (தமிழ் & English)</th>
+                    <th className="px-3.5 py-3">Research Inquiry</th>
                     <th className="px-3.5 py-3">Type</th>
-                    <th className="px-3.5 py-3">Difficulty</th>
                     <th className="px-3.5 py-3 text-right">Actions</th>
                   </tr>
                 </thead>
@@ -780,9 +611,6 @@ export default function BilingualQueryLibrarySection({ queries }) {
                         </td>
                         <td className="px-3.5 py-3 whitespace-nowrap">
                           {getQueryTypeBadge(q.queryType)}
-                        </td>
-                        <td className="px-3.5 py-3 whitespace-nowrap">
-                          {getDifficultyBadge(q.difficulty)}
                         </td>
                         <td className="px-3.5 py-3 text-right whitespace-nowrap">
                           <div className="flex items-center justify-end gap-1.5">
@@ -825,24 +653,8 @@ export default function BilingualQueryLibrarySection({ queries }) {
           {/* Pagination Toolbar */}
           {filteredQueries.length > 0 && (
             <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-slate-200">
-              {/* Page size selector */}
-              <div className="flex items-center gap-2 text-xs text-slate-600">
-                <span>Per page:</span>
-                <select
-                  aria-label="Queries per page"
-                  value={pageSize}
-                  onChange={(e) => {
-                    setPageSize(Number(e.target.value));
-                    setCurrentPage(1);
-                  }}
-                  className="bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs font-semibold text-slate-800 outline-none focus:border-indigo-500 cursor-pointer"
-                >
-                  <option value={12}>12</option>
-                  <option value={24}>24</option>
-                  <option value={48}>48</option>
-                  <option value={96}>96</option>
-                </select>
-                <span className="text-slate-400">|</span>
+              {/* Page indicator */}
+              <div className="text-xs text-slate-600">
                 <span>
                   Page <strong>{safeCurrentPage}</strong> of <strong>{totalPages}</strong>
                 </span>
@@ -852,26 +664,38 @@ export default function BilingualQueryLibrarySection({ queries }) {
               <div className="flex items-center gap-1">
                 <button
                   type="button"
-                  onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
+                  onClick={() => setCurrentPage(1)}
                   disabled={safeCurrentPage <= 1}
-                  className="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer inline-flex items-center gap-1"
+                  aria-label="First page"
+                  title="First page"
+                  className="p-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer inline-flex items-center justify-center"
                 >
-                  <ChevronLeft className="w-3.5 h-3.5" />
-                  <span>Prev</span>
+                  <ChevronsLeft className="w-3.5 h-3.5" />
                 </button>
 
-                {/* Numbered Jump Buttons */}
+                <button
+                  type="button"
+                  onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
+                  disabled={safeCurrentPage <= 1}
+                  aria-label="Previous page"
+                  title="Previous page"
+                  className="p-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer inline-flex items-center justify-center"
+                >
+                  <ChevronLeft className="w-3.5 h-3.5" />
+                </button>
+
+                {/* Numbered Jump Buttons (4 pages max) */}
                 <div className="flex items-center gap-1 px-1">
-                  {Array.from({ length: Math.min(totalPages, 7) }, (_, idx) => {
+                  {Array.from({ length: Math.min(totalPages, 4) }, (_, idx) => {
                     let pageNum;
-                    if (totalPages <= 7) {
+                    if (totalPages <= 4) {
                       pageNum = idx + 1;
-                    } else if (safeCurrentPage <= 4) {
+                    } else if (safeCurrentPage <= 2) {
                       pageNum = idx + 1;
-                    } else if (safeCurrentPage >= totalPages - 3) {
-                      pageNum = totalPages - 6 + idx;
+                    } else if (safeCurrentPage >= totalPages - 1) {
+                      pageNum = totalPages - 3 + idx;
                     } else {
-                      pageNum = safeCurrentPage - 3 + idx;
+                      pageNum = safeCurrentPage - 1 + idx;
                     }
 
                     const isCurrent = pageNum === safeCurrentPage;
@@ -896,16 +720,27 @@ export default function BilingualQueryLibrarySection({ queries }) {
                   type="button"
                   onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))}
                   disabled={safeCurrentPage >= totalPages}
-                  className="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer inline-flex items-center gap-1"
+                  aria-label="Next page"
+                  title="Next page"
+                  className="p-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer inline-flex items-center justify-center"
                 >
-                  <span>Next</span>
                   <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setCurrentPage(totalPages)}
+                  disabled={safeCurrentPage >= totalPages}
+                  aria-label="Last page"
+                  title="Last page"
+                  className="p-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer inline-flex items-center justify-center"
+                >
+                  <ChevronsRight className="w-3.5 h-3.5" />
                 </button>
               </div>
             </div>
           )}
-        </div>
-      )}
+      </div>
     </section>
   );
 }

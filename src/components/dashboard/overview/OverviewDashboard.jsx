@@ -17,10 +17,10 @@ export default function OverviewDashboard() {
       {/* 3. Specialized Research Workspace Quick Navigation Hub */}
       <OverviewModulesQuickNav />
 
-      {/* 4. Classical Tamil Tiṇai Eco-Poetic Triad Explorer (Mutal, Karu, Uri) */}
+      {/* 4. Tolkāppiyam Tiṇai Eco-Poetic System */}
       <OverviewTinaiLandscapeExplorer />
 
-      {/* 5. Epistemic Instruments (4 Pramāṇas in Tolkāppiyam Epistemology) */}
+      {/* 5. Nyāya Pramāṇa Epistemic Instruments */}
       <OverviewPramanaMatrix />
 
       {/* 6. Formal verification has been disabled for the dashboard. */}

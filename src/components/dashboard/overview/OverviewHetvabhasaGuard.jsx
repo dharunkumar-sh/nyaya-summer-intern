@@ -167,7 +167,7 @@ export default function OverviewHetvabhasaGuard() {
 
   return (
     <Card
-      title="Hetvābhāsa Defeasible Logic Fallacy Guard (ஏதுவாபாச ஆய்வு)"
+      title="Hetvābhāsa Defeasible Logic Fallacy Guard"
       subtitle="Strict Formal Verification Against the 5 Classical Fallacious Grounds of Indian Epistemology"
       icon={ShieldCheck}
       accent="green"

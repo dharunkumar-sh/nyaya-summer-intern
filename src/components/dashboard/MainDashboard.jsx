@@ -3,7 +3,6 @@ import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import {
   Cpu,
   BarChart3,
-  Sparkles,
 } from 'lucide-react';
 import WorkspaceBoundary from '../layout/WorkspaceBoundary';
 import Card from '../common/Card';
@@ -13,7 +12,6 @@ import ReasoningTracePipeline from './ReasoningTracePipeline';
 import BottomSectionCards from './BottomSectionCards';
 import PancavayavaCard from './PancavayavaCard';
 import KnowledgeGraphCard from './KnowledgeGraphCard';
-import EpistemicMetricsCard from './EpistemicMetricsCard';
 import { useReasoner } from '../../context/ReasonerContext';
 import OverviewDashboard from './overview/OverviewDashboard';
 
@@ -24,22 +22,6 @@ const QueryLibraryView = lazy(() => import('./library/QueryLibraryView'));
 function QueryCenterView({ selectedEvidenceId, setSelectedEvidenceId }) {
   return (
     <div className="space-y-6 max-w-7xl mx-auto">
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white p-3.5 rounded-xl border border-slate-200/80 shadow-2xs">
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-purple-50 border border-purple-200 flex items-center justify-center text-purple-600 shadow-2xs">
-            <Sparkles className="w-4 h-4" />
-          </div>
-          <div>
-            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900 flex items-center gap-2">
-              Query Center
-            </h2>
-            <p className="text-[11px] text-slate-500">
-              Interactive Inquiry Workspace: Formulate queries, inspect retrieved canonical evidence, and review epistemic justifications.
-            </p>
-          </div>
-        </div>
-      </div>
-
       <section aria-label="Query and Search Section">
         <QueryInputCard />
       </section>
@@ -75,7 +57,7 @@ export default function MainDashboard() {
   } = useReasoner();
 
   return (
-    <main className="flex-1 min-w-0 bg-[#f8fafc] min-h-[calc(100vh-4rem)] lg:ml-80 pt-6 pb-16 px-4 sm:px-6 lg:px-8 xl:px-10 transition-all">
+    <main className="flex-1 min-w-0 bg-[#f8fafc] dark:bg-[#0b1120] min-h-[calc(100vh-4rem)] lg:ml-80 pt-6 pb-16 px-4 sm:px-6 lg:px-8 xl:px-10 transition-colors duration-200">
       <div className="max-w-[1600px] mx-auto w-full space-y-6">
 
         {isAnalyzing && (
@@ -163,7 +145,6 @@ export default function MainDashboard() {
               path="/analytics"
               element={
                 <div className="space-y-6">
-                  <EpistemicMetricsCard currentQuery={currentQuery} />
                   <AnalyticsVisualizations />
                   <Card
                     title="Tolkāppiyam Epistemic Benchmark & Latency Analytics"

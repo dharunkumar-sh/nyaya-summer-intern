@@ -3183,7 +3183,7 @@ export default function KnowledgeGraphViewer({
       {/* D3 Canvas Container */}
       <div
         ref={containerRef}
-        className="relative flex-1 min-h-[360px] sm:min-h-[420px] bg-[#fbfcfe] overflow-hidden select-none"
+        className="relative flex-1 min-h-[360px] sm:min-h-[420px] bg-[#fbfcfe] dark:bg-[#0f172a] overflow-hidden select-none"
       >
         {/* Sleek Loading Overlay during Active Query Processing */}
         {(contextIsAnalyzing || contextIsLoadingGraph) && (

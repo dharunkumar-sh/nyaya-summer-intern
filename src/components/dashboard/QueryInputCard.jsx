@@ -93,7 +93,7 @@ export default function QueryInputCard() {
           </div>
         </div>
 
-        {/* Action Controls: Examples Dropdown */}
+        {/* Action Controls: Examples Dropdown & Analyze Button */}
         <div className="flex items-center gap-2 max-[380px]:self-end">
           {/* Examples Button with Dropdown */}
           <div className="relative" ref={dropdownRef}>
@@ -183,6 +183,46 @@ export default function QueryInputCard() {
               </div>
             )}
           </div>
+
+          {/* Analyze Button */}
+          <button
+            type="button"
+            onClick={() => runAnalyze()}
+            disabled={isAnalyzing || !queryText.trim()}
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg bg-gradient-to-r from-purple-700 via-purple-600 to-indigo-700 hover:from-purple-800 hover:via-purple-700 hover:to-indigo-800 text-white font-semibold text-xs shadow-sm hover:shadow transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-purple-500/40 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
+          >
+            {isAnalyzing ? (
+              <>
+                <svg
+                  className="animate-spin h-3.5 w-3.5 text-white"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <circle
+                    className="opacity-25"
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    strokeWidth="4"
+                  />
+                  <path
+                    className="opacity-75"
+                    fill="currentColor"
+                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                  />
+                </svg>
+                <span>{currentWorkflowStage.name}...</span>
+              </>
+            ) : (
+              <>
+                <Sparkles className="w-3.5 h-3.5 text-purple-200" />
+                <span>Analyze</span>
+                <ArrowRight className="w-3.5 h-3.5 text-purple-200" />
+              </>
+            )}
+          </button>
         </div>
       </div>
 
@@ -344,10 +384,7 @@ export default function QueryInputCard() {
         <div className="relative">
           <div className="flex items-center justify-between mb-1.5">
             <label htmlFor="research-query" className="text-xs font-semibold text-slate-700 uppercase tracking-wider flex items-center gap-1.5 flex-wrap">
-              <span>{language === "ta" ? "தமிழ் ஆராய்ச்சி கேள்வி" : "English Research Question"}</span>
-              <span className="text-[11px] text-purple-700 font-serif font-normal">
-                (தமிழ் அல்லது ஆங்கில வினா)
-              </span>
+              <span>{language === "ta" ? "தமிழ் ஆராய்ச்சி கேள்வி" : "Research Question"}</span>
             </label>
           </div>
 
@@ -358,7 +395,7 @@ export default function QueryInputCard() {
               value={queryText}
               onChange={(e) => setQueryText(e.target.value)}
               onKeyDown={handleKeyDown}
-              placeholder="Enter question in Classical Tamil or English (e.g., 'How does the primary ground (Mutalporuḷ) in Kuṟiñci govern emotional union?' or 'குறிஞ்சி நிலத்தின் முதற்பொருள், கருப்பொருள், உரிப்பொருள் தொடர்பு எவ்வாறு அக ஒழுக்கத்தை உணர்த்துகிறது?')..."
+              placeholder="Enter your research question in English or Tamil (e.g., 'How does Mutalporuḷ in Kuṟiñci govern emotional union?')..."
               className="w-full bg-slate-50/70 border border-slate-200 rounded-xl p-3.5 text-sm sm:text-base text-slate-900 placeholder:text-slate-400 leading-relaxed font-serif shadow-inner outline-none focus:bg-white focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all resize-none"
             />
           </div>
@@ -422,25 +459,25 @@ export default function QueryInputCard() {
                     value="Why / Justification"
                     className="bg-white text-slate-800 py-1 font-medium"
                   >
-                    Why / Justification (ஏது / காரணம்)
+                    Why / Justification
                   </option>
                   <option
                     value="What / Fact"
                     className="bg-white text-slate-800 py-1 font-medium"
                   >
-                    What / Fact (பொருள் / உண்மை)
+                    What / Fact
                   </option>
                   <option
                     value="How / Process"
                     className="bg-white text-slate-800 py-1 font-medium"
                   >
-                    How / Process (செய்கை / முறைமை)
+                    How / Process
                   </option>
                   <option
                     value="Who / Entity"
                     className="bg-white text-slate-800 py-1 font-medium"
                   >
-                    Who / Entity (பாத்திரம் / மாந்தர்)
+                    Who / Entity
                   </option>
                 </select>
                 <ChevronDown className="w-4 h-4 text-purple-500 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -493,62 +530,6 @@ export default function QueryInputCard() {
                 <ChevronDown className="w-4 h-4 text-purple-500 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* Action Button & Execution Bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-slate-100">
-          <div className="flex items-center gap-2 text-xs text-slate-500 flex-wrap">
-            <span className="w-2 h-2 rounded-full bg-emerald-500" />
-            <span>Target:</span>
-            <span className="font-semibold text-purple-900 bg-purple-50 px-2 py-0.5 rounded border border-purple-200">
-              {corpus.name} ({corpus.formattedCount})
-            </span>
-            <span className="font-mono text-[11px] text-purple-700 bg-purple-100/60 px-2 py-0.5 rounded border border-purple-200/80">
-              {searchMode.toUpperCase()}
-            </span>
-          </div>
-
-          <div className="flex items-center gap-2 w-full sm:w-auto">
-            {/* Prominent Purple Analyze Button */}
-            <button
-              type="button"
-              onClick={() => runAnalyze()}
-              disabled={isAnalyzing || !queryText.trim()}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-xl bg-gradient-to-r from-purple-700 via-purple-600 to-indigo-700 hover:from-purple-800 hover:via-purple-700 hover:to-indigo-800 text-white font-semibold text-sm shadow-md hover:shadow-lg transition-all duration-200 focus:outline-none focus:ring-3 focus:ring-purple-500/30 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
-            >
-              {isAnalyzing ? (
-                <>
-                  <svg
-                    className="animate-spin h-4 w-4 text-white"
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                  >
-                    <circle
-                      className="opacity-25"
-                      cx="12"
-                      cy="12"
-                      r="10"
-                      stroke="currentColor"
-                      strokeWidth="4"
-                    />
-                    <path
-                      className="opacity-75"
-                      fill="currentColor"
-                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                    />
-                  </svg>
-                  <span>{currentWorkflowStage.name}...</span>
-                </>
-              ) : (
-                <>
-                  <Sparkles className="w-4 h-4 text-purple-200" />
-                  <span>Analyze</span>
-                  <ArrowRight className="w-4 h-4 text-purple-200" />
-                </>
-              )}
-            </button>
           </div>
         </div>
       </div>

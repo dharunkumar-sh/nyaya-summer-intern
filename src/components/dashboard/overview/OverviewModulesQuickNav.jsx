@@ -130,12 +130,12 @@ export default function OverviewModulesQuickNav() {
 
   return (
     <Card
-      title="Research Workspace Modules (ஆய்வு அரங்கங்கள்)"
+      title="Research Workspace Modules"
       subtitle="Direct Access into All Specialized Workspaces of the Neuro-Symbolic Reasoner"
       icon={Sparkles}
       accent="purple"
     >
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
         {modules.map((mod) => {
           const IconComp = mod.icon;
 
@@ -144,14 +144,18 @@ export default function OverviewModulesQuickNav() {
               key={mod.id}
               type="button"
               onClick={() => navigate(mod.path)}
-              className="p-4 rounded-xl bg-white border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-purple-300 transition-all text-left flex flex-col justify-between group cursor-pointer"
+              className="p-3 rounded-xl bg-white border border-slate-200/90 shadow-2xs hover:shadow-sm hover:border-purple-300 transition-all text-left flex items-start gap-3 group cursor-pointer"
             >
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-2.5">
-                  <div className={`p-2 rounded-xl ${mod.iconBg} transition-transform group-hover:scale-105`}>
-                    <IconComp className="w-4 h-4" />
-                  </div>
-                  <div className="flex items-center gap-1">
+              <div className={`p-2 rounded-lg shrink-0 ${mod.iconBg} transition-transform group-hover:scale-105`}>
+                <IconComp className="w-4 h-4" />
+              </div>
+
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between gap-1.5">
+                  <h4 className="font-bold text-xs sm:text-sm text-slate-900 leading-tight truncate group-hover:text-purple-700 transition-colors">
+                    {mod.title}
+                  </h4>
+                  <div className="flex items-center gap-1 shrink-0">
                     <Badge variant={mod.badgeVariant} size="xs">
                       {mod.badge}
                     </Badge>
@@ -159,20 +163,9 @@ export default function OverviewModulesQuickNav() {
                   </div>
                 </div>
 
-                <h4 className="font-bold text-xs sm:text-sm text-slate-900 leading-tight group-hover:text-purple-700 transition-colors">
-                  {mod.title}
-                </h4>
-                <div className="text-[11px] text-slate-500 font-serif mt-0.5">
-                  {mod.tamilTitle}
-                </div>
-                <p className="text-xs text-slate-600 mt-1.5 leading-snug line-clamp-2">
+                <p className="text-xs text-slate-600 mt-1 leading-snug line-clamp-1">
                   {mod.description}
                 </p>
-              </div>
-
-              <div className="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-purple-700 group-hover:translate-x-0.5 transition-transform">
-                <span>Enter Workspace</span>
-                <span>→</span>
               </div>
             </button>
           );

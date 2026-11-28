@@ -240,9 +240,6 @@ export default function EpistemicMetricsCard({ currentQuery: propQuery }) {
             <span className="text-xs font-bold text-slate-800">
               Supporting Epistemic Factors (6 Dynamic Dimensions)
             </span>
-            <span className="text-[10px] text-slate-500 font-serif">
-              (சான்றாதாரக் காரணிகள்)
-            </span>
           </div>
           <button
             type="button"

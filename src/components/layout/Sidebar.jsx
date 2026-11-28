@@ -224,10 +224,10 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
                               </span>
 
                               <div className="min-w-0">
-                                <span className="text-xs tracking-tight block truncate leading-snug">
+                                <span className="text-[13px] font-medium tracking-tight block truncate leading-snug">
                                   {route.label}
                                 </span>
-                                <span className="text-[10px] text-slate-400 font-serif block truncate">
+                                <span className="text-[10px] text-slate-400 font-serif block truncate mt-0.5">
                                   {route.tamilLabel}
                                 </span>
                               </div>

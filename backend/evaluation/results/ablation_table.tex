@@ -1,0 +1,20 @@
+\begin{table}[!htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.4}
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X r r r r r@{}}
+\toprule
+\textbf{Variant} & \textbf{R@10} & \textbf{nDCG@10} & \textbf{Faith.} & \textbf{Hall.} & \textbf{Corr.\ (mean)} \\
+\midrule
+Full framework & 1.0000 & 0.8861 & 0.9783 & 0.0217 & 0.9480 \\
+No graph & 1.0000 & 0.8874 & 0.9783 & 0.0217 & 0.9480 \\
+No adaptivity & 1.0000 & 0.8861 & 0.9783 & 0.0217 & 0.9480 \\
+No Nyāya & 1.0000 & 0.8874 & 0.9783 & 0.0217 & 0.6500 \\
+No validation & 1.0000 & 0.8861 & 0.9783 & 0.0217 & 0.5000 \\
+\bottomrule
+\end{tabularx}
+\caption{Ablation results on the test set}
+\label{tab:ablation}
+\end{table}
+

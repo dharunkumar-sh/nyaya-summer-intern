@@ -23,6 +23,7 @@ export default function QueryInputCard() {
   const navigate = useNavigate();
   const {
     queryText,
+    language = "en",
     setQueryText,
     queryType,
     setQueryType,
@@ -73,7 +74,7 @@ export default function QueryInputCard() {
   return (
     <div className="bg-white rounded-2xl border border-slate-200 shadow-xs border-t-4 border-t-purple-600 transition-all overflow-visible h-full flex flex-col justify-between">
       {/* Header bar */}
-      <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-slate-100 bg-slate-50/50">
+      <div className="flex items-center justify-between max-[380px]:flex-col max-[380px]:items-start max-[380px]:gap-3 px-5 sm:px-6 py-4 border-b border-slate-100 bg-slate-50/50">
         <div className="flex items-center gap-3">
           <div className="p-2 rounded-xl bg-purple-100 text-purple-700 border border-purple-200/70 shadow-2xs">
             <Sparkles className="w-4 h-4" />
@@ -93,7 +94,7 @@ export default function QueryInputCard() {
         </div>
 
         {/* Action Controls: Examples Dropdown */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 max-[380px]:self-end">
           {/* Examples Button with Dropdown */}
           <div className="relative" ref={dropdownRef}>
             <Button
@@ -109,7 +110,7 @@ export default function QueryInputCard() {
 
             {/* Examples Dropdown Menu */}
             {examplesOpen && (
-              <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white/95 backdrop-blur-md border border-purple-200/90 shadow-2xl p-2.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+              <div className="absolute right-0 mt-2 w-80 max-w-[calc(100vw-4.75rem)] sm:w-96 rounded-2xl bg-white/95 backdrop-blur-md border border-purple-200/90 shadow-2xl p-2.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
                 <div className="flex items-center justify-between px-2.5 py-1.5 border-b border-purple-100 bg-purple-50/50 rounded-xl mb-1.5">
                   <span className="text-[11px] font-bold text-purple-900 uppercase tracking-wider flex items-center gap-1.5">
                     <BookOpen className="w-3.5 h-3.5 text-purple-600" />
@@ -117,6 +118,7 @@ export default function QueryInputCard() {
                   </span>
                   <button
                     type="button"
+                    aria-label="Close examples"
                     onClick={() => setExamplesOpen(false)}
                     className="text-purple-400 hover:text-purple-700 p-1 rounded-md cursor-pointer"
                   >
@@ -273,7 +275,7 @@ export default function QueryInputCard() {
                 <div className="pt-1">
                   <button
                     type="button"
-                    onClick={runAnalyze}
+                    onClick={() => runAnalyze()}
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-700 hover:text-rose-900 underline cursor-pointer"
                   >
                     <RefreshCw className="w-3 h-3" />
@@ -318,7 +320,7 @@ export default function QueryInputCard() {
                 <div className="pt-1">
                   <button
                     type="button"
-                    onClick={runAnalyze}
+                    onClick={() => runAnalyze()}
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-red-700 hover:text-red-900 underline cursor-pointer"
                   >
                     <RefreshCw className="w-3 h-3" />
@@ -341,8 +343,8 @@ export default function QueryInputCard() {
         {/* Large Tamil Text Area */}
         <div className="relative">
           <div className="flex items-center justify-between mb-1.5">
-            <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider flex items-center gap-1.5 flex-wrap">
-              <span>Classical Tamil or English Research Question</span>
+            <label htmlFor="research-query" className="text-xs font-semibold text-slate-700 uppercase tracking-wider flex items-center gap-1.5 flex-wrap">
+              <span>{language === "ta" ? "தமிழ் ஆராய்ச்சி கேள்வி" : "English Research Question"}</span>
               <span className="text-[11px] text-purple-700 font-serif font-normal">
                 (தமிழ் அல்லது ஆங்கில வினா)
               </span>
@@ -351,6 +353,7 @@ export default function QueryInputCard() {
 
           <div className="relative">
             <textarea
+              id="research-query"
               rows={4}
               value={queryText}
               onChange={(e) => setQueryText(e.target.value)}
@@ -510,7 +513,7 @@ export default function QueryInputCard() {
             {/* Prominent Purple Analyze Button */}
             <button
               type="button"
-              onClick={runAnalyze}
+              onClick={() => runAnalyze()}
               disabled={isAnalyzing || !queryText.trim()}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-xl bg-gradient-to-r from-purple-700 via-purple-600 to-indigo-700 hover:from-purple-800 hover:via-purple-700 hover:to-indigo-800 text-white font-semibold text-sm shadow-md hover:shadow-lg transition-all duration-200 focus:outline-none focus:ring-3 focus:ring-purple-500/30 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
             >

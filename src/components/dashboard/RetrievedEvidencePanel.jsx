@@ -12,7 +12,6 @@ import {
   Languages,
 } from "lucide-react";
 import Badge from "../common/Badge";
-import Button from "../common/Button";
 import { useReasoner } from "../../context/ReasonerContext";
 import { formatSourceCitation } from "../../services/languageService";
 
@@ -28,7 +27,6 @@ export default function RetrievedEvidencePanel({ gridLayout = false }) {
     isAnalyzing,
     queryStatus,
     insufficientEvidence,
-    loadBenchmarkEvidence,
     topK,
     searchMode,
   } = useReasoner();
@@ -115,7 +113,7 @@ export default function RetrievedEvidencePanel({ gridLayout = false }) {
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="text-xs sm:text-sm font-bold text-slate-900 tracking-tight flex items-center gap-2 truncate">
+              <h2 className="text-xs sm:text-sm font-bold text-slate-900 tracking-tight flex items-center gap-2 sm:truncate">
                 <span>RETRIEVED CANONICAL EVIDENCE (PRIMARY SOURCES)</span>
               </h2>
               <Badge variant="purple" size="xs">

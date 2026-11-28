@@ -27,7 +27,7 @@ export default defineConfig({
   reporter: "html",
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
-    baseURL: "https://nyaya-summer-intern.vercel.app",
+    baseURL: process.env.PLAYWRIGHT_BASE_URL || "https://nyaya-summer-intern.vercel.app",
     trace: "on-first-retry",
     screenshot: "only-on-failure",
     video: "retain-on-failure",

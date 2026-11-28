@@ -1,13 +1,59 @@
+import { useEffect, useState } from 'react';
 import {
   Library,
   Sparkles,
   ArrowRight,
   Cpu,
 } from "lucide-react";
-import Badge from "../common/Badge";
-import Button from "../common/Button";
+import Badge from "../../common/Badge";
+import Button from "../../common/Button";
 import { Link } from "react-router-dom";
 import BilingualQueryLibrarySection from "./BilingualQueryLibrarySection";
+
+/** @typedef {typeof import("../../../../public/data/canonical_1000_queries.json")} QueryDataset */
+/** @type {Promise<QueryDataset> | undefined} */
+let datasetRequest;
+
+function loadQueries() {
+  if (!datasetRequest) {
+    datasetRequest = fetch(import.meta.env.BASE_URL + 'data/canonical_1000_queries.json')
+      .then(async response => {
+        if (!response.ok) throw new Error('Query library unavailable');
+        const queries = await response.json();
+        if (!Array.isArray(queries)) throw new Error('Invalid query library');
+        return queries;
+      })
+      .catch(error => {
+        datasetRequest = undefined;
+        throw error;
+      });
+  }
+  return datasetRequest;
+}
+
+function QueryLibraryContent() {
+  const [queries, setQueries] = useState(/** @type {QueryDataset | null} */ (null));
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    loadQueries().then(
+      data => { if (active) setQueries(data); },
+      () => { if (active) setFailed(true); },
+    );
+    return () => { active = false; };
+  }, [attempt]);
+
+  if (failed) return (
+    <div role="alert" className="p-4 text-sm">
+      Could not load the query library.{' '}
+      <button className="underline" onClick={() => { setFailed(false); setAttempt(n => n + 1); }}>Retry</button>
+    </div>
+  );
+  if (!queries) return <p role="status">Loading research queries…</p>;
+  return <BilingualQueryLibrarySection queries={queries} />;
+}
 
 export default function QueryLibraryView() {
   return (
@@ -70,27 +116,25 @@ export default function QueryLibraryView() {
           </div>
 
           <div className="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0 self-start lg:self-auto">
-            <Link to="/query-center">
-              <Button
-                variant="primary"
-                size="md"
-                icon={Sparkles}
-                iconRight={ArrowRight}
-                className="w-full text-xs font-bold bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-600 hover:to-indigo-600 shadow-md border-0"
-              >
-                Go to Query Center
-              </Button>
-            </Link>
-            <Link to="/reasoning">
-              <Button
-                variant="outline"
-                size="md"
-                icon={Cpu}
-                className="w-full text-xs font-semibold text-slate-200 border-indigo-700/60 bg-indigo-950/40 hover:bg-indigo-900/60"
-              >
-                Reasoning Trace
-              </Button>
-            </Link>
+            <Button
+              to="/query-center"
+              variant="primary"
+              size="md"
+              icon={Sparkles}
+              iconRight={ArrowRight}
+              className="w-full text-xs font-bold bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-600 hover:to-indigo-600 shadow-md border-0"
+            >
+              Go to Query Center
+            </Button>
+            <Button
+              to="/reasoning"
+              variant="outline"
+              size="md"
+              icon={Cpu}
+              className="w-full text-xs font-semibold text-slate-200 border-indigo-700/60 bg-indigo-950/40 hover:bg-indigo-900/60"
+            >
+              Reasoning Trace
+            </Button>
           </div>
         </div>
 
@@ -135,7 +179,7 @@ export default function QueryLibraryView() {
       </div>
 
       {/* Main Queries Library Section with Filter and Pagination */}
-      <BilingualQueryLibrarySection />
+      <QueryLibraryContent />
     </div>
   );
 }

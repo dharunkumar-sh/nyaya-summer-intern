@@ -1,0 +1,34 @@
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.4}
+\setlength{\tabcolsep}{8pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X r@{}}
+\toprule
+\textbf{Element} & \textbf{Count (sample)} \\
+\midrule
+Passage nodes (sūtras) & 6 \\
+Section nodes & 5 \\
+Concept nodes & 5 \\
+Entity nodes & 6 \\
+Rule nodes & 0 \\
+Event nodes & 1 \\
+Evidence nodes (Sangam verses) & 0 \\
+\midrule
+\texttt{CONTAINS\_PASSAGE} edges & 6 \\
+\texttt{HAS\_PASSAGE} edges & 6 \\
+\texttt{CONTAINS\_SECTION} edges & 5 \\
+\texttt{HAS\_SECTION} edges & 5 \\
+\texttt{CONTAINS\_WORK} edges & 1 \\
+\texttt{HAS\_WORK} edges & 1 \\
+\texttt{EXPOSES\_CONCEPT} edges & 1 \\
+\midrule
+Average node degree (sample subgraph) & 3.57 \\
+Provenance coverage (nodes with \texttt{source}) & 25 of 25 sample nodes (100\%) \\
+Provenance coverage (nodes with \texttt{src\_id}) & 0 of 25 sample nodes (0\%) \\
+\bottomrule
+\end{tabularx}
+\caption{Statistics of the Hierarchical Knowledge Graph, verified against the 25-node Neo4j instance export.}
+\label{tab:kgstats}
+\end{table}
+

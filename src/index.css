@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" source("./");
 
 @layer base {
   :root {
@@ -97,23 +97,18 @@
 /* Smooth transitions for D3 node-centered focus mode */
 .kg-node,
 .kg-node-label,
-.kg-edge,
-.kg-edge-label-group,
-.kg-link,
-.kg-link-label {
+.kg-edge-label-group {
   transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
               filter 0.4s ease;
 }
 
-.node-main-shape,
-.kg-node-shape {
+.node-main-shape {
   transition: stroke 0.38s ease,
               stroke-width 0.38s ease,
               filter 0.38s ease;
 }
 
-.kg-edge,
-.kg-link {
+.kg-edge {
   transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
               stroke 0.38s ease,
               stroke-width 0.38s ease;
@@ -121,7 +116,48 @@
 
 .node-selection-ring,
 .node-neighbor-ring,
-.kg-node-selection-ring,
 .node-selection-halo {
   transition: opacity 0.38s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .d3-active-link-dash, .node-selection-halo, .animate-spin, .animate-pulse {
+    animation: none;
+  }
+}
+
+
+:root[data-theme="dark"] body {
+  background-color: #0f172a;
+  color: #e2e8f0;
+}
+
+:root[data-theme="dark"] [class~="bg-white"],
+:root[data-theme="dark"] [class~="bg-slate-50"],
+:root[data-theme="dark"] [class~="bg-slate-50/70"],
+:root[data-theme="dark"] [class~="bg-slate-100"] {
+  background-color: #1e293b !important;
+}
+
+:root[data-theme="dark"] [class~="text-slate-900"],
+:root[data-theme="dark"] [class~="text-slate-800"],
+:root[data-theme="dark"] [class~="text-slate-700"] {
+  color: #e2e8f0 !important;
+}
+
+:root[data-theme="dark"] [class~="text-slate-600"],
+:root[data-theme="dark"] [class~="text-slate-500"] {
+  color: #94a3b8 !important;
+}
+
+:root[data-theme="dark"] [class~="border-slate-100"],
+:root[data-theme="dark"] [class~="border-slate-200"],
+:root[data-theme="dark"] [class~="border-slate-300"] {
+  border-color: #334155 !important;
+}
+
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select {
+  color-scheme: dark;
 }

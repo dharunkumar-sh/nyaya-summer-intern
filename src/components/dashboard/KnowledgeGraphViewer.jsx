@@ -9,25 +9,18 @@ import {
   Network,
   X,
   Layers,
-  Info,
   ArrowRight,
   RefreshCw,
   RotateCcw,
   Compass,
   AlertTriangle,
-  Search,
   Filter,
   ChevronDown,
   GitBranch,
   Sparkles,
-  Activity,
-  Eye,
   Share2,
   Zap,
   BookOpen,
-  ChevronRight,
-  CheckCircle2,
-  FileText,
 } from "lucide-react";
 import { useReasoner } from "../../context/ReasonerContext";
 import { graphApi } from "../../services/apiClient";
@@ -236,7 +229,6 @@ export default function KnowledgeGraphViewer({
   const contextIsLoadingGraph = context?.isLoadingGraph;
   const contextIsMutatingGraph = context?.isMutatingGraph;
   const contextMutationError = context?.mutationError;
-  const contextMutateKnowledgeGraph = context?.mutateKnowledgeGraph;
 
   // Backend state for consuming Flask Neo4j graph API
   const [backendData, setBackendData] = useState(null);
@@ -244,21 +236,14 @@ export default function KnowledgeGraphViewer({
   const [backendError, setBackendError] = useState(null);
   const [backendSource, setBackendSource] = useState(null);
   const [focusedCenterId, setFocusedCenterId] = useState(null);
-  const [isDiagnosticsOpen, setIsDiagnosticsOpen] = useState(false);
 
   // Dynamic Neo4j Node Selection & Multi-Hop Traversal State
-  const [isExpandingNode, setIsExpandingNode] = useState(false);
-  const [nodeConnectedData, setNodeConnectedData] = useState(null);
   const [dynamicallyExpandedData, setDynamicallyExpandedData] = useState({
     nodes: [],
     edges: [],
   });
-  const [expansionFeedback, setExpansionFeedback] = useState(null);
-  const [isNodeInspectorOpen, setIsNodeInspectorOpen] = useState(true);
-  const [expansionDepth, setExpansionDepth] = useState(2);
-  const [expansionDirection, setExpansionDirection] = useState("both");
-  const [expansionExcludedTypes, setExpansionExcludedTypes] = useState([]);
-  const [expansionActiveTab, setExpansionActiveTab] = useState("details");
+  const focusOnNeighborhoodRef = useRef(null);
+  const graphDataRef = useRef({ nodes: [], edges: [] });
   const expandSelectedNodeRef = useRef(null);
 
   // Active selected ID & category filter (only track explicit graph/proof selections, never background evidence loading)
@@ -299,14 +284,7 @@ export default function KnowledgeGraphViewer({
     selectSynchronizedItem,
   ]);
 
-  const showAllTimerRef = useRef(null);
   const [isSimulating, setIsSimulating] = useState(false);
-
-  useEffect(() => {
-    return () => {
-      if (showAllTimerRef.current) clearTimeout(showAllTimerRef.current);
-    };
-  }, []);
 
   // Component State
   const [selectedEdgeData, setSelectedEdgeData] = useState(null);
@@ -328,7 +306,6 @@ export default function KnowledgeGraphViewer({
     useState("ALL");
   const [selectedSourceFilter, setSelectedSourceFilter] = useState("ALL");
   const [selectedHierarchyLevel, setSelectedHierarchyLevel] = useState("ALL");
-  const [popoverPos, setPopoverPos] = useState(null);
 
   // Multi-hop depth state (1 to 5 hops, or "ALL")
   const contextDepth = context?.depth;
@@ -344,37 +321,6 @@ export default function KnowledgeGraphViewer({
       }
     },
     [contextSetDepth],
-  );
-
-  // Compute boundary-clamped position ensuring popover appears adjacent to clicked coordinates without clipping
-  const calculateClampedPos = useCallback(
-    (clickX, clickY, estimatedWidth = 380, estimatedHeight = 320) => {
-      const container = containerRef.current;
-      const containerW = container?.clientWidth || 800;
-      const containerH = container?.clientHeight || 600;
-
-      const actualWidth = Math.min(estimatedWidth, containerW - 24);
-      const actualHeight = Math.min(estimatedHeight, containerH - 24);
-
-      let left = clickX + 16;
-      if (left + actualWidth > containerW - 12) {
-        left = clickX - actualWidth - 16;
-      }
-      left = Math.max(12, Math.min(left, containerW - actualWidth - 12));
-
-      let top = clickY - 20;
-      if (top + actualHeight > containerH - 12) {
-        top = clickY - actualHeight + 20;
-      }
-      top = Math.max(12, Math.min(top, containerH - actualHeight - 12));
-
-      return {
-        left: Math.round(left),
-        top: Math.round(top),
-        width: Math.round(actualWidth),
-      };
-    },
-    [],
   );
 
   // Function to consume Flask backend graph API (Neo4j Aura or in-memory fallback)
@@ -401,25 +347,19 @@ export default function KnowledgeGraphViewer({
       setIsLoadingBackend(true);
       setBackendError(null);
       const hops = customHops !== null ? customHops : hopDepth;
-      const timer = setTimeout(() => controller.abort(), 8000);
       try {
         let json;
         const currentQuery = contextQueryString.trim();
         // If an active user query exists and no specific center node is pinned, retrieve the query-aware subgraph
         if (currentQuery && !centerId) {
-          try {
-            json = await graphApi.queryGraph({
-              query: currentQuery,
-              hops: typeof hops === "number" ? hops : 2,
-              limit: 250,
-              signal: controller.signal,
-              timeoutMs: 8000,
-            });
-          } catch (subgraphErr) {
-            console.warn("Query-aware graph fetch error:", subgraphErr);
-            json = null;
-          }
-        } else if (centerId) {
+          json = await graphApi.queryGraph({
+            query: currentQuery,
+            hops: typeof hops === "number" ? hops : 2,
+            limit: 250,
+            signal: controller.signal,
+            timeoutMs: 8000,
+          });
+        } else {
           json = await graphApi.getElements({
             centerId,
             hops: typeof hops === "number" ? hops : 2,
@@ -429,8 +369,8 @@ export default function KnowledgeGraphViewer({
             timeoutMs: 6000,
           });
         }
-        clearTimeout(timer);
-        if (json.success && json.data) {
+        if (controller.signal.aborted) return;
+        if (json?.success && json.data) {
           setBackendData(json.data);
           const src =
             json.data.source ||
@@ -438,11 +378,10 @@ export default function KnowledgeGraphViewer({
           setBackendSource(src);
           setFocusedCenterId(centerId);
         } else {
-          throw new Error(json.message || "Failed to retrieve graph data");
+          throw new Error(json?.message || "Failed to retrieve graph data");
         }
       } catch (err) {
         if (err.name === "AbortError") return;
-        clearTimeout(timer);
         console.warn(
           "Flask backend graph fetch warning (falling back to context cache):",
           err.message,
@@ -450,7 +389,7 @@ export default function KnowledgeGraphViewer({
         setBackendError(err.message);
         setBackendSource("cached");
       } finally {
-        setIsLoadingBackend(false);
+        if (fetchAbortRef.current === controller) setIsLoadingBackend(false);
       }
     },
     [
@@ -467,6 +406,7 @@ export default function KnowledgeGraphViewer({
     return () => {
       if (fetchAbortRef.current) {
         fetchAbortRef.current.abort();
+        fetchAbortRef.current = null;
       }
     };
   }, []);
@@ -482,11 +422,11 @@ export default function KnowledgeGraphViewer({
       lastNodesRef.current = contextGraphNodes;
       setSelectedEdgeData(null);
       setClickedNodeData(null);
-      setPopoverPos(null);
+
       setFocusedCenterId(null);
       setDynamicallyExpandedData({ nodes: [], edges: [] });
-      setNodeConnectedData(null);
-      setExpansionFeedback(null);
+
+
       if (setSelectedNodeIdRef.current) {
         setSelectedNodeIdRef.current(null);
       }
@@ -507,19 +447,7 @@ export default function KnowledgeGraphViewer({
       const targetId = extractNodeId(nodeObj) || nodeObj.id || nodeObj.name;
       if (!targetId) return;
 
-      setIsExpandingNode(true);
-      const hops = options.hops !== undefined ? options.hops : expansionDepth;
-      const direction =
-        options.direction !== undefined
-          ? options.direction
-          : expansionDirection;
-      const excludedTypes =
-        options.excludedTypes !== undefined
-          ? options.excludedTypes
-          : expansionExcludedTypes;
-      const allowedTypes =
-        options.allowedTypes !== undefined ? options.allowedTypes : null;
-
+      const { hops = 2, direction = "both", excludedTypes = [], allowedTypes = null } = options;
       try {
         const res = await graphApi.getNodeConnected(targetId, {
           hops,
@@ -531,20 +459,7 @@ export default function KnowledgeGraphViewer({
         });
 
         if (res && res.success && res.data) {
-          const {
-            selected_node,
-            connected_nodes,
-            relationships,
-            paths,
-            metadata,
-          } = res.data;
-          setNodeConnectedData({
-            selected_node,
-            connected_nodes: connected_nodes || [],
-            relationships: relationships || [],
-            paths: paths || [],
-            metadata: metadata || {},
-          });
+          const { connected_nodes, relationships } = res.data;
 
           // Identify existing nodes across current graph simulation
           const currentNodes = graphDataRef.current.nodes || [];
@@ -707,15 +622,6 @@ export default function KnowledgeGraphViewer({
               return { nodes: mergedNodes, edges: mergedEdges };
             });
 
-            setExpansionFeedback({
-              nodeId: targetId,
-              nodeName: selected_node?.name || selected_node?.label || targetId,
-              addedNodes: positionedNewNodes.length,
-              addedEdges: uniqueNewEdges.length,
-              totalConnected: (connected_nodes || []).length,
-              hops,
-            });
-
             // Gently reheat D3 simulation to smoothly position new neighbors
             if (simulationRef.current) {
               simulationRef.current.alpha(0.35).restart();
@@ -727,16 +633,6 @@ export default function KnowledgeGraphViewer({
                 focusOnNeighborhoodRef.current(targetId, 85, 650);
               }, 120);
             }
-          } else {
-            setExpansionFeedback({
-              nodeId: targetId,
-              nodeName: selected_node?.name || selected_node?.label || targetId,
-              addedNodes: 0,
-              addedEdges: 0,
-              totalConnected: (connected_nodes || []).length,
-              hops,
-              alreadyInGraph: true,
-            });
           }
         }
       } catch (err) {
@@ -744,11 +640,9 @@ export default function KnowledgeGraphViewer({
           `Neo4j node multi-hop expansion failed for ${targetId}:`,
           err,
         );
-      } finally {
-        setIsExpandingNode(false);
       }
     },
-    [expansionDepth, expansionDirection, expansionExcludedTypes],
+    [],
   );
 
   useEffect(() => {
@@ -1158,20 +1052,6 @@ export default function KnowledgeGraphViewer({
     filteredLinks.length,
   ]);
 
-  // Selected node computation
-  const selectedNode = useMemo(() => {
-    const targetId = activeSelectedId || clickedNodeData?.id;
-    if (!targetId) return null;
-    return (
-      filteredNodes.find((n) => String(n.id) === String(targetId)) ||
-      clickedNodeData
-    );
-  }, [filteredNodes, activeSelectedId, clickedNodeData]);
-
-
-
-  // Ref tracking current simulation elements
-  const graphDataRef = useRef({ nodes: [], edges: [] });
   const transformRef = useRef(d3.zoomIdentity);
 
   // Fit View helper
@@ -1236,11 +1116,11 @@ export default function KnowledgeGraphViewer({
     }
     setClickedNodeData(null);
     setSelectedEdgeData(null);
-    setPopoverPos(null);
+
     setFocusedCenterId(null);
     setDynamicallyExpandedData({ nodes: [], edges: [] });
-    setNodeConnectedData(null);
-    setExpansionFeedback(null);
+
+
     fitView(55, 450);
   }, [fitView]);
 
@@ -1266,14 +1146,6 @@ export default function KnowledgeGraphViewer({
         .call(zoomBehaviorRef.current.scaleBy, 0.8);
     }
   }, []);
-
-  const handleFit = useCallback(() => {
-    fitView(55, 400);
-  }, [fitView]);
-
-  // Node-Centered Focus Mode State
-  const [isFocusMode, setIsFocusMode] = useState(true);
-  const focusOnNeighborhoodRef = useRef(null);
 
   // Automatically calculate selected node's neighborhood from Neo4j result and visually focus the graph
   const focusOnNeighborhood = useCallback(
@@ -1405,32 +1277,6 @@ export default function KnowledgeGraphViewer({
     if (setActiveCategoryFilter) setActiveCategoryFilter(null);
     setHopDepth("ALL");
   }, [setActiveCategoryFilter, setHopDepth]);
-
-  const handleShowAll = useCallback(() => {
-    setSearchText("");
-    setSelectedEntityType("ALL");
-    setSelectedRelationshipType("ALL");
-    setSelectedSourceFilter("ALL");
-    setSelectedHierarchyLevel("ALL");
-    if (setActiveCategoryFilter) setActiveCategoryFilter(null);
-    setHopDepth("ALL");
-    setClickedNodeData(null);
-    setSelectedEdgeData(null);
-    if (setSelectedNodeId) setSelectedNodeId(null);
-    setFocusedCenterId(null);
-    prevPositionsRef.current.clear();
-    if (simulationRef.current) {
-      simulationRef.current.nodes().forEach((n) => {
-        n.fx = null;
-        n.fy = null;
-      });
-      simulationRef.current.alpha(0.8).restart();
-    }
-    if (showAllTimerRef.current) clearTimeout(showAllTimerRef.current);
-    showAllTimerRef.current = setTimeout(() => {
-      fitView(55, 350);
-    }, 60);
-  }, [setActiveCategoryFilter, setSelectedNodeId, fitView, setHopDepth]);
 
   // Primary D3 Simulation & Rendering Lifecycle (Production Optimized)
   useEffect(() => {
@@ -2382,10 +2228,6 @@ export default function KnowledgeGraphViewer({
       setFocusedCenterId(clickedId);
       setClickedNodeData(d);
 
-      const rect = container.getBoundingClientRect();
-      const clickX = event.clientX - rect.left;
-      const clickY = event.clientY - rect.top;
-      setPopoverPos(calculateClampedPos(clickX, clickY, 380, 320));
 
       // Node-Centered Focus Mode: visually focus and frame the selected node's neighborhood
       if (focusOnNeighborhoodRef.current) {
@@ -2432,10 +2274,6 @@ export default function KnowledgeGraphViewer({
       if (setSelectedNodeIdRef.current) setSelectedNodeIdRef.current(null);
       setClickedNodeData(null);
 
-      const rect = container.getBoundingClientRect();
-      const clickX = event.clientX - rect.left;
-      const clickY = event.clientY - rect.top;
-      setPopoverPos(calculateClampedPos(clickX, clickY, 368, 260));
 
       setSelectedEdgeData({
         id: d.id,
@@ -2598,7 +2436,6 @@ export default function KnowledgeGraphViewer({
     filteredNodes,
     filteredLinks,
     currentLayout,
-    calculateClampedPos,
     fitView,
     activeSelectedId,
     focusedCenterId,
@@ -3006,7 +2843,7 @@ export default function KnowledgeGraphViewer({
     if (!activeSelectedId) {
       const frameId = requestAnimationFrame(() => {
         setClickedNodeData(null);
-        setPopoverPos(null);
+
       });
       return () => cancelAnimationFrame(frameId);
     }
@@ -3738,59 +3575,6 @@ export default function KnowledgeGraphViewer({
         </div>
       )}
 
-      {/* Diagnostics HUD Popover for KnowledgeGraphViewer */}
-      {isDiagnosticsOpen && (
-        <div className="absolute bottom-12 right-4 z-40 bg-white/95 backdrop-blur-md rounded-xl border border-slate-200/90 shadow-xl p-3 text-[11px] font-mono text-slate-700 animate-in fade-in zoom-in-95 duration-150 space-y-1.5 min-w-[260px]">
-          <div className="flex items-center justify-between pb-1.5 border-b border-slate-100 font-bold text-slate-900">
-            <div className="flex items-center gap-1.5 text-purple-700">
-              <Activity className="w-3.5 h-3.5" />
-              <span>KG Pipeline Diagnostics</span>
-            </div>
-            <button
-              type="button"
-              onClick={() => setIsDiagnosticsOpen(false)}
-              className="text-slate-400 hover:text-slate-600 cursor-pointer text-xs p-0.5"
-              title="Close"
-            >
-              ✕
-            </button>
-          </div>
-          <div className="grid grid-cols-2 gap-x-3 gap-y-1 pt-0.5">
-            <span className="text-slate-500">Backend Nodes:</span>
-            <span className="font-semibold text-slate-800">
-              {stats.backendNodeCount || stats.totalEntities}
-            </span>
-            <span className="text-slate-500">Backend Edges:</span>
-            <span className="font-semibold text-slate-800">
-              {stats.backendRelCount || stats.totalEdges}
-            </span>
-            <span className="text-slate-500">Normalized Nodes:</span>
-            <span className="font-semibold text-indigo-700">
-              {stats.totalEntities}
-            </span>
-            <span className="text-slate-500">Normalized Links:</span>
-            <span className="font-semibold text-indigo-700">
-              {stats.totalEdges}
-            </span>
-            <span className="text-slate-500">Rendered Nodes:</span>
-            <span className="font-bold text-emerald-700">
-              {stats.renderedEntities}
-            </span>
-            <span className="text-slate-500">Rendered Links:</span>
-            <span className="font-bold text-emerald-700">
-              {stats.renderedEdges}
-            </span>
-            <span className="text-slate-500">Self-Loops:</span>
-            <span className="text-amber-700">{stats.selfLoopCount || 0}</span>
-            <span className="text-slate-500">Multi-Edges:</span>
-            <span className="text-purple-700">{stats.multiEdgeCount || 0}</span>
-            <span className="text-slate-500">Isolated Nodes:</span>
-            <span className="text-blue-700">
-              {stats.isolatedNodeCount || 0}
-            </span>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

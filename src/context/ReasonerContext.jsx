@@ -290,6 +290,24 @@ export const BENCHMARK_RESEARCH_PROMPTS = [
 ];
 
 export function ReasonerProvider({ children }) {
+  const [theme, setTheme] = useState(() => {
+    try { return localStorage.getItem('tolnyaya-theme') === 'dark' ? 'dark' : 'light'; }
+    catch { return 'light'; }
+  });
+  const [language, setLanguage] = useState(() => {
+    try { return localStorage.getItem('tolnyaya-language') === 'ta' ? 'ta' : 'en'; }
+    catch { return 'en'; }
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.lang = language;
+    try {
+      localStorage.setItem('tolnyaya-theme', theme);
+      localStorage.setItem('tolnyaya-language', language);
+    } catch { /* Preferences remain active for this session. */ }
+  }, [theme, language]);
+
   // 1. Corpus State
   const [corpus, setCorpus] = useState(CANONICAL_CORPUS);
   const [isLoadingCorpus, setIsLoadingCorpus] = useState(false);
@@ -406,7 +424,7 @@ export function ReasonerProvider({ children }) {
   }, []);
 
   // Live Initialization: Fetch corpus info, statistics, health, dashboard summary, and unified system status
-  const loadLiveInitialData = useCallback(async (externalSignal = null) => {
+  const loadLiveInitialData = useCallback(async (/** @type {AbortSignal | null} */ externalSignal = null) => {
     setIsLoadingStats(true);
     setIsLoadingCorpus(true);
     setIsLoadingDashboard(true);
@@ -425,6 +443,8 @@ export function ReasonerProvider({ children }) {
         getDashboardSummary({ signal: externalSignal }),
         getSystemStatus({ signal: externalSignal }),
       ]);
+
+      if (externalSignal?.aborted) return;
 
       if (dashboardResult.status === 'fulfilled' && dashboardResult.value?.data) {
         const dData = dashboardResult.value.data;
@@ -511,10 +531,12 @@ export function ReasonerProvider({ children }) {
       if (err.name === 'AbortError') return;
       setStatsError(err.message || 'Initialization error');
     } finally {
-      setIsLoadingStats(false);
-      setIsLoadingCorpus(false);
-      setIsLoadingDashboard(false);
-      setIsLoadingSystemStatus(false);
+      if (!externalSignal?.aborted) {
+        setIsLoadingStats(false);
+        setIsLoadingCorpus(false);
+        setIsLoadingDashboard(false);
+        setIsLoadingSystemStatus(false);
+      }
     }
   }, []);
 
@@ -738,8 +760,8 @@ export function ReasonerProvider({ children }) {
   );
 
   // Run AI Reasoning Workflow via real Backend Hybrid RAG & Answer endpoints
-  const runAnalyze = useCallback(async () => {
-    const cleanQuery = (queryText || '').trim();
+  const runAnalyze = useCallback(async (/** @type {{query?: string, depth?: number, queryType?: string}} */ example = {}) => {
+    const cleanQuery = (example.query ?? queryText ?? '').trim();
     if (!cleanQuery) return;
 
     if (activeAbortControllerRef.current) {
@@ -800,7 +822,7 @@ export function ReasonerProvider({ children }) {
     const activeFilters = {
       ...(filterTinai && filterTinai !== 'all' ? { tinai: filterTinai } : {}),
       ...(filterSection && filterSection !== 'all' ? { section: filterSection } : {}),
-      query_type: queryType,
+      query_type: example.queryType ?? queryType,
     };
 
     const detectedLang = detectQueryLanguage(cleanQuery);
@@ -825,14 +847,14 @@ export function ReasonerProvider({ children }) {
           originalQuery: cleanQuery,
           detectedLanguage: detectedLang,
           topK,
-          depth: depth || 2,
+          depth: example.depth || depth || 2,
           filters: activeFilters,
           signal: controller.signal,
           timeoutMs: 35000,
         }),
       ]);
 
-      if (queryExecutionTokenRef.current !== currentToken) {
+      if (controller.signal.aborted || queryExecutionTokenRef.current !== currentToken) {
         // Query was superseded by a newer submission; ignore stale payload
         return;
       }
@@ -910,7 +932,7 @@ export function ReasonerProvider({ children }) {
               tinai: p.tinai,
             })),
             seed_ids: Array.from(new Set([...relevantEntities, ...relevantConcepts, ...relevantPassages])),
-            depth: depth || 2,
+            depth: example.depth || depth || 2,
             limit: 150,
             signal: controller.signal,
             timeoutMs: 25000,
@@ -935,7 +957,7 @@ export function ReasonerProvider({ children }) {
         }
       }
 
-      if (queryExecutionTokenRef.current !== currentToken) {
+      if (controller.signal.aborted || queryExecutionTokenRef.current !== currentToken) {
         return;
       }
 
@@ -1192,7 +1214,7 @@ export function ReasonerProvider({ children }) {
             }),
           ]);
 
-          if (queryExecutionTokenRef.current !== currentToken) {
+          if (controller.signal.aborted || queryExecutionTokenRef.current !== currentToken) {
             return;
           }
 
@@ -1315,7 +1337,7 @@ export function ReasonerProvider({ children }) {
       setRawBackendResponse(fullResponsePayload);
 
     } catch (err) {
-      if (err.name === 'AbortError') return;
+      if (controller.signal.aborted || err.name === 'AbortError') return;
       clearWorkflowTimers();
       const isTimeout = err.isTimeout || err.name === 'TimeoutError';
       setQueryStatus(isTimeout ? 'timeout' : 'error');
@@ -1330,12 +1352,13 @@ export function ReasonerProvider({ children }) {
       setReasoningError(err.message || 'Analysis failed');
       setIsLoadingReasoning(false);
     } finally {
-      setIsAnalyzing(false);
-      activeAbortControllerRef.current = null;
-      // Proactively ensure runtime cache is cleared after every response generated
-      clearCache().catch((err) => {
-        console.debug('Runtime cache clearance background warning:', err);
-      });
+      if (activeAbortControllerRef.current === controller) {
+        activeAbortControllerRef.current = null;
+        setIsLoadingGraph(false);
+        setIsAnalyzing(false);
+        // Cache cleanup is best effort once the active analysis finishes.
+        clearCache().catch(() => {});
+      }
     }
   }, [queryText, depth, queryType, searchMode, topK, filterTinai, filterSection, recalculateConfidence, setConfidenceEvaluation]);
 
@@ -1469,6 +1492,7 @@ export function ReasonerProvider({ children }) {
     setConfidenceEvaluation(calculateClientConfidence({ evidenceRecords: [] }));
 
     // Reset Graph View
+    setIsLoadingGraph(false);
     setSelectedGraphNodeId(null);
     setActiveCategoryFilter(null);
     setGraphZoom(1);
@@ -1743,6 +1767,10 @@ export function ReasonerProvider({ children }) {
   }, [evidenceRecords.length]);
 
   const value = {
+    theme,
+    setTheme,
+    language,
+    setLanguage,
     // 1. Corpus
     corpus,
     isLoadingCorpus,

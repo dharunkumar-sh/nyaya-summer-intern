@@ -136,6 +136,10 @@ const TINAIS = [
   },
 ];
 
+function landscapeSources(image) {
+  return `${image.replace(".png", "-192.png")} 192w, ${image} 512w`;
+}
+
 export default function OverviewTinaiLandscapeExplorer() {
   const [selectedTinaiId, setSelectedTinaiId] = useState("kurinchi");
 
@@ -159,6 +163,7 @@ export default function OverviewTinaiLandscapeExplorer() {
               <button
                 key={tinai.id}
                 type="button"
+                aria-pressed={isSelected}
                 onClick={() => setSelectedTinaiId(tinai.id)}
                 className={`group relative flex flex-col p-2.5 rounded-2xl border text-left transition-all cursor-pointer overflow-hidden ${
                   isSelected
@@ -170,6 +175,8 @@ export default function OverviewTinaiLandscapeExplorer() {
                 <div className="relative w-full h-26 sm:h-30 rounded-xl mb-2 bg-linear-to-b from-white to-slate-100/90 border border-slate-200/80 flex items-center justify-center p-3 shadow-sm group-hover:border-purple-300 transition-colors">
                   <img
                     src={tinai.image}
+                    srcSet={landscapeSources(tinai.image)}
+                    sizes="78px"
                     alt={`${tinai.name} landscape`}
                     className="w-19.5 h-19.5 object-cover transition-transform duration-300 drop-shadow-xs"
                     loading="lazy"
@@ -214,7 +221,10 @@ export default function OverviewTinaiLandscapeExplorer() {
             {/* Featured Active Land Hero Visual */}
             <div className="relative w-full md:w-52 h-40 md:h-auto rounded-2xl border border-slate-200/90 bg-linear-to-br from-white via-slate-50 to-slate-100 shadow-xs flex flex-col items-center justify-center p-4 shrink-0">
               <img
+                loading="lazy"
                 src={activeTinai.image}
+                srcSet={landscapeSources(activeTinai.image)}
+                sizes="(min-width: 640px) 96px, 80px"
                 alt={`${activeTinai.name} terrain`}
                 className="w-20 h-20 sm:w-24 sm:h-24 object-contain drop-shadow-sm transition-transform duration-300 hover:scale-105"
               />

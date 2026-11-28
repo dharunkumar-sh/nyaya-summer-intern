@@ -1,0 +1,1928 @@
+{
+  "metadata": {},
+  "evaluation_protocol": {
+    "metrics": [
+      "P@5",
+      "P@10",
+      "R@10",
+      "F1@10",
+      "MRR",
+      "nDCG@10"
+    ],
+    "bootstrap_confidence_level": 0.95,
+    "bootstrap_seed": 42,
+    "bootstrap_iterations": 1000,
+    "top_k_evaluation": 10
+  },
+  "qrels_summary": {
+    "total_queries": 23,
+    "total_relevance_judgments": 23
+  },
+  "rankings": {
+    "BM25": {
+      "Q-0073": [
+        "tol-porul-akam-004",
+        "tol-porul-akam-005",
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-014",
+        "tol-porul-akam-018"
+      ],
+      "Q-0074": [
+        "tol-porul-akam-004",
+        "tol-porul-akam-003",
+        "tol-porul-akam-005",
+        "tol-porul-akam-014",
+        "tol-porul-mey-001",
+        "tol-porul-akam-018"
+      ],
+      "Q-0075": [
+        "tol-porul-akam-014",
+        "tol-porul-akam-004",
+        "tol-porul-akam-018",
+        "tol-porul-akam-003",
+        "tol-porul-akam-005",
+        "tol-porul-mey-001"
+      ],
+      "Q-0076": [
+        "tol-porul-mey-001",
+        "tol-porul-akam-004",
+        "tol-porul-akam-003",
+        "tol-porul-akam-014",
+        "tol-porul-akam-005",
+        "tol-porul-akam-018"
+      ],
+      "Q-0092": [
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-005",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004",
+        "tol-porul-akam-014"
+      ],
+      "Q-0093": [
+        "tol-porul-akam-005",
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004",
+        "tol-porul-akam-014"
+      ],
+      "Q-0094": [
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-005",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004",
+        "tol-porul-akam-014"
+      ],
+      "Q-0095": [
+        "tol-porul-akam-005",
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004",
+        "tol-porul-akam-014"
+      ],
+      "Q-0097": [
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-005",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004",
+        "tol-porul-akam-014"
+      ],
+      "Q-0098": [
+        "tol-porul-akam-005",
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004",
+        "tol-porul-akam-014"
+      ],
+      "Q-0099": [
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-005",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004",
+        "tol-porul-akam-014"
+      ],
+      "Q-0100": [
+        "tol-porul-akam-005",
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004",
+        "tol-porul-akam-014"
+      ],
+      "Q-0078": [
+        "tol-porul-akam-014",
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-005",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004"
+      ],
+      "Q-0079": [
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-005",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004",
+        "tol-porul-akam-014"
+      ],
+      "Q-0080": [
+        "tol-porul-akam-014",
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-005",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004"
+      ],
+      "Q-0081": [
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-005",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004",
+        "tol-porul-akam-014"
+      ],
+      "Q-0082": [
+        "tol-porul-akam-014",
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-005",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004"
+      ],
+      "Q-0085": [
+        "tol-porul-akam-014",
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-005",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004"
+      ],
+      "Q-0086": [
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-005",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004",
+        "tol-porul-akam-014"
+      ],
+      "Q-0087": [
+        "tol-porul-akam-014",
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-005",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004"
+      ],
+      "Q-0088": [
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-005",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004",
+        "tol-porul-akam-014"
+      ],
+      "Q-0089": [
+        "tol-porul-akam-014",
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-005",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004"
+      ],
+      "Q-0091": [
+        "tol-porul-akam-018",
+        "tol-porul-akam-005",
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-004",
+        "tol-porul-akam-014"
+      ]
+    },
+    "Dense": {
+      "Q-0073": [
+        "tol-porul-akam-005",
+        "tol-porul-mey-001",
+        "tol-porul-akam-004",
+        "tol-porul-akam-018",
+        "tol-porul-akam-003",
+        "tol-porul-akam-014"
+      ],
+      "Q-0074": [
+        "tol-porul-akam-004",
+        "tol-porul-akam-005",
+        "tol-porul-akam-003",
+        "tol-porul-akam-014",
+        "tol-porul-mey-001",
+        "tol-porul-akam-018"
+      ],
+      "Q-0075": [
+        "tol-porul-akam-004",
+        "tol-porul-mey-001",
+        "tol-porul-akam-014",
+        "tol-porul-akam-003",
+        "tol-porul-akam-018",
+        "tol-porul-akam-005"
+      ],
+      "Q-0076": [
+        "tol-porul-mey-001",
+        "tol-porul-akam-005",
+        "tol-porul-akam-014",
+        "tol-porul-akam-004",
+        "tol-porul-akam-003",
+        "tol-porul-akam-018"
+      ],
+      "Q-0092": [
+        "tol-porul-akam-003",
+        "tol-porul-mey-001",
+        "tol-porul-akam-005",
+        "tol-porul-akam-018",
+        "tol-porul-akam-014",
+        "tol-porul-akam-004"
+      ],
+      "Q-0093": [
+        "tol-porul-akam-005",
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-018",
+        "tol-porul-akam-014",
+        "tol-porul-akam-004"
+      ],
+      "Q-0094": [
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-018",
+        "tol-porul-akam-005",
+        "tol-porul-akam-014",
+        "tol-porul-akam-004"
+      ],
+      "Q-0095": [
+        "tol-porul-akam-005",
+        "tol-porul-akam-003",
+        "tol-porul-mey-001",
+        "tol-porul-akam-018",
+        "tol-porul-akam-014",
+        "tol-porul-akam-004"
+      ],
+      "Q-0097": [
+        "tol-porul-akam-003",
+        "tol-porul-mey-001",
+        "tol-porul-akam-005",
+        "tol-porul-akam-018",
+        "tol-porul-akam-014",
+        "tol-porul-akam-004"
+      ],
+      "Q-0098": [
+        "tol-porul-akam-005",
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-018",
+        "tol-porul-akam-014",
+        "tol-porul-akam-004"
+      ],
+      "Q-0099": [
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-018",
+        "tol-porul-akam-005",
+        "tol-porul-akam-014",
+        "tol-porul-akam-004"
+      ],
+      "Q-0100": [
+        "tol-porul-akam-005",
+        "tol-porul-akam-003",
+        "tol-porul-mey-001",
+        "tol-porul-akam-018",
+        "tol-porul-akam-014",
+        "tol-porul-akam-004"
+      ],
+      "Q-0078": [
+        "tol-porul-akam-014",
+        "tol-porul-akam-005",
+        "tol-porul-akam-003",
+        "tol-porul-mey-001",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004"
+      ],
+      "Q-0079": [
+        "tol-porul-akam-014",
+        "tol-porul-akam-003",
+        "tol-porul-mey-001",
+        "tol-porul-akam-005",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004"
+      ],
+      "Q-0080": [
+        "tol-porul-mey-001",
+        "tol-porul-akam-014",
+        "tol-porul-akam-003",
+        "tol-porul-akam-005",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004"
+      ],
+      "Q-0081": [
+        "tol-porul-mey-001",
+        "tol-porul-akam-014",
+        "tol-porul-akam-003",
+        "tol-porul-akam-005",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004"
+      ],
+      "Q-0082": [
+        "tol-porul-akam-014",
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-018",
+        "tol-porul-akam-005",
+        "tol-porul-akam-004"
+      ],
+      "Q-0085": [
+        "tol-porul-akam-014",
+        "tol-porul-akam-005",
+        "tol-porul-akam-003",
+        "tol-porul-mey-001",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004"
+      ],
+      "Q-0086": [
+        "tol-porul-akam-014",
+        "tol-porul-akam-003",
+        "tol-porul-mey-001",
+        "tol-porul-akam-005",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004"
+      ],
+      "Q-0087": [
+        "tol-porul-mey-001",
+        "tol-porul-akam-014",
+        "tol-porul-akam-003",
+        "tol-porul-akam-005",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004"
+      ],
+      "Q-0088": [
+        "tol-porul-mey-001",
+        "tol-porul-akam-014",
+        "tol-porul-akam-003",
+        "tol-porul-akam-005",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004"
+      ],
+      "Q-0089": [
+        "tol-porul-akam-014",
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-018",
+        "tol-porul-akam-005",
+        "tol-porul-akam-004"
+      ],
+      "Q-0091": [
+        "tol-porul-akam-018",
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-005",
+        "tol-porul-akam-014",
+        "tol-porul-akam-004"
+      ]
+    },
+    "Hybrid (RRF)": {
+      "Q-0073": [
+        "tol-porul-akam-005",
+        "tol-porul-akam-004",
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-018",
+        "tol-porul-akam-014"
+      ],
+      "Q-0074": [
+        "tol-porul-akam-005",
+        "tol-porul-akam-004",
+        "tol-porul-akam-003",
+        "tol-porul-akam-014",
+        "tol-porul-mey-001",
+        "tol-porul-akam-018"
+      ],
+      "Q-0075": [
+        "tol-porul-akam-004",
+        "tol-porul-akam-014",
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-018",
+        "tol-porul-akam-005"
+      ],
+      "Q-0076": [
+        "tol-porul-mey-001",
+        "tol-porul-akam-004",
+        "tol-porul-akam-005",
+        "tol-porul-akam-014",
+        "tol-porul-akam-003",
+        "tol-porul-akam-018"
+      ],
+      "Q-0092": [
+        "tol-porul-akam-005",
+        "tol-porul-akam-014",
+        "tol-porul-akam-003",
+        "tol-porul-mey-001",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004"
+      ],
+      "Q-0093": [
+        "tol-porul-akam-005",
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-018",
+        "tol-porul-akam-014",
+        "tol-porul-akam-004"
+      ],
+      "Q-0094": [
+        "tol-porul-akam-005",
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-018",
+        "tol-porul-akam-014",
+        "tol-porul-akam-004"
+      ],
+      "Q-0095": [
+        "tol-porul-akam-005",
+        "tol-porul-akam-003",
+        "tol-porul-mey-001",
+        "tol-porul-akam-018",
+        "tol-porul-akam-014",
+        "tol-porul-akam-004"
+      ],
+      "Q-0097": [
+        "tol-porul-akam-005",
+        "tol-porul-akam-014",
+        "tol-porul-akam-003",
+        "tol-porul-mey-001",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004"
+      ],
+      "Q-0098": [
+        "tol-porul-akam-005",
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-018",
+        "tol-porul-akam-014",
+        "tol-porul-akam-004"
+      ],
+      "Q-0099": [
+        "tol-porul-akam-005",
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-018",
+        "tol-porul-akam-014",
+        "tol-porul-akam-004"
+      ],
+      "Q-0100": [
+        "tol-porul-akam-005",
+        "tol-porul-akam-003",
+        "tol-porul-mey-001",
+        "tol-porul-akam-018",
+        "tol-porul-akam-014",
+        "tol-porul-akam-004"
+      ],
+      "Q-0078": [
+        "tol-porul-akam-014",
+        "tol-porul-akam-005",
+        "tol-porul-akam-003",
+        "tol-porul-mey-001",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004"
+      ],
+      "Q-0079": [
+        "tol-porul-akam-003",
+        "tol-porul-mey-001",
+        "tol-porul-akam-014",
+        "tol-porul-akam-005",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004"
+      ],
+      "Q-0080": [
+        "tol-porul-akam-014",
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-005",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004"
+      ],
+      "Q-0081": [
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-005",
+        "tol-porul-akam-014",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004"
+      ],
+      "Q-0082": [
+        "tol-porul-akam-014",
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-018",
+        "tol-porul-akam-005",
+        "tol-porul-akam-004"
+      ],
+      "Q-0085": [
+        "tol-porul-akam-014",
+        "tol-porul-akam-005",
+        "tol-porul-akam-003",
+        "tol-porul-mey-001",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004"
+      ],
+      "Q-0086": [
+        "tol-porul-akam-003",
+        "tol-porul-mey-001",
+        "tol-porul-akam-014",
+        "tol-porul-akam-005",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004"
+      ],
+      "Q-0087": [
+        "tol-porul-akam-014",
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-005",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004"
+      ],
+      "Q-0088": [
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-005",
+        "tol-porul-akam-014",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004"
+      ],
+      "Q-0089": [
+        "tol-porul-akam-014",
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-018",
+        "tol-porul-akam-005",
+        "tol-porul-akam-004"
+      ],
+      "Q-0091": [
+        "tol-porul-akam-018",
+        "tol-porul-mey-001",
+        "tol-porul-akam-005",
+        "tol-porul-akam-003",
+        "tol-porul-akam-014",
+        "tol-porul-akam-004"
+      ]
+    },
+    "GraphRAG": {
+      "Q-0073": [],
+      "Q-0074": [
+        "tol-porul-akam-005"
+      ],
+      "Q-0075": [],
+      "Q-0076": [],
+      "Q-0092": [
+        "tol-porul-akam-005",
+        "tol-porul-akam-014"
+      ],
+      "Q-0093": [
+        "tol-porul-akam-005"
+      ],
+      "Q-0094": [
+        "tol-porul-akam-005"
+      ],
+      "Q-0095": [
+        "tol-porul-akam-005"
+      ],
+      "Q-0097": [
+        "tol-porul-akam-005",
+        "tol-porul-akam-014"
+      ],
+      "Q-0098": [
+        "tol-porul-akam-005"
+      ],
+      "Q-0099": [
+        "tol-porul-akam-005"
+      ],
+      "Q-0100": [
+        "tol-porul-akam-005"
+      ],
+      "Q-0078": [],
+      "Q-0079": [],
+      "Q-0080": [
+        "tol-porul-akam-014"
+      ],
+      "Q-0081": [],
+      "Q-0082": [],
+      "Q-0085": [],
+      "Q-0086": [],
+      "Q-0087": [
+        "tol-porul-akam-014"
+      ],
+      "Q-0088": [],
+      "Q-0089": [],
+      "Q-0091": []
+    },
+    "Proposed": {
+      "Q-0073": [
+        "tol-porul-akam-005",
+        "tol-porul-akam-014",
+        "tol-porul-akam-003",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004",
+        "tol-porul-mey-001"
+      ],
+      "Q-0074": [
+        "tol-porul-akam-005",
+        "tol-porul-akam-003",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004",
+        "tol-porul-akam-014",
+        "tol-porul-mey-001"
+      ],
+      "Q-0075": [
+        "tol-porul-akam-018",
+        "tol-porul-akam-004",
+        "tol-porul-akam-005",
+        "tol-porul-mey-001",
+        "tol-porul-akam-014",
+        "tol-porul-akam-003"
+      ],
+      "Q-0076": [
+        "tol-porul-akam-018",
+        "tol-porul-mey-001",
+        "tol-porul-akam-005",
+        "tol-porul-akam-003",
+        "tol-porul-akam-014",
+        "tol-porul-akam-004"
+      ],
+      "Q-0092": [
+        "tol-porul-akam-005",
+        "tol-porul-mey-001",
+        "tol-porul-akam-004",
+        "tol-porul-akam-003",
+        "tol-porul-akam-014",
+        "tol-porul-akam-018"
+      ],
+      "Q-0093": [
+        "tol-porul-akam-005",
+        "tol-porul-akam-014",
+        "tol-porul-akam-018",
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-004"
+      ],
+      "Q-0094": [
+        "tol-porul-akam-005",
+        "tol-porul-mey-001",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004",
+        "tol-porul-akam-003",
+        "tol-porul-akam-014"
+      ],
+      "Q-0095": [
+        "tol-porul-akam-005",
+        "tol-porul-akam-018",
+        "tol-porul-akam-003",
+        "tol-porul-mey-001",
+        "tol-porul-akam-004",
+        "tol-porul-akam-014"
+      ],
+      "Q-0097": [
+        "tol-porul-akam-005",
+        "tol-porul-mey-001",
+        "tol-porul-akam-004",
+        "tol-porul-akam-003",
+        "tol-porul-akam-014",
+        "tol-porul-akam-018"
+      ],
+      "Q-0098": [
+        "tol-porul-akam-005",
+        "tol-porul-akam-014",
+        "tol-porul-akam-018",
+        "tol-porul-mey-001",
+        "tol-porul-akam-003",
+        "tol-porul-akam-004"
+      ],
+      "Q-0099": [
+        "tol-porul-akam-005",
+        "tol-porul-mey-001",
+        "tol-porul-akam-018",
+        "tol-porul-akam-004",
+        "tol-porul-akam-003",
+        "tol-porul-akam-014"
+      ],
+      "Q-0100": [
+        "tol-porul-akam-005",
+        "tol-porul-akam-018",
+        "tol-porul-akam-003",
+        "tol-porul-mey-001",
+        "tol-porul-akam-004",
+        "tol-porul-akam-014"
+      ],
+      "Q-0078": [
+        "tol-porul-akam-014",
+        "tol-porul-mey-001",
+        "tol-porul-akam-005",
+        "tol-porul-akam-018",
+        "tol-porul-akam-003",
+        "tol-porul-akam-004"
+      ],
+      "Q-0079": [
+        "tol-porul-akam-005",
+        "tol-porul-mey-001",
+        "tol-porul-akam-004",
+        "tol-porul-akam-018",
+        "tol-porul-akam-003",
+        "tol-porul-akam-014"
+      ],
+      "Q-0080": [
+        "tol-porul-akam-014",
+        "tol-porul-akam-005",
+        "tol-porul-mey-001",
+        "tol-porul-akam-004",
+        "tol-porul-akam-018",
+        "tol-porul-akam-003"
+      ],
+      "Q-0081": [
+        "tol-porul-akam-005",
+        "tol-porul-mey-001",
+        "tol-porul-akam-004",
+        "tol-porul-akam-018",
+        "tol-porul-akam-003",
+        "tol-porul-akam-014"
+      ],
+      "Q-0082": [
+        "tol-porul-akam-014",
+        "tol-porul-mey-001",
+        "tol-porul-akam-005",
+        "tol-porul-akam-004",
+        "tol-porul-akam-018",
+        "tol-porul-akam-003"
+      ],
+      "Q-0085": [
+        "tol-porul-akam-014",
+        "tol-porul-mey-001",
+        "tol-porul-akam-005",
+        "tol-porul-akam-018",
+        "tol-porul-akam-003",
+        "tol-porul-akam-004"
+      ],
+      "Q-0086": [
+        "tol-porul-akam-005",
+        "tol-porul-mey-001",
+        "tol-porul-akam-004",
+        "tol-porul-akam-018",
+        "tol-porul-akam-003",
+        "tol-porul-akam-014"
+      ],
+      "Q-0087": [
+        "tol-porul-akam-014",
+        "tol-porul-akam-005",
+        "tol-porul-mey-001",
+        "tol-porul-akam-004",
+        "tol-porul-akam-018",
+        "tol-porul-akam-003"
+      ],
+      "Q-0088": [
+        "tol-porul-akam-005",
+        "tol-porul-mey-001",
+        "tol-porul-akam-004",
+        "tol-porul-akam-018",
+        "tol-porul-akam-003",
+        "tol-porul-akam-014"
+      ],
+      "Q-0089": [
+        "tol-porul-akam-014",
+        "tol-porul-mey-001",
+        "tol-porul-akam-005",
+        "tol-porul-akam-004",
+        "tol-porul-akam-018",
+        "tol-porul-akam-003"
+      ],
+      "Q-0091": [
+        "tol-porul-akam-018",
+        "tol-porul-akam-005",
+        "tol-porul-akam-004",
+        "tol-porul-akam-003",
+        "tol-porul-mey-001",
+        "tol-porul-akam-014"
+      ]
+    }
+  },
+  "systems": [
+    {
+      "system": "BM25",
+      "query_count": 23,
+      "aggregates": {
+        "P@5": {
+          "mean": 0.1652,
+          "ci_lower": 0.1304,
+          "ci_upper": 0.1913
+        },
+        "P@10": {
+          "mean": 0.1,
+          "ci_lower": 0.1,
+          "ci_upper": 0.1
+        },
+        "R@10": {
+          "mean": 1.0,
+          "ci_lower": 1.0,
+          "ci_upper": 1.0
+        },
+        "F1@10": {
+          "mean": 0.1818,
+          "ci_lower": 0.1818,
+          "ci_upper": 0.1818
+        },
+        "MRR": {
+          "mean": 0.6188,
+          "ci_lower": 0.4623,
+          "ci_upper": 0.7696
+        },
+        "nDCG@10": {
+          "mean": 0.71,
+          "ci_lower": 0.5909,
+          "ci_upper": 0.8242
+        }
+      },
+      "per_query": {
+        "Q-0073": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 0.5,
+          "nDCG@10": 0.6309297535714575
+        },
+        "Q-0074": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 0.3333333333333333,
+          "nDCG@10": 0.5
+        },
+        "Q-0075": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 0.2,
+          "nDCG@10": 0.38685280723454163
+        },
+        "Q-0076": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 0.2,
+          "nDCG@10": 0.38685280723454163
+        },
+        "Q-0092": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 0.3333333333333333,
+          "nDCG@10": 0.5
+        },
+        "Q-0093": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0094": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 0.3333333333333333,
+          "nDCG@10": 0.5
+        },
+        "Q-0095": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0097": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 0.3333333333333333,
+          "nDCG@10": 0.5
+        },
+        "Q-0098": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0099": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 0.3333333333333333,
+          "nDCG@10": 0.5
+        },
+        "Q-0100": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0078": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0079": {
+          "P@5": 0.0,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 0.16666666666666666,
+          "nDCG@10": 0.3562071871080222
+        },
+        "Q-0080": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0081": {
+          "P@5": 0.0,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 0.16666666666666666,
+          "nDCG@10": 0.3562071871080222
+        },
+        "Q-0082": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0085": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0086": {
+          "P@5": 0.0,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 0.16666666666666666,
+          "nDCG@10": 0.3562071871080222
+        },
+        "Q-0087": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0088": {
+          "P@5": 0.0,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 0.16666666666666666,
+          "nDCG@10": 0.3562071871080222
+        },
+        "Q-0089": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0091": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        }
+      }
+    },
+    {
+      "system": "Dense",
+      "query_count": 23,
+      "aggregates": {
+        "P@5": {
+          "mean": 0.1913,
+          "ci_lower": 0.1739,
+          "ci_upper": 0.2
+        },
+        "P@10": {
+          "mean": 0.1,
+          "ci_lower": 0.1,
+          "ci_upper": 0.1
+        },
+        "R@10": {
+          "mean": 1.0,
+          "ci_lower": 1.0,
+          "ci_upper": 1.0
+        },
+        "F1@10": {
+          "mean": 0.1818,
+          "ci_lower": 0.1818,
+          "ci_upper": 0.1818
+        },
+        "MRR": {
+          "mean": 0.7101,
+          "ci_lower": 0.5797,
+          "ci_upper": 0.8333
+        },
+        "nDCG@10": {
+          "mean": 0.7827,
+          "ci_lower": 0.6845,
+          "ci_upper": 0.8757
+        }
+      },
+      "per_query": {
+        "Q-0073": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0074": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 0.5,
+          "nDCG@10": 0.6309297535714575
+        },
+        "Q-0075": {
+          "P@5": 0.0,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 0.16666666666666666,
+          "nDCG@10": 0.3562071871080222
+        },
+        "Q-0076": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 0.5,
+          "nDCG@10": 0.6309297535714575
+        },
+        "Q-0092": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 0.3333333333333333,
+          "nDCG@10": 0.5
+        },
+        "Q-0093": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0094": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 0.25,
+          "nDCG@10": 0.43067655807339306
+        },
+        "Q-0095": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0097": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 0.3333333333333333,
+          "nDCG@10": 0.5
+        },
+        "Q-0098": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0099": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 0.25,
+          "nDCG@10": 0.43067655807339306
+        },
+        "Q-0100": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0078": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0079": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0080": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 0.5,
+          "nDCG@10": 0.6309297535714575
+        },
+        "Q-0081": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 0.5,
+          "nDCG@10": 0.6309297535714575
+        },
+        "Q-0082": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0085": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0086": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0087": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 0.5,
+          "nDCG@10": 0.6309297535714575
+        },
+        "Q-0088": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 0.5,
+          "nDCG@10": 0.6309297535714575
+        },
+        "Q-0089": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0091": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        }
+      }
+    },
+    {
+      "system": "Hybrid (RRF)",
+      "query_count": 23,
+      "aggregates": {
+        "P@5": {
+          "mean": 0.1913,
+          "ci_lower": 0.1739,
+          "ci_upper": 0.2
+        },
+        "P@10": {
+          "mean": 0.1,
+          "ci_lower": 0.1,
+          "ci_upper": 0.1
+        },
+        "R@10": {
+          "mean": 1.0,
+          "ci_lower": 1.0,
+          "ci_upper": 1.0
+        },
+        "F1@10": {
+          "mean": 0.1818,
+          "ci_lower": 0.1818,
+          "ci_upper": 0.1818
+        },
+        "MRR": {
+          "mean": 0.8116,
+          "ci_lower": 0.6812,
+          "ci_upper": 0.9348
+        },
+        "nDCG@10": {
+          "mean": 0.8573,
+          "ci_lower": 0.7578,
+          "ci_upper": 0.9505
+        }
+      },
+      "per_query": {
+        "Q-0073": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0074": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0075": {
+          "P@5": 0.0,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 0.16666666666666666,
+          "nDCG@10": 0.3562071871080222
+        },
+        "Q-0076": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 0.3333333333333333,
+          "nDCG@10": 0.5
+        },
+        "Q-0092": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0093": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0094": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0095": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0097": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0098": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0099": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0100": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0078": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0079": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 0.3333333333333333,
+          "nDCG@10": 0.5
+        },
+        "Q-0080": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0081": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 0.25,
+          "nDCG@10": 0.43067655807339306
+        },
+        "Q-0082": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0085": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0086": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 0.3333333333333333,
+          "nDCG@10": 0.5
+        },
+        "Q-0087": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0088": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 0.25,
+          "nDCG@10": 0.43067655807339306
+        },
+        "Q-0089": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0091": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        }
+      }
+    },
+    {
+      "system": "GraphRAG",
+      "query_count": 23,
+      "aggregates": {
+        "P@5": {
+          "mean": 0.0957,
+          "ci_lower": 0.0522,
+          "ci_upper": 0.1304
+        },
+        "P@10": {
+          "mean": 0.0478,
+          "ci_lower": 0.0261,
+          "ci_upper": 0.0652
+        },
+        "R@10": {
+          "mean": 0.4783,
+          "ci_lower": 0.2609,
+          "ci_upper": 0.6522
+        },
+        "F1@10": {
+          "mean": 0.087,
+          "ci_lower": 0.0474,
+          "ci_upper": 0.1186
+        },
+        "MRR": {
+          "mean": 0.4783,
+          "ci_lower": 0.2609,
+          "ci_upper": 0.6522
+        },
+        "nDCG@10": {
+          "mean": 0.4783,
+          "ci_lower": 0.2609,
+          "ci_upper": 0.6522
+        }
+      },
+      "per_query": {
+        "Q-0073": {
+          "P@5": 0.0,
+          "P@10": 0.0,
+          "R@10": 0.0,
+          "F1@10": 0.0,
+          "MRR": 0.0,
+          "nDCG@10": 0.0
+        },
+        "Q-0074": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0075": {
+          "P@5": 0.0,
+          "P@10": 0.0,
+          "R@10": 0.0,
+          "F1@10": 0.0,
+          "MRR": 0.0,
+          "nDCG@10": 0.0
+        },
+        "Q-0076": {
+          "P@5": 0.0,
+          "P@10": 0.0,
+          "R@10": 0.0,
+          "F1@10": 0.0,
+          "MRR": 0.0,
+          "nDCG@10": 0.0
+        },
+        "Q-0092": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0093": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0094": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0095": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0097": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0098": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0099": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0100": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0078": {
+          "P@5": 0.0,
+          "P@10": 0.0,
+          "R@10": 0.0,
+          "F1@10": 0.0,
+          "MRR": 0.0,
+          "nDCG@10": 0.0
+        },
+        "Q-0079": {
+          "P@5": 0.0,
+          "P@10": 0.0,
+          "R@10": 0.0,
+          "F1@10": 0.0,
+          "MRR": 0.0,
+          "nDCG@10": 0.0
+        },
+        "Q-0080": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0081": {
+          "P@5": 0.0,
+          "P@10": 0.0,
+          "R@10": 0.0,
+          "F1@10": 0.0,
+          "MRR": 0.0,
+          "nDCG@10": 0.0
+        },
+        "Q-0082": {
+          "P@5": 0.0,
+          "P@10": 0.0,
+          "R@10": 0.0,
+          "F1@10": 0.0,
+          "MRR": 0.0,
+          "nDCG@10": 0.0
+        },
+        "Q-0085": {
+          "P@5": 0.0,
+          "P@10": 0.0,
+          "R@10": 0.0,
+          "F1@10": 0.0,
+          "MRR": 0.0,
+          "nDCG@10": 0.0
+        },
+        "Q-0086": {
+          "P@5": 0.0,
+          "P@10": 0.0,
+          "R@10": 0.0,
+          "F1@10": 0.0,
+          "MRR": 0.0,
+          "nDCG@10": 0.0
+        },
+        "Q-0087": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0088": {
+          "P@5": 0.0,
+          "P@10": 0.0,
+          "R@10": 0.0,
+          "F1@10": 0.0,
+          "MRR": 0.0,
+          "nDCG@10": 0.0
+        },
+        "Q-0089": {
+          "P@5": 0.0,
+          "P@10": 0.0,
+          "R@10": 0.0,
+          "F1@10": 0.0,
+          "MRR": 0.0,
+          "nDCG@10": 0.0
+        },
+        "Q-0091": {
+          "P@5": 0.0,
+          "P@10": 0.0,
+          "R@10": 0.0,
+          "F1@10": 0.0,
+          "MRR": 0.0,
+          "nDCG@10": 0.0
+        }
+      }
+    },
+    {
+      "system": "Proposed",
+      "query_count": 23,
+      "aggregates": {
+        "P@5": {
+          "mean": 0.1652,
+          "ci_lower": 0.1304,
+          "ci_upper": 0.1913
+        },
+        "P@10": {
+          "mean": 0.1,
+          "ci_lower": 0.1,
+          "ci_upper": 0.1
+        },
+        "R@10": {
+          "mean": 1.0,
+          "ci_lower": 1.0,
+          "ci_upper": 1.0
+        },
+        "F1@10": {
+          "mean": 0.1818,
+          "ci_lower": 0.1818,
+          "ci_upper": 0.1818
+        },
+        "MRR": {
+          "mean": 0.7971,
+          "ci_lower": 0.6522,
+          "ci_upper": 0.9275
+        },
+        "nDCG@10": {
+          "mean": 0.8446,
+          "ci_lower": 0.7326,
+          "ci_upper": 0.944
+        }
+      },
+      "per_query": {
+        "Q-0073": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0074": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0075": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 0.3333333333333333,
+          "nDCG@10": 0.5
+        },
+        "Q-0076": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 0.3333333333333333,
+          "nDCG@10": 0.5
+        },
+        "Q-0092": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0093": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0094": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0095": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0097": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0098": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0099": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0100": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0078": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0079": {
+          "P@5": 0.0,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 0.16666666666666666,
+          "nDCG@10": 0.3562071871080222
+        },
+        "Q-0080": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0081": {
+          "P@5": 0.0,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 0.16666666666666666,
+          "nDCG@10": 0.3562071871080222
+        },
+        "Q-0082": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0085": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0086": {
+          "P@5": 0.0,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 0.16666666666666666,
+          "nDCG@10": 0.3562071871080222
+        },
+        "Q-0087": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0088": {
+          "P@5": 0.0,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 0.16666666666666666,
+          "nDCG@10": 0.3562071871080222
+        },
+        "Q-0089": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        },
+        "Q-0091": {
+          "P@5": 0.2,
+          "P@10": 0.1,
+          "R@10": 1.0,
+          "F1@10": 0.18181818181818182,
+          "MRR": 1.0,
+          "nDCG@10": 1.0
+        }
+      }
+    }
+  ]
+}

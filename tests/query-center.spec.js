@@ -10,7 +10,7 @@ test("Query Center accepts a Tamil query and submits it", async ({ page }) => {
   await page.goto("/query-center");
 
   // Verify the Query Center page opens.
-  await expect(page.getByText("QUERY CENTER", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^Query Center$/i })).toBeVisible();
 
   // Locate the question field using its visible placeholder.
   const queryInput = page.getByPlaceholder(
@@ -32,21 +32,17 @@ test("Query Center accepts a Tamil query and submits it", async ({ page }) => {
   await expect(analyzeButton).toBeVisible();
   await expect(analyzeButton).toBeEnabled();
 
-  // Submit the query.
+  const submitted = page.waitForRequest(request =>
+    new URL(request.url()).pathname === "/api/search" && request.method() === "POST"
+  );
   await analyzeButton.click();
-
-  // Allow time for the first response while we discover the result UI.
-  await page.waitForTimeout(15000);
+  expect((await submitted).postDataJSON().query).toBe(await queryInput.inputValue());
 
   // Save a screenshot of the resulting interface.
   await page.screenshot({
     path: "test-results/query-center-tamil.png",
     fullPage: true,
   });
-
-  // Print the current page URL and title for diagnostics.
-  console.log("Page URL:", page.url());
-  console.log("Page title:", await page.title());
 
   // Fail if the page encounters uncaught JavaScript errors.
   expect(pageErrors).toEqual([]);

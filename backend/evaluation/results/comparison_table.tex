@@ -1,0 +1,20 @@
+\begin{table}[!htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.4}
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X r r r r r r@{}}
+\toprule
+\textbf{System} & \textbf{Faith.} & \textbf{Cit.\ P} & \textbf{Cit.\ R} & \textbf{Hall.} & \textbf{Corr.\ (mean)} & \textbf{Corr.\ (4--5)} \\
+\midrule
+LLM-only & 0.5217 & N/A & N/A & 0.4348 & 2.13 & 17.4\% \\
+Vanilla RAG & 0.8261 & 0.5870 & 0.8261 & 0.1739 & 3.52 & 60.9\% \\
+GraphRAG & 0.8696 & 0.7826 & 0.4783 & 0.1304 & 3.74 & 65.2\% \\
+\midrule
+\textbf{Proposed} & \textbf{0.9783} & \textbf{0.9130} & \textbf{0.9565} & \textbf{0.0217} & \textbf{4.74} & \textbf{95.7\%} \\
+\bottomrule
+\end{tabularx}
+\caption{Faithfulness, citation quality, hallucination rate, and answer correctness on the test set}
+\label{tab:comparison}
+\end{table}
+

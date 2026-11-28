@@ -18,24 +18,15 @@ import {
   ChevronRight,
   Info,
 } from "lucide-react";
-import Badge from "../common/Badge";
-import Button from "../common/Button";
-import { useNavigate, useLocation } from "react-router-dom";
-import { useReasoner } from "../../context/ReasonerContext";
-import canonicalQueriesData from "../../data/canonical_1000_queries.json";
-
-// Stable reference to the canonical queries dataset
-const ALL_QUERIES = Array.isArray(canonicalQueriesData) ? canonicalQueriesData : [];
-
-export default function BilingualQueryLibrarySection() {
+import Badge from "../../common/Badge";
+import Button from "../../common/Button";
+import { useNavigate } from "react-router-dom";
+import { useReasoner } from "../../../context/ReasonerContext";
+/** @param {{ queries: typeof import("../../../../public/data/canonical_1000_queries.json") }} props */
+export default function BilingualQueryLibrarySection({ queries }) {
   const navigate = useNavigate();
-  const location = useLocation();
 
   const {
-    setQueryText,
-    setQueryType,
-    setDepth,
-    setFocus,
     runAnalyze,
     handleSelectExample,
   } = useReasoner();
@@ -55,23 +46,19 @@ export default function BilingualQueryLibrarySection() {
 
   // Interactivity feedback states
   const [copiedId, setCopiedId] = useState(null);
-  const [highlightedId, setHighlightedId] = useState(null);
   const [toastMessage, setToastMessage] = useState(null);
   const [expandedDetailsId, setExpandedDetailsId] = useState(null);
 
   const sectionRef = useRef(null);
   const toastTimerRef = useRef(null);
-  const highlightTimerRef = useRef(null);
   const copyTimerRef = useRef(null);
 
   // Clean up any pending timers on unmount
   useEffect(() => {
     const toastRef = toastTimerRef;
-    const highlightRef = highlightTimerRef;
     const copyRef = copyTimerRef;
     return () => {
       if (toastRef.current) clearTimeout(toastRef.current);
-      if (highlightRef.current) clearTimeout(highlightRef.current);
       if (copyRef.current) clearTimeout(copyRef.current);
     };
   }, []);
@@ -88,11 +75,11 @@ export default function BilingualQueryLibrarySection() {
   // Theme lists with counts
   const themeList = useMemo(() => {
     const counts = {};
-    for (const q of ALL_QUERIES) {
+    for (const q of queries) {
       counts[q.theme] = (counts[q.theme] || 0) + 1;
     }
     return [
-      { id: "all", label: "All Inquiries (அனைத்தும்)", count: ALL_QUERIES.length },
+      { id: "all", label: "All Inquiries (அனைத்தும்)", count: queries.length },
       { id: "Grammar", label: "Grammar (இலக்கணம்)", count: counts["Grammar"] || 0 },
       { id: "Akam", label: "Akam Love (அகத்திணை)", count: counts["Akam"] || 0 },
       { id: "Puram", label: "Puram Heroics (புறத்திணை)", count: counts["Puram"] || 0 },
@@ -101,21 +88,21 @@ export default function BilingualQueryLibrarySection() {
       { id: "Commentary", label: "Commentary (உரை மரபு)", count: counts["Commentary"] || 0 },
       { id: "Meta", label: "Meta & Poetics (மெய்யியல்)", count: (counts["Meta"] || 0) + (counts["Porul"] || 0) },
     ];
-  }, []);
+  }, [queries]);
 
   // Unique landscapes / thinai list
   const thinaiList = useMemo(() => {
     const s = new Set();
-    for (const q of ALL_QUERIES) {
+    for (const q of queries) {
       if (q.thinai) s.add(q.thinai);
     }
     return Array.from(s).sort();
-  }, []);
+  }, [queries]);
 
   // Client-side filtering with memoization
   const filteredQueries = useMemo(() => {
     const searchLower = searchTerm.trim().toLowerCase();
-    return ALL_QUERIES.filter((q) => {
+    return queries.filter((q) => {
       // Theme filter
       if (selectedTheme !== "all") {
         if (selectedTheme === "Meta") {
@@ -160,7 +147,7 @@ export default function BilingualQueryLibrarySection() {
 
       return true;
     });
-  }, [searchTerm, selectedTheme, selectedType, selectedDifficulty, selectedThinai]);
+  }, [queries, searchTerm, selectedTheme, selectedType, selectedDifficulty, selectedThinai]);
 
   // Pagination calculation
   const totalPages = Math.ceil(filteredQueries.length / pageSize) || 1;
@@ -194,59 +181,15 @@ export default function BilingualQueryLibrarySection() {
   const handleLoadQuery = (q, shouldExecute = false) => {
     if (!q) return;
 
-    if (handleSelectExample) {
-      handleSelectExample({
-        id: q.id,
-        query: q.query,
-        queryType: q.queryType || "Why / Justification",
-        depth: q.depth || 2,
-        focus: q.theme === "Culture" ? "Judgment / Justice" : "Relationship",
-        corpusName: "Tolkāppiyam (தொல்காப்பியம்)",
-        translation: q.description || q.tamilQuery,
-        description: q.description,
-      });
-    } else {
-      setQueryText(q.query);
-      if (q.queryType) setQueryType(q.queryType);
-      if (q.depth) setDepth(q.depth);
-      setFocus(q.theme === "Culture" ? "Judgment / Justice" : "Relationship");
-    }
-
-    setHighlightedId(q.id);
-    if (highlightTimerRef.current) clearTimeout(highlightTimerRef.current);
-    highlightTimerRef.current = setTimeout(() => setHighlightedId(null), 3000);
-
-    if (shouldExecute) {
-      showToast(`Loaded "${q.id}" and executing epistemic analysis...`);
-    } else {
-      showToast(`Inquiry "${q.id}" loaded into Query Center.`);
-    }
-
-    if (location.pathname !== "/query-center") {
-      navigate("/query-center");
-      if (shouldExecute) {
-        setTimeout(() => {
-          if (runAnalyze) runAnalyze();
-        }, 300);
-      }
-    } else {
-      if (shouldExecute) {
-        setTimeout(() => {
-          if (runAnalyze) runAnalyze();
-        }, 150);
-      }
-
-      // Smooth scroll back to Query Input textarea
-      const queryInputEl = document.querySelector('textarea[placeholder*="Classical Tamil"]');
-      if (queryInputEl) {
-        queryInputEl.scrollIntoView({ behavior: "smooth", block: "center" });
-        setTimeout(() => {
-          queryInputEl.focus();
-        }, 400);
-      } else {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-    }
+    const example = {
+      query: q.query,
+      queryType: q.queryType || "Why / Justification",
+      depth: q.depth || 2,
+      focus: q.theme === "Culture" ? "Judgment / Justice" : "Relationship",
+    };
+    handleSelectExample(example);
+    navigate("/query-center");
+    if (shouldExecute) runAnalyze(example);
   };
 
   const handleCopyQuery = (q) => {
@@ -262,15 +205,15 @@ export default function BilingualQueryLibrarySection() {
   };
 
   const handlePickRandom = () => {
-    if (ALL_QUERIES.length === 0) return;
-    const randomIndex = Math.floor(Math.random() * ALL_QUERIES.length);
-    const randomQ = ALL_QUERIES[randomIndex];
+    if (queries.length === 0) return;
+    const randomIndex = Math.floor(Math.random() * queries.length);
+    const randomQ = queries[randomIndex];
     handleLoadQuery(randomQ, false);
   };
 
   const handleDownloadDataset = (format = "json") => {
     if (format === "json") {
-      const blob = new Blob([JSON.stringify(ALL_QUERIES, null, 2)], {
+      const blob = new Blob([JSON.stringify(queries, null, 2)], {
         type: "application/json;charset=utf-8",
       });
       const url = URL.createObjectURL(blob);
@@ -296,7 +239,7 @@ export default function BilingualQueryLibrarySection() {
         "relation",
         "canonicalForm",
       ];
-      const rows = ALL_QUERIES.map((q) =>
+      const rows = queries.map((q) =>
         headers
           .map((h) => {
             const val = q[h] || "";
@@ -503,6 +446,7 @@ export default function BilingualQueryLibrarySection() {
                   type="text"
                   value={searchTerm}
                   onChange={(e) => handleSearchChange(e.target.value)}
+                  aria-label="Search research queries"
                   placeholder="Search queries by English keyword, Tamil term (எழுத்து, திணை), sutra ID, or concept..."
                   className="w-full bg-white border border-slate-200 hover:border-slate-300 rounded-xl pl-9 pr-9 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 shadow-xs outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all font-sans"
                 />
@@ -522,6 +466,7 @@ export default function BilingualQueryLibrarySection() {
               <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
                 {/* Query Type Select */}
                 <select
+                  aria-label="Query type"
                   value={selectedType}
                   onChange={(e) => {
                     setSelectedType(e.target.value);
@@ -538,6 +483,7 @@ export default function BilingualQueryLibrarySection() {
 
                 {/* Difficulty Select */}
                 <select
+                  aria-label="Difficulty"
                   value={selectedDifficulty}
                   onChange={(e) => {
                     setSelectedDifficulty(e.target.value);
@@ -553,6 +499,7 @@ export default function BilingualQueryLibrarySection() {
 
                 {/* Landscape / Thinai Select */}
                 <select
+                  aria-label="Landscape"
                   value={selectedThinai}
                   onChange={(e) => {
                     setSelectedThinai(e.target.value);
@@ -608,7 +555,7 @@ export default function BilingualQueryLibrarySection() {
                   {Math.min(safeCurrentPage * pageSize, filteredQueries.length)} of{" "}
                   <strong className="text-indigo-700">{filteredQueries.length}</strong> matching inquiries
                 </span>
-                {filteredQueries.length !== ALL_QUERIES.length && (
+                {filteredQueries.length !== queries.length && (
                   <Badge variant="blue" size="xs">
                     Filtered
                   </Badge>
@@ -652,18 +599,13 @@ export default function BilingualQueryLibrarySection() {
           {viewMode === "grid" && filteredQueries.length > 0 && (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {paginatedQueries.map((q) => {
-                const isSelected = highlightedId === q.id;
                 const isCopied = copiedId === q.id;
                 const isExpandedDetails = expandedDetailsId === q.id;
 
                 return (
                   <div
                     key={q.id}
-                    className={`bg-white rounded-xl border transition-all duration-150 flex flex-col justify-between hover:shadow-md hover:border-indigo-300 group p-4 relative ${
-                      isSelected
-                        ? "border-indigo-600 ring-2 ring-indigo-500/20 bg-indigo-50/20"
-                        : "border-slate-200"
-                    }`}
+                    className="bg-white rounded-xl border transition-all duration-150 flex flex-col justify-between hover:shadow-md hover:border-indigo-300 group p-4 relative border-slate-200"
                   >
                     {/* Top Meta Header */}
                     <div>
@@ -887,6 +829,7 @@ export default function BilingualQueryLibrarySection() {
               <div className="flex items-center gap-2 text-xs text-slate-600">
                 <span>Per page:</span>
                 <select
+                  aria-label="Queries per page"
                   value={pageSize}
                   onChange={(e) => {
                     setPageSize(Number(e.target.value));

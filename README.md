@@ -202,17 +202,16 @@ flowchart TD
 │   ├── 📄 config.py                     # Central configuration loader
 │   └── 📄 requirements.txt              # Python dependencies
 ├── 📂 public/                           # Static public assets
+│   ├── 📂 data/
+│   │   └── 📄 canonical_1000_queries.json # Curated 1,000 benchmark queries
 ├── 📂 src/
-│   ├── 📂 assets/                       # Images, logos, and illustrations
 │   ├── 📂 components/
-│   │   ├── 📂 common/                   # Reusable UI (D3 Knowledge Graph, Buttons, Cards)
+│   │   ├── 📂 common/                   # Reusable UI (buttons, cards, badges)
 │   │   ├── 📂 dashboard/                # Pancavayava cards, proof trace pipelines, evidence
 │   │   │   └── 📂 overview/             # Tiṇai landscape explorer, Pramāṇa matrix, KPIs
 │   │   └── 📂 layout/                   # Header & Sidebar navigation
 │   ├── 📂 context/
 │   │   └── 📄 ReasonerContext.jsx       # Global application state store
-│   ├── 📂 data/
-│   │   └── 📄 canonical_1000_queries.json # Curated 1,000 benchmark queries
 │   ├── 📂 services/                     # Frontend API clients, graph normalization, language
 │   ├── 📄 App.jsx                       # Application view router
 │   └── 📄 main.jsx                      # React entrypoint

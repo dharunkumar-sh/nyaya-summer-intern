@@ -1,0 +1,20 @@
+\begin{table}[!htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.4}
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X r r r r r r@{}}
+\toprule
+\textbf{System} & \textbf{P@5} & \textbf{P@10} & \textbf{R@10} & \textbf{F1@10} & \textbf{MRR} & \textbf{nDCG@10} \\
+\midrule
+BM25 & 0.1652 & 0.1000 & 1.0000 & 0.1818 & 0.6188 & 0.7100 \\
+Dense & 0.1913 & 0.1000 & 1.0000 & 0.1818 & 0.7101 & 0.7827 \\
+Hybrid (RRF) & 0.1913 & 0.1000 & 1.0000 & 0.1818 & 0.8116 & 0.8573 \\
+GraphRAG & 0.0957 & 0.0478 & 0.4783 & 0.0870 & 0.4783 & 0.4783 \\
+\midrule
+\textbf{Proposed} & \textbf{0.1652} & \textbf{0.1000} & \textbf{1.0000} & \textbf{0.1818} & \textbf{0.7971} & \textbf{0.8446} \\
+\bottomrule
+\end{tabularx}
+\caption{Retrieval results on the test set, with 95\% bootstrap confidence intervals in the supplementary material}
+\label{tab:retrieval}
+\end{table}

@@ -8,11 +8,9 @@ import {
   BarChart3,
   Activity,
   ChevronRight,
-  Database,
   RefreshCw,
   Library,
 } from "lucide-react";
-import Badge from "../common/Badge";
 import { NavLink } from "react-router-dom";
 import { useReasoner } from "../../context/ReasonerContext";
 
@@ -92,8 +90,6 @@ const ROUTE_GROUPS = [
 
 export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
   const {
-    corpus,
-    isLoadingCorpus,
     graphStatistics,
     graphHealth,
     isLoadingStats,
@@ -101,18 +97,6 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
     refreshStats,
   } = useReasoner();
 
-  const currentCorpus = corpus || {
-    name: "Tolkāppiyam",
-    tamilName: "தொல்காப்பியம்",
-    total_sutras_canonical: 1610,
-    indexed_sutras_active: 6,
-    formattedCount: "1,610 Sūtras",
-  };
-
-  const totalSutras =
-    currentCorpus.total_sutras_canonical ||
-    currentCorpus.totalSutras ||
-    1610;
 
   // SVG Circular Gauge calculations for live KG Health
   const radius = 32;
@@ -190,58 +174,23 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
       )}
 
       {/* Sidebar Container — Fixed on the left */}
-      <aside
+      <aside id="workspace-sidebar"
         className={`fixed top-16 bottom-0 left-0 z-40 w-80 max-w-[85vw] bg-[#090f1d] border-r border-slate-800/90 flex flex-col transition-transform duration-300 ease-in-out lg:translate-x-0 select-none shadow-lg ${
-          sidebarOpen ? "translate-x-0" : "-translate-x-full"
+          sidebarOpen ? "translate-x-0" : "invisible -translate-x-full lg:visible"
         }`}
       >
         {/* Scrollable Main Area with Sleek Custom Scrollbar */}
-        <div className="flex-1 overflow-y-auto px-3.5 py-4 space-y-5 text-slate-300 text-xs">
-          {/* SECTION 1: Dedicated Corpus Card — Tolkāppiyam */}
-          <div className="rounded-xl bg-slate-900/80 border border-slate-800 p-3.5 shadow-2xs">
-            {/* Header row */}
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-purple-300/90 flex items-center gap-1.5">
-                <Database className="w-3.5 h-3.5 text-purple-400" />
-                Active Corpus
-              </span>
-              {isLoadingCorpus && (
-                <span className="text-[9px] font-mono text-purple-400 animate-pulse">
-                  Syncing...
-                </span>
-              )}
-            </div>
-
-            {/* Corpus Title & Subtitle */}
-            <div className="flex items-center justify-between gap-2">
-              <div className="min-w-0">
-                <div className="font-bold text-sm text-slate-100 font-serif leading-tight truncate">
-                  {currentCorpus.name}
-                </div>
-                <div className="text-[11px] text-purple-300/80 font-serif mt-0.5 truncate">
-                  {currentCorpus.tamilName}
-                </div>
-              </div>
-              <Badge variant="purpleDark" size="xs">
-                {isLoadingCorpus
-                  ? "..."
-                  : `${totalSutras.toLocaleString()} Sūtras`}
-              </Badge>
-            </div>
-
-          </div>
-
-          {/* SECTION 2: Categorized Navigation Routes */}
-          <nav className="space-y-4">
+        <div className="flex-1 min-h-0 overflow-y-auto px-4 py-5 flex flex-col text-slate-300 text-xs">
+          <nav className="space-y-6">
             {ROUTE_GROUPS.map((group) => (
-              <div key={group.groupTitle} className="space-y-1.5">
+              <div key={group.groupTitle} className="space-y-2">
                 {/* Group Heading */}
-                <div className="px-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                <div className="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">
                   {group.groupTitle}
                 </div>
 
                 {/* Group Routes List */}
-                <div className="space-y-1">
+                <div className="space-y-1.5">
                   {group.routes.map((route) => {
                     const IconComp = route.icon;
 
@@ -304,7 +253,7 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
           </nav>
 
           {/* SECTION 3: Unified Knowledge Graph & Epistemic Health Card */}
-          <div className="rounded-xl bg-slate-900/80 border border-slate-800 p-3.5 shadow-2xs space-y-3">
+          <div className="mt-auto pt-7 rounded-xl bg-slate-900/80 border border-slate-800 p-3.5 shadow-2xs space-y-3">
             {/* Title */}
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
@@ -468,17 +417,6 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
 
           </div>
 
-          {/* Thirukkural quote at the end of the scrollable sidebar content */}
-          <div className="rounded-xl bg-slate-900/70 border border-slate-800/90 px-4 py-4 text-center shadow-2xs">
-            <p className="tamil-font text-sm leading-8 text-slate-200">
-              “அறிவுடையார் எல்லாம்
-              <br />
-              உடையுடையார் வெள்ளாம்”
-            </p>
-            <p className="mt-2 text-[11px] font-serif text-slate-400">
-              — திருக்குறள் (391)
-            </p>
-          </div>
         </div>
       </aside>
     </>

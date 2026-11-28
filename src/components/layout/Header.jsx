@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Languages, Sun, Moon } from 'lucide-react';
 import { useReasoner } from '../../context/ReasonerContext';
 
 export default function Header({
@@ -8,34 +7,8 @@ export default function Header({
   activeCorpus = null,
 }) {
   const reasoner = useReasoner();
-  const {
-    corpus,
-    systemStatus,
-    isLoadingSystemStatus,
-    systemStatusError,
-    refetchSystemStatus,
-    isBackendOnline,
-    isNeo4jOnline,
-    isSystemDegraded,
-  } = reasoner || {};
+  const { corpus, theme = 'light', setTheme, language = 'en', setLanguage } = reasoner || {};
   const currentCorpus = corpus || activeCorpus;
-
-  const [showStatusMenu, setShowStatusMenu] = useState(false);
-
-  // Status badge styling
-  const statusColor = !isBackendOnline || systemStatusError
-    ? "bg-rose-500"
-    : isSystemDegraded
-    ? "bg-amber-400"
-    : "bg-emerald-400";
-
-  const statusLabel = isLoadingSystemStatus
-    ? "Checking..."
-    : !isBackendOnline || systemStatusError
-    ? "Backend Offline"
-    : isSystemDegraded
-    ? (isNeo4jOnline ? "Degraded" : "Neo4j Offline")
-    : "All Systems Operational";
 
   return (
     <header className="sticky top-0 z-40 w-full bg-[#0a1020] border-b border-slate-800/90 text-white shadow-md select-none">
@@ -45,8 +18,10 @@ export default function Header({
           <button
             type="button"
             onClick={() => setSidebarOpen(!sidebarOpen)}
-            className="lg:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/80 transition-colors focus:outline-none"
+            className="lg:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/80 transition-colors focus:outline-none cursor-pointer"
             aria-label="Toggle Navigation"
+            aria-expanded={sidebarOpen}
+            aria-controls="workspace-sidebar"
           >
             {sidebarOpen ? (
               <X className="w-5 h-5" />
@@ -81,98 +56,14 @@ export default function Header({
           </div>
         </div>
 
-        {/* Right: Real-Time System Health Pill & Corpus Status */}
+        {/* Right: Language, Theme, and Corpus Controls */}
         <div className="flex items-center gap-2 sm:gap-3 shrink-0 relative">
-          {/* Dynamic Unified System Status Pill with Dropdown */}
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => setShowStatusMenu(!showStatusMenu)}
-              className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-900/90 hover:bg-slate-850 border border-slate-800 text-xs text-slate-300 transition-colors cursor-pointer"
-              title="Click to view real-time service connectivity diagnostics"
-            >
-              <span className={`w-2 h-2 rounded-full ${statusColor} ${isLoadingSystemStatus ? 'animate-pulse' : (isBackendOnline ? 'animate-pulse' : '')}`} />
-              <span className="hidden sm:inline font-medium text-[11px] text-slate-300">
-                {statusLabel}
-              </span>
-            </button>
-
-            {/* Dropdown Diagnostics Card */}
-            {showStatusMenu && (
-              <div
-                className="absolute right-0 mt-2 w-72 rounded-xl bg-slate-900 border border-slate-800 shadow-2xl p-3 z-50 text-xs animate-in fade-in slide-in-from-top-2 duration-150"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <div className="flex items-center justify-between pb-2 border-b border-slate-800">
-                  <span className="font-semibold text-slate-200">System Diagnostics</span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (refetchSystemStatus) refetchSystemStatus();
-                    }}
-                    disabled={isLoadingSystemStatus}
-                    className="text-[10px] text-purple-400 hover:text-purple-300 transition-colors font-mono cursor-pointer"
-                  >
-                    {isLoadingSystemStatus ? "Pinging..." : "↻ Re-ping"}
-                  </button>
-                </div>
-
-                <div className="mt-2.5 space-y-2">
-                  {/* Service 1: Flask Application */}
-                  <div className="flex items-center justify-between text-[11px]">
-                    <span className="text-slate-400">Flask Core App:</span>
-                    <span className="font-mono flex items-center gap-1.5">
-                      <span className={`w-1.5 h-1.5 rounded-full ${isBackendOnline ? 'bg-emerald-400' : 'bg-rose-500'}`} />
-                      <span className={isBackendOnline ? 'text-emerald-400' : 'text-rose-400'}>
-                        {isBackendOnline ? `${systemStatus?.services?.application?.latency_ms ?? 0}ms` : 'Offline'}
-                      </span>
-                    </span>
-                  </div>
-
-                  {/* Service 2: Neo4j Aura */}
-                  <div className="flex items-center justify-between text-[11px]">
-                    <span className="text-slate-400">Neo4j Aura Graph:</span>
-                    <span className="font-mono flex items-center gap-1.5">
-                      <span className={`w-1.5 h-1.5 rounded-full ${isNeo4jOnline ? 'bg-emerald-400' : 'bg-amber-400'}`} />
-                      <span className={isNeo4jOnline ? 'text-emerald-400' : 'text-amber-400'}>
-                        {isNeo4jOnline
-                          ? `${systemStatus?.services?.database?.latency_ms ?? 0}ms`
-                          : 'Disconnected'}
-                      </span>
-                    </span>
-                  </div>
-
-                  {/* Service 3: Hybrid RAG Engine */}
-                  <div className="flex items-center justify-between text-[11px]">
-                    <span className="text-slate-400">RAG Index (FAISS):</span>
-                    <span className="font-mono flex items-center gap-1.5">
-                      <span className={`w-1.5 h-1.5 rounded-full ${systemStatus?.services?.retrieval?.healthy ? 'bg-emerald-400' : 'bg-slate-500'}`} />
-                      <span className="text-slate-300">
-                        {systemStatus?.services?.retrieval?.faiss_indexed_chunks ?? 0} Chunks
-                      </span>
-                    </span>
-                  </div>
-
-                  {/* Service 4: Hierarchical Knowledge Graph */}
-                  <div className="flex items-center justify-between text-[11px]">
-                    <span className="text-slate-400">Knowledge Graph:</span>
-                    <span className="font-mono flex items-center gap-1.5">
-                      <span className={`w-1.5 h-1.5 rounded-full ${systemStatus?.services?.knowledge_graph?.healthy ? 'bg-emerald-400' : 'bg-slate-500'}`} />
-                      <span className="text-slate-300">
-                        {systemStatus?.services?.knowledge_graph?.total_nodes ?? 0} Nodes
-                      </span>
-                    </span>
-                  </div>
-                </div>
-
-                <div className="mt-2.5 pt-2 border-t border-slate-800 text-[10px] text-slate-500 flex justify-between">
-                  <span>Zero Credential Exposure</span>
-                  <span className="text-purple-400/80 font-mono">Status: {systemStatus?.status || 'Unknown'}</span>
-                </div>
-              </div>
-            )}
-          </div>
-
+          <button type="button" onClick={() => setLanguage?.(language === 'en' ? 'ta' : 'en')} aria-label={language === 'en' ? 'Switch to Tamil' : 'Switch to English'} title={language === 'en' ? 'Switch to Tamil' : 'Switch to English'} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 px-2 py-1.5 text-xs text-slate-200 hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 cursor-pointer">
+            <Languages className="h-4 w-4" aria-hidden="true" /><span>{language === 'en' ? 'தமிழ்' : 'EN'}</span>
+          </button>
+          <button type="button" onClick={() => setTheme?.(theme === 'light' ? 'dark' : 'light')} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`} title={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`} className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700 text-slate-200 hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 cursor-pointer">
+            {theme === 'light' ? <Moon className="h-4 w-4" aria-hidden="true" /> : <Sun className="h-4 w-4" aria-hidden="true" />}
+          </button>
           {currentCorpus && (
             <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 text-xs text-slate-300">
               <span className="text-slate-400">Corpus:</span>

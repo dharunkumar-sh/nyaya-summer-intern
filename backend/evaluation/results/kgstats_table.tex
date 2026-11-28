@@ -1,0 +1,33 @@
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{8pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X r@{}}
+\toprule
+\textbf{Element} & \textbf{Count (sample)} \\
+\midrule
+Passage nodes (sūtras) & 6 \\
+Section nodes & 5 \\
+Concept nodes & 5 \\
+Entity nodes & 6 \\
+Rule nodes & 0 \\
+Event nodes & 1 \\
+Evidence nodes (Sangam verses) & 0 \\
+\midrule
+\texttt{CONTAINS\_PASSAGE} edges & 6 \\
+\texttt{HAS\_PASSAGE} edges & 6 \\
+\texttt{CONTAINS\_SECTION} edges & 5 \\
+\texttt{HAS\_SECTION} edges & 5 \\
+\texttt{CONTAINS\_WORK} edges & 1 \\
+\texttt{HAS\_WORK} edges & 1 \\
+\texttt{EXPOSES\_CONCEPT} edges & 1 \\
+\midrule
+Average node degree (sample subgraph) & 3.57 \\
+Provenance coverage (nodes with \texttt{src\_id}) & 0 of 25 sample nodes \\
+\bottomrule
+\end{tabularx}
+\caption{Statistics of the Hierarchical Knowledge Graph, from a 25-node and 25-relationship sample of the graph. The counts are sample counts, not totals.}
+\label{tab:kgstats}
+\end{table}
+

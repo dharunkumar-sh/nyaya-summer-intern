@@ -2,7 +2,6 @@
 Utility script to generate exactly 1000 high-quality mixed Tamil and English queries
 based on Ontology.csv (1,000 canonical concepts) and Query_Mapping.csv (2,640 query records).
 Saves output to:
-- src/data/canonical_1000_queries.json
 - public/data/canonical_1000_queries.json
 - backend/data/processed/canonical_1000_queries.json
 """
@@ -18,11 +17,9 @@ ROOT_DIR = Path(__file__).resolve().parent.parent.parent
 ONTOLOGY_CSV = ROOT_DIR / "backend" / "data" / "raw" / "Ontology.csv"
 QUERY_MAPPING_CSV = ROOT_DIR / "backend" / "dataset" / "Query_Mapping.csv"
 
-SRC_DATA_DIR = ROOT_DIR / "src" / "data"
 PUBLIC_DATA_DIR = ROOT_DIR / "public" / "data"
 BACKEND_DATA_DIR = ROOT_DIR / "backend" / "data" / "processed"
 
-SRC_DATA_DIR.mkdir(parents=True, exist_ok=True)
 PUBLIC_DATA_DIR.mkdir(parents=True, exist_ok=True)
 BACKEND_DATA_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -293,7 +290,6 @@ def run():
 
     # Write files
     for path in [
-        SRC_DATA_DIR / "canonical_1000_queries.json",
         PUBLIC_DATA_DIR / "canonical_1000_queries.json",
         BACKEND_DATA_DIR / "canonical_1000_queries.json",
     ]:

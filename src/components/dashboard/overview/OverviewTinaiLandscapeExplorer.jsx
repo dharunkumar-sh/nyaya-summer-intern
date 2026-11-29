@@ -177,9 +177,12 @@ export default function OverviewTinaiLandscapeExplorer() {
                     src={tinai.image}
                     srcSet={landscapeSources(tinai.image)}
                     sizes="78px"
+                    width={78}
+                    height={78}
                     alt={`${tinai.name} landscape`}
                     className="w-19.5 h-19.5 object-cover transition-transform duration-300 drop-shadow-xs"
                     loading="lazy"
+                    decoding="async"
                   />
 
                   {/* Active Indicator Badge */}
@@ -218,9 +221,12 @@ export default function OverviewTinaiLandscapeExplorer() {
             <div className="relative w-full md:w-52 h-40 md:h-auto rounded-2xl border border-slate-200/90 bg-linear-to-br from-white via-slate-50 to-slate-100 shadow-xs flex flex-col items-center justify-center p-4 shrink-0">
               <img
                 loading="lazy"
+                decoding="async"
                 src={activeTinai.image}
                 srcSet={landscapeSources(activeTinai.image)}
                 sizes="(min-width: 640px) 96px, 80px"
+                width={96}
+                height={96}
                 alt={`${activeTinai.name} terrain`}
                 className="w-20 h-20 sm:w-24 sm:h-24 object-contain drop-shadow-sm transition-transform duration-300 hover:scale-105"
               />

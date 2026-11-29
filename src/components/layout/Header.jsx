@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { Menu, X, Languages, Sun, Moon } from 'lucide-react';
 import { useReasoner } from '../../context/ReasonerContext';
 import { useTheme } from '../../context/ThemeContext';
@@ -38,16 +39,22 @@ export default function Header({
             <div className="p-1 rounded-xl bg-slate-900/90 border border-purple-500/30 shadow-inner flex items-center justify-center shrink-0">
               <img
                 src="/logo.png"
-                alt="Application Logo"
+                alt="TolNyāya Logo"
+                width={32}
+                height={32}
+                decoding="async"
                 className="w-7 h-7 sm:w-8 sm:h-8 object-contain drop-shadow-[0_1px_4px_rgba(168,85,247,0.4)]"
               />
             </div>
 
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h1 className="text-sm sm:text-base md:text-lg font-bold text-slate-100 tracking-tight leading-tight">
+                <Link
+                  to="/"
+                  className="text-sm sm:text-base md:text-lg font-bold text-slate-100 tracking-tight leading-tight hover:text-white"
+                >
                   Tol<span className="text-purple-400">Nyāya</span>
-                </h1>
+                </Link>
                 <span className="hidden xs:inline-block px-1.5 py-0.5 rounded text-[10px] font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/30">
                   v2.6
                 </span>

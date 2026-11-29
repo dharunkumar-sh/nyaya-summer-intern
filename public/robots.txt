@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Disallow API endpoints and legacy redirect aliases
+Disallow: /api/
+Disallow: /dashboard
+Disallow: /queries
+Disallow: /library
+
+Sitemap: https://tolnyaya.org/sitemap.xml

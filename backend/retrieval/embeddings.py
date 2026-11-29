@@ -9,9 +9,14 @@ Supports:
 from __future__ import annotations
 
 import math
+import os
+from threading import Lock
 import numpy as np
 from typing import List, Dict, Optional, Union
-from collections import Counter
+from collections import Counter, OrderedDict
+from hashlib import sha256
+from concurrent.futures import Future
+from itertools import islice
 from preprocessing.tamil_normalizer import TamilNormalizer
 from core.logger import logger
 
@@ -176,11 +181,68 @@ class DenseNgramEmbeddingGenerator:
         return len(self.vocabulary) if self.is_fitted else (self.fixed_dim or 64)
 
 
+class _QueryVectorCache:
+    """Batch waiting queries on a single model, keeping cache hits off the inference lock."""
+
+    def __init__(self):
+        self.lock = Lock()
+        self.vectors = OrderedDict()
+        self.pending = OrderedDict()
+
+    def clear(self):
+        with self.lock:
+            self.vectors = OrderedDict()
+
+    def encode(self, text, model, inference_lock):
+        key = sha256(text.encode("utf-8", errors="surrogatepass")).digest()
+        with self.lock:
+            vector = self.vectors.get(key)
+            if vector is not None:
+                self.vectors.move_to_end(key)
+                return vector.copy()
+            if key not in self.pending:
+                self.pending[key] = (text, Future())
+            _, future = self.pending[key]
+
+        with inference_lock:
+            if not future.done():
+                with self.lock:
+                    cache = self.vectors
+                    # Always include this caller, plus other queries already waiting.
+                    batch = dict(islice(self.pending.items(), 15))
+                    batch[key] = self.pending[key]
+                try:
+                    vectors = model.encode(
+                        [entry[0] for entry in batch.values()],
+                        convert_to_numpy=True, normalize_embeddings=True,
+                    ).astype(np.float32)
+                    if len(vectors) != len(batch):
+                        raise ValueError("Unexpected embedding batch size")
+                    with self.lock:
+                        for (digest, (_, result)), vector in zip(batch.items(), vectors):
+                            cached = vector.copy()
+                            cache[digest] = cached
+                            result.set_result(cached)
+                            del self.pending[digest]
+                        while len(cache) > 256:
+                            cache.popitem(last=False)
+                except Exception as exc:
+                    with self.lock:
+                        for digest, (_, result) in batch.items():
+                            if not result.done():
+                                result.set_exception(exc)
+                                del self.pending[digest]
+        return future.result().copy()
+
+
 class SentenceTransformerEmbeddingGenerator:
     """
     SentenceTransformers embedding wrapper with automatic fallback to DenseNgramEmbeddingGenerator.
     Ensures all vectors are L2-normalized float32 arrays for exact cosine similarity via inner product.
     """
+
+    _models = {}
+    _load_lock = Lock()
 
     def __init__(
         self,
@@ -192,16 +254,22 @@ class SentenceTransformerEmbeddingGenerator:
         self.shared_space = True
         self._st_model = None
         self._fallback_encoder = DenseNgramEmbeddingGenerator(fixed_dim=fallback_dim)
-        self._init_model()
+        if os.getenv("TESTING_OFFLINE") != "true":
+            with self._load_lock:
+                cached = self._models.get(self.model_name)
+                if cached is None:
+                    self._init_model()
+                    if self._st_model is not None:
+                        self._encode_lock = Lock()
+                        self._query_vectors = _QueryVectorCache()
+                        self._models[self.model_name] = self._st_model, self._encode_lock, self._query_vectors
+                else:
+                    self._st_model, self._encode_lock, self._query_vectors = cached
 
     def _init_model(self):
         """Attempts to load SentenceTransformer; falls back to n-gram if offline or unavailable."""
         try:
-            import os
             from sentence_transformers import SentenceTransformer
-            if os.getenv("TESTING_OFFLINE") == "true":
-                self._st_model = None
-                return
 
             try:
                 self._st_model = SentenceTransformer(self.model_name, local_files_only=True)
@@ -228,7 +296,8 @@ class SentenceTransformerEmbeddingGenerator:
         """Encodes texts into L2-normalized float32 dense vector representations."""
         if self._st_model is not None:
             try:
-                embeddings = self._st_model.encode(texts, convert_to_numpy=True, normalize_embeddings=True)
+                with self._encode_lock:
+                    embeddings = self._st_model.encode(texts, convert_to_numpy=True, normalize_embeddings=True)
                 return embeddings.astype(np.float32)
             except Exception as e:
                 logger.warning(f"SentenceTransformer encoding failed: {e}. Using fallback.")
@@ -238,7 +307,20 @@ class SentenceTransformerEmbeddingGenerator:
 
     def encode_one(self, text: str) -> np.ndarray:
         """Encodes a single text string."""
-        return self.encode([text])[0]
+        if self._st_model is None or len(text) > 2048:
+            return self.encode([text])[0]
+        try:
+            return self._query_vectors.encode(text, self._st_model, self._encode_lock)
+        except Exception as exc:
+            logger.warning("SentenceTransformer query encoding failed: %s", exc)
+            return self._fallback_encoder.encode_one(text)
+
+    @classmethod
+    def clear_query_vectors(cls) -> None:
+        with cls._load_lock:
+            for _, lock, vectors in cls._models.values():
+                with lock:
+                    vectors.clear()
 
     @property
     def dimension(self) -> int:

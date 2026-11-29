@@ -8,7 +8,6 @@ import {
   X,
   HelpCircle,
   Layers,
-  CheckCircle2,
   AlertTriangle,
   AlertCircle,
   Clock,
@@ -17,6 +16,7 @@ import {
 } from "lucide-react";
 import Badge from "../common/Badge";
 import Button from "../common/Button";
+import ThemedSelect from "../common/ThemedSelect";
 import { useReasoner } from "../../context/ReasonerContext";
 
 export default function QueryInputCard() {
@@ -39,7 +39,6 @@ export default function QueryInputCard() {
     corpus,
     queryStatus,
     queryError,
-    queryStats,
     clearQueryStatus,
   } = useReasoner();
 
@@ -114,7 +113,7 @@ export default function QueryInputCard() {
                 <div className="flex items-center justify-between px-2.5 py-1.5 border-b border-purple-100 bg-purple-50/50 rounded-xl mb-1.5">
                   <span className="text-[11px] font-bold text-purple-900 uppercase tracking-wider flex items-center gap-1.5">
                     <BookOpen className="w-3.5 h-3.5 text-purple-600" />
-                    Canonical Research Inquiries
+                    Sample Questions
                   </span>
                   <button
                     type="button"
@@ -127,40 +126,23 @@ export default function QueryInputCard() {
                 </div>
 
                 <div className="max-h-72 overflow-y-auto space-y-1.5 pr-1">
-                  {(researchExamples || []).map((ex) => {
-                    const corpusLabel = (
-                      ex?.corpusName ||
-                      corpus?.name ||
-                      "Tolkāppiyam"
-                    ).split(" ")[0];
-                    const subtitle =
-                      ex?.translation || ex?.description || ex?.title || "";
-                    return (
-                      <button
-                        key={ex.id}
-                        type="button"
-                        onClick={() => onSelectExampleClick(ex)}
-                        className="w-full text-left p-2.5 rounded-xl border border-purple-50 hover:border-purple-300 hover:bg-purple-50/70 transition-all text-xs group cursor-pointer"
-                      >
-                        <div className="flex items-center justify-between gap-1 mb-1">
-                          <span className="text-[10px] font-mono text-purple-700 font-semibold bg-purple-100/70 px-1.5 py-0.5 rounded">
-                            {corpusLabel}
-                          </span>
-                          <span className="text-[10px] text-purple-500 font-medium">
-                            {ex?.queryType || "Nyāya"}
-                          </span>
-                        </div>
-                        <p className="tamil-font font-semibold text-slate-800 group-hover:text-purple-950 text-xs sm:text-sm leading-snug">
-                          {ex?.query}
-                        </p>
-                        {subtitle && (
-                          <p className="text-[11px] text-slate-500 italic mt-0.5 line-clamp-1">
-                            {subtitle}
-                          </p>
-                        )}
-                      </button>
-                    );
-                  })}
+                  {(researchExamples || []).map((ex) => (
+                    <button
+                      key={ex.id}
+                      type="button"
+                      onClick={() => onSelectExampleClick(ex)}
+                      className="w-full text-left p-2.5 rounded-xl border border-purple-100/80 hover:border-purple-300 hover:bg-purple-50/70 transition-all text-xs group cursor-pointer"
+                    >
+                      <div className="flex items-center justify-end mb-1">
+                        <span className="text-[10px] text-purple-600 font-semibold">
+                          {ex?.queryType || "Query"}
+                        </span>
+                      </div>
+                      <p className="tamil-font font-semibold text-slate-800 group-hover:text-purple-950 text-xs sm:text-sm leading-snug">
+                        {ex?.query}
+                      </p>
+                    </button>
+                  ))}
                 </div>
 
                 {/* Direct link to Query Library */}
@@ -175,7 +157,7 @@ export default function QueryInputCard() {
                   >
                     <span className="flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5 text-yellow-300" />
-                      <span>Browse Bilingual Query Library</span>
+                      <span>Browse Query Library</span>
                     </span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
@@ -228,45 +210,6 @@ export default function QueryInputCard() {
 
       {/* Card Body */}
       <div className="p-4 sm:p-5 space-y-3.5 flex-1 flex flex-col justify-between">
-        {/* Live API Feedback Banners: Success, Empty, Timeout, Error */}
-        {queryStatus === "success" && !isAnalyzing && (
-          <div className="p-3 sm:p-3.5 rounded-xl bg-emerald-50 border border-emerald-200/90 text-emerald-900 flex items-start justify-between gap-3 animate-in fade-in duration-200">
-            <div className="flex items-start gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
-              <div className="space-y-1">
-                <div className="text-xs font-bold flex items-center gap-2 flex-wrap">
-                  <span>
-                    Retrieved {queryStats?.totalResults || 0} Grounded Verses
-                  </span>
-                  <Badge variant="green" size="xs">
-                    {queryStats?.latencyMs
-                      ? `${queryStats.latencyMs}ms`
-                      : "Live RAG"}
-                  </Badge>
-                  <span className="text-[11px] text-emerald-700 font-mono bg-emerald-100/70 px-1.5 py-0.5 rounded border border-emerald-200">
-                    Mode: {searchMode.toUpperCase()}
-                  </span>
-                  <span className="text-[11px] text-emerald-700 font-mono">
-                    Pipeline v{queryStats?.pipelineVersion || "1.0.0"}
-                  </span>
-                </div>
-                <p className="text-[11px] text-emerald-800 leading-snug">
-                  Corpus passages retrieved across 3 channels: Semantic Vector,
-                  BM25 Lexical, and Multi-Hop Knowledge Graph Traversal.
-                </p>
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={clearQueryStatus}
-              className="text-emerald-500 hover:text-emerald-800 p-0.5 rounded cursor-pointer"
-              title="Dismiss"
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        )}
-
         {queryStatus === "empty" && !isAnalyzing && (
           <div className="p-3 sm:p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 flex items-start justify-between gap-3 animate-in fade-in duration-200">
             <div className="flex items-start gap-2.5">
@@ -411,33 +354,16 @@ export default function QueryInputCard() {
                 <Search className="w-3.5 h-3.5 text-purple-600" />
                 Search Mode
               </label>
-              <div className="relative">
-                <select
-                  value={searchMode}
-                  onChange={(e) => setSearchMode(e.target.value)}
-                  className="w-full bg-white border border-purple-200/90 hover:border-purple-400 rounded-xl px-3 py-2 text-xs font-semibold text-purple-950 shadow-2xs outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 cursor-pointer appearance-none pr-8 transition-all"
-                >
-                  <option
-                    value="hybrid"
-                    className="bg-white text-slate-800 py-1 font-medium"
-                  >
-                    Hybrid (Vector + BM25 + KG)
-                  </option>
-                  <option
-                    value="semantic"
-                    className="bg-white text-slate-800 py-1 font-medium"
-                  >
-                    Semantic (Dense Vector)
-                  </option>
-                  <option
-                    value="keyword"
-                    className="bg-white text-slate-800 py-1 font-medium"
-                  >
-                    Keyword (BM25 Lexical)
-                  </option>
-                </select>
-                <ChevronDown className="w-4 h-4 text-purple-500 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              </div>
+              <ThemedSelect
+                ariaLabel="Search Mode"
+                value={searchMode}
+                onChange={setSearchMode}
+                options={[
+                  { value: "hybrid", label: "Hybrid (Vector + BM25 + KG)" },
+                  { value: "semantic", label: "Semantic (Dense Vector)" },
+                  { value: "keyword", label: "Keyword (BM25 Lexical)" },
+                ]}
+              />
             </div>
           </div>
 
@@ -449,39 +375,17 @@ export default function QueryInputCard() {
                 <HelpCircle className="w-3.5 h-3.5 text-purple-600" />
                 Query Type
               </label>
-              <div className="relative">
-                <select
-                  value={queryType}
-                  onChange={(e) => setQueryType(e.target.value)}
-                  className="w-full bg-white border border-purple-200/90 hover:border-purple-400 rounded-xl px-3 py-2 text-xs font-semibold text-purple-950 shadow-2xs outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 cursor-pointer appearance-none pr-8 transition-all"
-                >
-                  <option
-                    value="Why / Justification"
-                    className="bg-white text-slate-800 py-1 font-medium"
-                  >
-                    Why / Justification
-                  </option>
-                  <option
-                    value="What / Fact"
-                    className="bg-white text-slate-800 py-1 font-medium"
-                  >
-                    What / Fact
-                  </option>
-                  <option
-                    value="How / Process"
-                    className="bg-white text-slate-800 py-1 font-medium"
-                  >
-                    How / Process
-                  </option>
-                  <option
-                    value="Who / Entity"
-                    className="bg-white text-slate-800 py-1 font-medium"
-                  >
-                    Who / Entity
-                  </option>
-                </select>
-                <ChevronDown className="w-4 h-4 text-purple-500 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              </div>
+              <ThemedSelect
+                ariaLabel="Query Type"
+                value={queryType}
+                onChange={setQueryType}
+                options={[
+                  { value: "Why / Justification", label: "Why / Justification" },
+                  { value: "What / Fact", label: "What / Fact" },
+                  { value: "How / Process", label: "How / Process" },
+                  { value: "Who / Entity", label: "Who / Entity" },
+                ]}
+              />
             </div>
 
             {/* 2. Depth (Hops) */}
@@ -490,45 +394,18 @@ export default function QueryInputCard() {
                 <Layers className="w-3.5 h-3.5 text-purple-600" />
                 Depth (Hops)
               </label>
-              <div className="relative">
-                <select
-                  value={depth}
-                  onChange={(e) => setDepth(Number(e.target.value))}
-                  className="w-full bg-white border border-purple-200/90 hover:border-purple-400 rounded-xl px-3 py-2 text-xs font-semibold text-purple-950 shadow-2xs outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 cursor-pointer appearance-none pr-8 transition-all"
-                >
-                  <option
-                    value={1}
-                    className="bg-white text-slate-800 py-1 font-medium"
-                  >
-                    1 Hop (Direct Textual Grounding)
-                  </option>
-                  <option
-                    value={2}
-                    className="bg-white text-slate-800 py-1 font-medium"
-                  >
-                    2 Hops (Relational Triples)
-                  </option>
-                  <option
-                    value={3}
-                    className="bg-white text-slate-800 py-1 font-medium"
-                  >
-                    3 Hops (Full Pañcāvayava Deduction)
-                  </option>
-                  <option
-                    value={4}
-                    className="bg-white text-slate-800 py-1 font-medium"
-                  >
-                    4 Hops (Tiṇai Ecological Chain)
-                  </option>
-                  <option
-                    value={5}
-                    className="bg-white text-slate-800 py-1 font-medium"
-                  >
-                    5 Hops (Deep Epistemic Synthesis)
-                  </option>
-                </select>
-                <ChevronDown className="w-4 h-4 text-purple-500 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              </div>
+              <ThemedSelect
+                ariaLabel="Depth (Hops)"
+                value={depth}
+                onChange={(val) => setDepth(Number(val))}
+                options={[
+                  { value: 1, label: "1 Hop (Direct Sūtra Match)" },
+                  { value: 2, label: "2 Hops (Connected Concepts)" },
+                  { value: 3, label: "3 Hops (Full 5-Step Proof)" },
+                  { value: 4, label: "4 Hops (Landscape & Context)" },
+                  { value: 5, label: "5 Hops (Deep Multi-Step Synthesis)" },
+                ]}
+              />
             </div>
           </div>
         </div>

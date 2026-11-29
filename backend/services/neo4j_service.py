@@ -12,6 +12,7 @@ import os
 import re
 import sys
 import time
+from threading import Lock
 from contextlib import contextmanager
 from typing import Any, Dict, Generator, List, Optional
 
@@ -91,6 +92,8 @@ class Neo4jService:
             else Neo4jConfig.CONNECTION_ACQUISITION_TIMEOUT
         )
 
+        self._driver_lock = Lock()
+        self._probe_lock = Lock()
         self._driver: Optional[Driver] = None
         self._connectivity_cache: Optional[Dict[str, Any]] = None
         self._connectivity_cache_time: float = 0.0
@@ -124,6 +127,12 @@ class Neo4jService:
         if self._driver is not None:
             return self._driver
 
+        with self._driver_lock:
+            if self._driver is None:
+                self._driver = self._create_driver()
+            return self._driver
+
+    def _create_driver(self) -> Optional[Driver]:
         if not self.uri or not self.username or not self.password:
             logger.info("Neo4j Aura credentials not fully configured; driver not initialized.")
             return None
@@ -136,7 +145,7 @@ class Neo4jService:
             )
             timeout = 2.0 if is_testing else self.connection_timeout
 
-            self._driver = GraphDatabase.driver(
+            driver = GraphDatabase.driver(
                 self.uri,
                 auth=(self.username, self.password),
                 max_connection_lifetime=self.max_connection_lifetime,
@@ -145,7 +154,7 @@ class Neo4jService:
                 connection_acquisition_timeout=self.connection_acquisition_timeout,
             )
             logger.info(f"Initialized reusable Neo4j Aura Driver connection pool for {self.masked_uri}")
-            return self._driver
+            return driver
         except Exception as e:
             safe_err = sanitize_text(str(e), self.password)
             logger.error(f"Failed to create Neo4j Aura driver: {safe_err}")
@@ -158,12 +167,18 @@ class Neo4jService:
         Returns a diagnostic dictionary without exposing credentials.
         Caches results for 5.0 seconds to eliminate DNS lookup latency spikes on repeated requests.
         """
-        now = time.time()
-        if not force_refresh and self._connectivity_cache is not None:
-            if now - self._connectivity_cache_time < 5.0:
-                return self._connectivity_cache
-
         target_db = database or self._default_database
+        with self._probe_lock:
+            cached = self._connectivity_cache
+            if (not force_refresh and cached is not None and cached["database"] == target_db
+                    and time.monotonic() - self._connectivity_cache_time < 5.0):
+                return cached.copy()
+            result = self._probe_database(target_db)
+            self._connectivity_cache = result
+            self._connectivity_cache_time = time.monotonic()
+            return result.copy()
+
+    def _probe_database(self, target_db: str) -> Dict[str, Any]:
         driver = self.get_driver()
         if driver is None:
             res = {
@@ -173,15 +188,12 @@ class Neo4jService:
                 "database": target_db,
                 "error": "Driver not initialized (missing or unconfigured credentials)",
             }
-            self._connectivity_cache = res
-            self._connectivity_cache_time = now
             return res
 
         start_time = time.perf_counter()
         try:
-            driver.verify_connectivity()
+            server_info = driver.get_server_info(database=target_db)
             latency_ms = round((time.perf_counter() - start_time) * 1000, 2)
-            server_info = driver.get_server_info()
             res = {
                 "status": "CONNECTED",
                 "connected": True,
@@ -222,14 +234,13 @@ class Neo4jService:
                 "error": "Failed to connect to Neo4j Aura",
             }
 
-        self._connectivity_cache = res
-        self._connectivity_cache_time = now
         return res
 
     def clear_cache(self) -> None:
         """Flushes transient connectivity cache."""
-        self._connectivity_cache = None
-        self._connectivity_cache_time = 0.0
+        with self._probe_lock:
+            self._connectivity_cache = None
+            self._connectivity_cache_time = 0.0
         logger.debug("Neo4jService: Transient connectivity cache cleared.")
 
     def startup_check(self, raise_on_failure: bool = False) -> Dict[str, Any]:
@@ -538,9 +549,10 @@ class Neo4jService:
 
     def close(self) -> None:
         """Closes the Neo4j driver and releases all pooled connections gracefully."""
-        if self._driver is not None:
+        with self._driver_lock:
             driver_to_close = self._driver
             self._driver = None
+        if driver_to_close is not None:
             try:
                 driver_to_close.close()
             except Exception:

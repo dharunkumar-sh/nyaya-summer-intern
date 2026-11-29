@@ -199,7 +199,7 @@ flowchart TD
 │   ├── 📂 retrieval/                    # BM25 & dense vector search services
 │   ├── 📂 tests/                        # Backend unit & integration tests (Pytest)
 │   ├── 📄 app.py                        # Flask application factory
-│   ├── 📄 config.py                     # Central configuration loader
+│   ├── 📁 config/                       # Environment settings and Neo4j configuration
 │   └── 📄 requirements.txt              # Python dependencies
 ├── 📂 public/                           # Static public assets
 │   ├── 📂 data/

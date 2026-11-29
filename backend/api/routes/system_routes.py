@@ -9,7 +9,7 @@ import time
 from datetime import datetime, timezone
 from flask import Blueprint, jsonify
 
-from api.responses import success_response
+from api.responses import error_response, success_response
 from core.logger import logger
 from services.neo4j_service import neo4j_service
 from ingestion.metadata_manager import MetadataManager
@@ -25,6 +25,17 @@ def ping():
         "pong": True,
         "timestamp": datetime.now(timezone.utc).isoformat(),
     }), 200
+
+
+@system_bp.get("/ready")
+def readiness():
+    """Report local corpus and retrieval availability without external I/O."""
+    from ingestion.corpus_loader import corpus_loader
+    from retrieval.rag_service import rag_engine
+
+    if corpus_loader.get_all_sutras() and rag_engine.chunks:
+        return success_response(data={"ready": True})
+    return error_response("Corpus or retrieval index unavailable", "NOT_READY", status_code=503)
 
 
 @system_bp.route("/status", methods=["GET"])
@@ -97,8 +108,8 @@ def get_system_status():
         kg_diag.update({
             "status": "active",
             "healthy": True,
-            "total_nodes": validator_summary.get("node_count", store.node_count()),
-            "total_edges": validator_summary.get("edge_count", store.edge_count()),
+            "total_nodes": validator_summary["node_count"],
+            "total_edges": validator_summary["edge_count"] if "edge_count" in validator_summary else store.edge_count(),
             "is_connected": validator_summary.get("is_connected", False),
             "density": validator_summary.get("density", 0.0),
         })
@@ -166,4 +177,4 @@ def clear_system_cache():
         )
     except Exception as e:
         logger.error(f"Error clearing system caches: {e}", exc_info=True)
-        return error_response(f"System cache clearance failed: {str(e)}", status_code=500)
+        return error_response("System cache clearance failed", status_code=500)

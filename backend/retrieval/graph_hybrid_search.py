@@ -18,6 +18,8 @@ Neo4j Aura Knowledge Graph (and in-memory hierarchical knowledge graph fallback)
 from __future__ import annotations
 
 import json
+from collections import OrderedDict
+from threading import Lock
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Set, Tuple, Union
 
@@ -187,13 +189,13 @@ class GraphHybridSearchService:
         self.default_semantic_weight = float(default_semantic_weight)
         self.default_graph_weight = float(default_graph_weight)
         self.default_max_depth = int(default_max_depth)
-        self._graph_context_cache: Dict[Tuple[str, int], GraphContext] = {}
+        self._cache_lock = Lock()
+        self._graph_context_cache = OrderedDict()
 
     def clear_cache(self) -> None:
         """Clears in-memory passage graph context cache."""
-        count = len(self._graph_context_cache)
-        self._graph_context_cache.clear()
-        logger.debug(f"GraphHybridSearchService: Cleared {count} cached graph contexts.")
+        with self._cache_lock:
+            self._graph_context_cache = OrderedDict()
 
     def is_neo4j_active(self) -> bool:
         """Returns True if the backend is successfully connected to Neo4j Aura."""
@@ -219,51 +221,29 @@ class GraphHybridSearchService:
         seamlessly falling back to Neo4j Aura when appropriate.
         """
         depth = min(max(int(max_depth), 1), 3)
-        cache_key = (str(passage_id), depth)
+        cache_key = (str(passage_id), depth, max_nodes_per_passage, query)
+        with self._cache_lock:
+            cache = self._graph_context_cache
+            cached = cache.get(cache_key)
+            if cached is not None:
+                cache.move_to_end(cache_key)
+                return cached
 
-        if cache_key in self._graph_context_cache:
-            cached_ctx = self._graph_context_cache[cache_key]
-            if query:
-                rel_score, explanation = self.compute_graph_relevance(
-                    query=query,
-                    entities=cached_ctx.entities,
-                    concepts=cached_ctx.concepts,
-                    events=cached_ctx.events,
-                    hierarchy=cached_ctx.source_hierarchy,
-                )
-                return GraphContext(
-                    passage_id=cached_ctx.passage_id,
-                    source_hierarchy=cached_ctx.source_hierarchy,
-                    entities=cached_ctx.entities,
-                    concepts=cached_ctx.concepts,
-                    events=cached_ctx.events,
-                    evidence=cached_ctx.evidence,
-                    subgraph=cached_ctx.subgraph,
-                    graph_relevance_score=rel_score,
-                    graph_explanation=explanation,
-                    graph_source=cached_ctx.graph_source,
-                )
-            return cached_ctx
-
-        # 1. Fast check in-memory KnowledgeGraphStore (0.05ms)
-        store = kg_instance.store
-        if store.has_node(passage_id):
-            ctx = self._retrieve_from_in_memory(passage_id, query, depth, max_nodes_per_passage)
-            self._graph_context_cache[cache_key] = ctx
-            return ctx
-
-        # 2. Check Neo4j Aura if active
-        if self.is_neo4j_active():
+        if not kg_instance.store.has_node(passage_id) and self.is_neo4j_active():
             try:
                 ctx = self._retrieve_from_neo4j(passage_id, query, depth, max_nodes_per_passage)
-                self._graph_context_cache[cache_key] = ctx
-                return ctx
-            except Exception as e:
-                logger.warning(f"GraphHybridSearch: Neo4j retrieval failed for '{passage_id}': {e}; using fallback.")
+            except Exception as exc:
+                logger.warning("Neo4j graph context unavailable: %s", exc)
+                return self._retrieve_from_in_memory(passage_id, query, depth, max_nodes_per_passage)
+        else:
+            ctx = self._retrieve_from_in_memory(passage_id, query, depth, max_nodes_per_passage)
 
-        # 3. Fallback to in-memory synthesis
-        ctx = self._retrieve_from_in_memory(passage_id, query, depth, max_nodes_per_passage)
-        self._graph_context_cache[cache_key] = ctx
+        with self._cache_lock:
+            # Invalidation swaps the dictionary while an external read is in flight.
+            if cache is self._graph_context_cache:
+                cache[cache_key] = ctx
+                if len(cache) > 256:
+                    cache.popitem(last=False)
         return ctx
 
     def _retrieve_from_neo4j(

@@ -8,20 +8,16 @@ import {
   Crosshair,
   Network,
   X,
-  Layers,
   ArrowRight,
   RefreshCw,
   RotateCcw,
-  Compass,
   AlertTriangle,
-  Filter,
-  ChevronDown,
   GitBranch,
   Sparkles,
-  Share2,
   Zap,
   BookOpen,
 } from "lucide-react";
+import ThemedSelect from "../common/ThemedSelect";
 import { useReasoner } from "../../context/ReasonerContext";
 import { graphApi } from "../../services/apiClient";
 import {
@@ -2942,112 +2938,57 @@ export default function KnowledgeGraphViewer({
               {/* Real-time Search Input */}
 
               {/* Filter 1: Entity Type Dropdown */}
-              <div className="relative inline-flex items-center shrink-0">
-                <Filter className="w-3.5 h-3.5 text-purple-600 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <select
-                  value={selectedEntityType}
-                  onChange={(e) => setSelectedEntityType(e.target.value)}
-                  className="appearance-none text-[11px] font-semibold bg-white hover:bg-purple-50/50 text-purple-950 pl-7 pr-6 py-1.5 rounded-xl border border-purple-200/90 hover:border-purple-400 shadow-2xs focus:ring-2 focus:ring-purple-500/25 focus:border-purple-500 focus:outline-none transition-all cursor-pointer"
-                  title="Filter by Entity Type"
-                >
-                  <option value="ALL" className="bg-white text-slate-800 py-1">
-                    All Entity Types
-                  </option>
-                  {availableEntityTypes.map((type) => (
-                    <option
-                      key={type}
-                      value={type}
-                      className="bg-white text-slate-800 py-1"
-                    >
-                      {type}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown className="w-3 h-3 text-purple-500 absolute right-1.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              </div>
+              <ThemedSelect
+                ariaLabel="Filter by Entity Type"
+                value={selectedEntityType}
+                onChange={setSelectedEntityType}
+                options={[
+                  { value: "ALL", label: "All Entity Types" },
+                  ...availableEntityTypes.map((type) => ({ value: type, label: type })),
+                ]}
+              />
 
               {/* Filter 2: Relationship Type Dropdown */}
-              <div className="relative inline-flex items-center shrink-0">
-                <Share2 className="w-3.5 h-3.5 text-indigo-600 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <select
-                  value={selectedRelationshipType}
-                  onChange={(e) => setSelectedRelationshipType(e.target.value)}
-                  className="appearance-none text-[11px] font-semibold bg-white hover:bg-indigo-50/50 text-indigo-950 pl-7 pr-6 py-1.5 rounded-xl border border-indigo-200/90 hover:border-indigo-400 shadow-2xs focus:ring-2 focus:ring-indigo-500/25 focus:border-indigo-500 focus:outline-none transition-all cursor-pointer max-w-[150px] truncate"
-                  title="Filter by Relationship Type"
-                >
-                  <option value="ALL" className="bg-white text-slate-800 py-1">
-                    All Relationships
-                  </option>
-                  {availableRelationshipTypes.map((rel) => (
-                    <option
-                      key={rel}
-                      value={rel}
-                      className="bg-white text-slate-800 py-1"
-                    >
-                      {rel}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown className="w-3 h-3 text-indigo-500 absolute right-1.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              </div>
+              <ThemedSelect
+                ariaLabel="Filter by Relationship Type"
+                value={selectedRelationshipType}
+                onChange={setSelectedRelationshipType}
+                className="max-w-[165px]"
+                options={[
+                  { value: "ALL", label: "All Relationships" },
+                  ...availableRelationshipTypes.map((rel) => ({ value: rel, label: rel })),
+                ]}
+              />
 
               {/* Filter 3: Hierarchy Level Dropdown */}
-              <div className="relative inline-flex items-center shrink-0">
-                <Layers className="w-3.5 h-3.5 text-emerald-600 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <select
-                  value={selectedHierarchyLevel}
-                  onChange={(e) => setSelectedHierarchyLevel(e.target.value)}
-                  className="appearance-none text-[11px] font-semibold bg-white hover:bg-emerald-50/50 text-emerald-950 pl-7 pr-6 py-1.5 rounded-xl border border-emerald-200/90 hover:border-emerald-400 shadow-2xs focus:ring-2 focus:ring-emerald-500/25 focus:border-emerald-500 focus:outline-none transition-all cursor-pointer"
-                  title="Filter by Structural Hierarchy Level"
-                >
-                  <option value="ALL" className="bg-white text-slate-800 py-1">
-                    All Hierarchy
-                  </option>
-                  {availableHierarchyLevels.map((lvl) => (
-                    <option
-                      key={lvl}
-                      value={lvl}
-                      className="bg-white text-slate-800 py-1"
-                    >
-                      {lvl}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown className="w-3 h-3 text-emerald-500 absolute right-1.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              </div>
+              <ThemedSelect
+                ariaLabel="Filter by Structural Hierarchy Level"
+                value={selectedHierarchyLevel}
+                onChange={setSelectedHierarchyLevel}
+                options={[
+                  { value: "ALL", label: "All Hierarchy" },
+                  ...availableHierarchyLevels.map((lvl) => ({ value: lvl, label: lvl })),
+                ]}
+              />
             </div>
 
             {/* Right: Layout selector, Hops, and Reset Filters */}
             <div className="flex items-center gap-2 shrink-0 flex-wrap">
               {/* Layout Selector Dropdown */}
-              <div className="relative inline-flex items-center">
-                <Compass className="w-3.5 h-3.5 text-purple-600 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <select
-                  value={
-                    currentLayout === "cose" || currentLayout === "cola"
-                      ? "force"
-                      : currentLayout === "breadthfirst"
-                        ? "hierarchical"
-                        : currentLayout === "circle"
-                          ? "radial"
-                          : currentLayout
-                  }
-                  onChange={(e) => setCurrentLayout(e.target.value)}
-                  className="appearance-none text-[11px] font-semibold bg-white hover:bg-purple-50/60 text-purple-950 pl-7 pr-6 py-1.5 rounded-xl border border-slate-200/90 hover:border-purple-300 shadow-2xs focus:ring-2 focus:ring-purple-500/25 focus:border-purple-500 focus:outline-none transition-all cursor-pointer"
-                  title="Select D3 Automatic Layout Algorithm"
-                >
-                  {LAYOUT_OPTIONS.map((l) => (
-                    <option
-                      key={l.id}
-                      value={l.id}
-                      className="bg-white text-slate-800 py-1"
-                    >
-                      {l.label}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown className="w-3 h-3 text-purple-500 absolute right-1.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              </div>
+              <ThemedSelect
+                ariaLabel="Select D3 Automatic Layout Algorithm"
+                value={
+                  currentLayout === "cose" || currentLayout === "cola"
+                    ? "force"
+                    : currentLayout === "breadthfirst"
+                      ? "hierarchical"
+                      : currentLayout === "circle"
+                        ? "radial"
+                        : currentLayout
+                }
+                onChange={setCurrentLayout}
+                options={LAYOUT_OPTIONS.map((l) => ({ value: l.id, label: l.label }))}
+              />
 
               {/* Configurable Graph Depth / Hops */}
               <div className="flex items-center gap-0.5 bg-white px-1.5 py-1 rounded-xl border border-slate-200/90 shadow-2xs">

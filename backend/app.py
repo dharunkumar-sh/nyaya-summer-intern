@@ -16,13 +16,12 @@ if str(backend_dir) not in sys.path:
 import atexit
 from config import Config, config_by_name
 from core.logger import logger
-from core.exceptions import ReasonerException
-from api.responses import success_response, error_response
+from api.operator_auth import register_operator_auth
+from api.responses import success_response
 from ingestion.metadata_manager import MetadataManager
 from services.neo4j_service import neo4j_service
 
 # Ensure graceful connection pool shutdown on application exit
-atexit.register(neo4j_service.close)
 from database.connection import get_db_manager
 atexit.register(get_db_manager().close)
 
@@ -51,13 +50,15 @@ def create_app(config_name: str = None) -> Flask:
     app = Flask(__name__)
     app_config = config_by_name.get(config_name, Config)
     app.config.from_object(app_config)
+    app.config['OPERATOR_API_TOKEN'] = os.getenv('OPERATOR_API_TOKEN')
+    register_operator_auth(app)
 
     # 1. Configure CORS
     CORS(
         app,
         resources={
             r"/api/*": {"origins": app_config.CORS_ORIGINS},
-            r"/docs*": {"origins": "*"},
+            r"/docs*": {"origins": "*", "supports_credentials": False},
         },
         supports_credentials=True,
     )

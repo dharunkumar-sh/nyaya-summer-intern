@@ -1,4 +1,4 @@
-import { useState, useMemo, useRef, useCallback, useEffect } from "react";
+import { useState, useMemo, useRef, useEffect } from "react";
 import {
   Sparkles,
   Search,
@@ -9,7 +9,6 @@ import {
   RotateCcw,
   LayoutGrid,
   List,
-  ChevronDown,
   Compass,
   ArrowUp,
   ChevronLeft,
@@ -19,8 +18,10 @@ import {
 } from "lucide-react";
 import Badge from "../../common/Badge";
 import Button from "../../common/Button";
+import ThemedSelect from "../../common/ThemedSelect";
 import { useNavigate } from "react-router-dom";
 import { useReasoner } from "../../../context/ReasonerContext";
+import { useToast } from "../../../context/ToastContext";
 /** @param {{ queries: typeof import("../../../../public/data/canonical_1000_queries.json") }} props */
 export default function BilingualQueryLibrarySection({ queries }) {
   const navigate = useNavigate();
@@ -43,7 +44,7 @@ export default function BilingualQueryLibrarySection({ queries }) {
 
   // Interactivity feedback states
   const [copiedId, setCopiedId] = useState(null);
-  const [toastMessage, setToastMessage] = useState(null);
+  const { showToast } = useToast();
 
   const sectionRef = useRef(null);
   const toastTimerRef = useRef(null);
@@ -57,15 +58,6 @@ export default function BilingualQueryLibrarySection({ queries }) {
       if (toastRef.current) clearTimeout(toastRef.current);
       if (copyRef.current) clearTimeout(copyRef.current);
     };
-  }, []);
-
-  // Show brief feedback toast with timer management
-  const showToast = useCallback((msg) => {
-    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
-    setToastMessage(msg);
-    toastTimerRef.current = setTimeout(() => {
-      setToastMessage(null);
-    }, 3200);
   }, []);
 
   // Theme lists with counts
@@ -238,23 +230,6 @@ export default function BilingualQueryLibrarySection({ queries }) {
       className="bg-white rounded-2xl border border-slate-200 shadow-sm border-t-4 border-t-indigo-600 transition-all overflow-hidden scroll-mt-6"
       aria-label="Canonical Mixed Tamil and English Inquiries Library"
     >
-      {/* Toast Notification Banner */}
-      {toastMessage && (
-        <div className="bg-indigo-600 text-white px-4 py-2.5 text-xs sm:text-sm font-semibold flex items-center justify-between shadow-md animate-in fade-in slide-in-from-top-1 duration-200">
-          <div className="flex items-center gap-2">
-            <Check className="w-4 h-4 text-emerald-300" />
-            <span>{toastMessage}</span>
-          </div>
-          <button
-            type="button"
-            onClick={() => setToastMessage(null)}
-            className="text-white/80 hover:text-white cursor-pointer text-xs"
-          >
-            Dismiss
-          </button>
-        </div>
-      )}
-
       {/* Main Header */}
       <div className="px-5 sm:px-6 py-5 border-b border-slate-100 bg-linear-to-r from-slate-50 via-indigo-50/20 to-purple-50/30 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="flex items-start gap-3.5">
@@ -353,45 +328,36 @@ export default function BilingualQueryLibrarySection({ queries }) {
               {/* Secondary Select Dropdowns */}
               <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
                 {/* Query Type Select */}
-                <div className="relative">
-                  <select
-                    aria-label="Query type"
-                    value={selectedType}
-                    onChange={(e) => {
-                      setSelectedType(e.target.value);
-                      setCurrentPage(1);
-                    }}
-                    className="bg-white border border-purple-200/90 hover:border-purple-400 rounded-xl pl-3 pr-8 py-2 text-xs font-semibold text-purple-950 shadow-2xs outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 cursor-pointer appearance-none transition-all"
-                  >
-                    <option value="all">All Query Types</option>
-                    <option value="Why">Why / Justification</option>
-                    <option value="How">How / Process</option>
-                    <option value="What">What / Fact</option>
-                    <option value="Who">Who / Entity</option>
-                  </select>
-                  <ChevronDown className="w-4 h-4 text-purple-500 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                </div>
+                <ThemedSelect
+                  ariaLabel="Query type"
+                  value={selectedType}
+                  onChange={(val) => {
+                    setSelectedType(val);
+                    setCurrentPage(1);
+                  }}
+                  options={[
+                    { value: "all", label: "All Query Types" },
+                    { value: "Why", label: "Why / Justification" },
+                    { value: "How", label: "How / Process" },
+                    { value: "What", label: "What / Fact" },
+                    { value: "Who", label: "Who / Entity" },
+                  ]}
+                />
 
                 {/* Landscape / Thinai Select */}
-                <div className="relative">
-                  <select
-                    aria-label="Landscape"
-                    value={selectedThinai}
-                    onChange={(e) => {
-                      setSelectedThinai(e.target.value);
-                      setCurrentPage(1);
-                    }}
-                    className="bg-white border border-purple-200/90 hover:border-purple-400 rounded-xl pl-3 pr-8 py-2 text-xs font-semibold text-purple-950 shadow-2xs outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 cursor-pointer appearance-none max-w-40 truncate transition-all"
-                  >
-                    <option value="all">All Landscapes</option>
-                    {thinaiList.map((t) => (
-                      <option key={t} value={t}>
-                        {t}
-                      </option>
-                    ))}
-                  </select>
-                  <ChevronDown className="w-4 h-4 text-purple-500 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                </div>
+                <ThemedSelect
+                  ariaLabel="Landscape"
+                  value={selectedThinai}
+                  onChange={(val) => {
+                    setSelectedThinai(val);
+                    setCurrentPage(1);
+                  }}
+                  className="max-w-40"
+                  options={[
+                    { value: "all", label: "All Landscapes" },
+                    ...thinaiList.map((t) => ({ value: t, label: t })),
+                  ]}
+                />
               </div>
             </div>
 

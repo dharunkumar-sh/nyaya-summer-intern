@@ -73,8 +73,8 @@ def get_sutras():
         tinai=request.args.get("tinai"),
         category=request.args.get("category"),
         search=request.args.get("search") or request.args.get("q"),
-        page=int(request.args.get("page", 1)),
-        page_size=int(request.args.get("page_size", 20)),
+        page=request.args.get("page", 1),
+        page_size=request.args.get("page_size", 20),
     )
 
     service = get_corpus_service()

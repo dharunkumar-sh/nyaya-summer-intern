@@ -15,6 +15,8 @@ from __future__ import annotations
 
 import json
 import re
+from time import monotonic
+from threading import Lock, local
 from typing import Any, Dict, List, Optional, Union
 import requests
 
@@ -83,6 +85,9 @@ class OpenRouterClient:
         fallback_models: Optional[List[str]] = None,
     ):
         self.api_key = (api_key or Config.OPENROUTER_API_KEY or "").strip()
+        self._http = local()
+        self._backoff_lock = Lock()
+        self._backoff = {}
         self.model = model or Config.OPENROUTER_MODEL or self.DEFAULT_MODEL
         self.base_url = (base_url or Config.OPENROUTER_BASE_URL or self.DEFAULT_BASE_URL).rstrip("/")
         self.temperature = float(temperature if temperature is not None else Config.LLM_TEMPERATURE)
@@ -95,6 +100,17 @@ class OpenRouterClient:
             "google/gemma-4-31b-it:free",
         ])
         self.fallback_models = fallback_models if fallback_models is not None else cfg_fallbacks
+
+    def _session(self) -> requests.Session:
+        if not hasattr(self._http, "session"):
+            self._http.session = requests.Session()
+        return self._http.session
+
+    def _defer_model(self, model: str) -> None:
+        with self._backoff_lock:
+            previous, _ = self._backoff.get(model, (0, 0))
+            delay = min(60, max(1, previous * 2))
+            self._backoff[model] = (delay, monotonic() + delay)
 
     def is_configured(self) -> bool:
         """Returns True if a non-empty OpenRouter API key is configured."""
@@ -254,7 +270,15 @@ class OpenRouterClient:
                 models_to_try.append(fb)
 
         # 4. Attempt synthesis with model cascade
+        deadline = monotonic() + self.timeout
         for current_model in models_to_try:
+            now = monotonic()
+            remaining = deadline - now
+            if remaining <= 0:
+                break
+            with self._backoff_lock:
+                if self._backoff.get(current_model, (0, 0))[1] > now:
+                    continue
             logger.info(f"Dispatching grounded synthesis request to OpenRouter (model: {current_model})")
             payload: Dict[str, Any] = {
                 "model": current_model,
@@ -265,19 +289,26 @@ class OpenRouterClient:
             }
 
             try:
-                resp = requests.post(endpoint, json=payload, headers=headers, timeout=self.timeout)
+                resp = self._session().post(endpoint, json=payload, headers=headers, timeout=remaining)
 
                 # If model rejects response_format param, retry once without it
                 if resp.status_code == 400 and "response_format" in resp.text:
                     payload.pop("response_format", None)
-                    resp = requests.post(endpoint, json=payload, headers=headers, timeout=self.timeout)
+                    remaining = deadline - monotonic()
+                    if remaining <= 0:
+                        break
+                    resp = self._session().post(endpoint, json=payload, headers=headers, timeout=remaining)
 
                 if resp.status_code != 200:
+                    if resp.status_code == 429 or resp.status_code >= 500:
+                        self._defer_model(current_model)
                     logger.warning(
-                        f"OpenRouter model '{current_model}' returned HTTP {resp.status_code}: {resp.text[:180]}. Trying next fallback..."
+                        "OpenRouter model %s returned HTTP %s", current_model, resp.status_code
                     )
                     continue
 
+                with self._backoff_lock:
+                    self._backoff.pop(current_model, None)
                 res_json = resp.json()
                 choices = res_json.get("choices", [])
                 if not choices:
@@ -290,7 +321,7 @@ class OpenRouterClient:
                 parsed_data = self._parse_json_response(raw_content)
                 if not parsed_data or not (parsed_data.get("tamilAnswer") or parsed_data.get("englishAnswer")):
                     logger.warning(
-                        f"Failed to parse valid structured JSON from '{current_model}' (output: {raw_content[:150]}). Trying next fallback..."
+                        "Invalid structured JSON from OpenRouter model %s", current_model
                     )
                     continue
 
@@ -356,8 +387,9 @@ class OpenRouterClient:
                     keySources=key_sources,
                 )
 
-            except requests.exceptions.Timeout:
-                logger.warning(f"OpenRouter request to '{current_model}' timed out after {self.timeout}s. Trying next fallback...")
+            except (requests.exceptions.Timeout, requests.exceptions.ConnectionError):
+                self._defer_model(current_model)
+                logger.warning("OpenRouter model %s temporarily unavailable", current_model)
                 continue
             except Exception as e:
                 logger.warning(f"OpenRouter request to '{current_model}' failed with error: {e}. Trying next fallback...")

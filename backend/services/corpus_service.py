@@ -5,6 +5,8 @@ Provides business logic for loading, indexing, searching, filtering, and analyzi
 from __future__ import annotations
 
 import json
+from collections import Counter
+from threading import Lock
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple, Any
 
@@ -29,6 +31,8 @@ class CorpusService(BaseService):
 
     _instance: Optional[CorpusService] = None
 
+    _instance_lock = Lock()
+
     def __init__(self, corpus_path: Optional[Path] = None):
         super().__init__(service_name="CorpusService")
         self.corpus_path = corpus_path or Config.CORPUS_FILE
@@ -42,7 +46,9 @@ class CorpusService(BaseService):
     def get_instance(cls) -> CorpusService:
         """Singleton accessor for CorpusService."""
         if cls._instance is None:
-            cls._instance = cls()
+            with cls._instance_lock:
+                if cls._instance is None:
+                    cls._instance = cls()
         return cls._instance
 
     def _load_corpus(self) -> None:
@@ -75,9 +81,11 @@ class CorpusService(BaseService):
             # Parse Sutras
             self._sutras = []
             self._sutras_by_id = {}
+            self._iyal_counts = Counter()
             for raw_sutra in raw_data.get("canonical_sutras", []):
                 sutra = Sutra(**raw_sutra)
                 self._sutras.append(sutra)
+                self._iyal_counts[sutra.iyal.lower()] += 1
                 self._sutras_by_id[sutra.id] = sutra
 
             self.log_info(
@@ -132,12 +140,11 @@ class CorpusService(BaseService):
         for book in target_books:
             for iyal_name in book.iyals:
                 # Count sūtras in this iyal
-                matching = [s for s in self._sutras if s.iyal.lower() == iyal_name.lower()]
                 results.append(
                     IyalSummaryResponse(
                         name=iyal_name,
                         atikaram=book.name,
-                        sutra_count=len(matching),
+                        sutra_count=self._iyal_counts[iyal_name.lower()],
                     )
                 )
         return results

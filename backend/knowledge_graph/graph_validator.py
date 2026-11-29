@@ -32,10 +32,10 @@ class KnowledgeGraphValidator:
         edge_count = store.edge_count()
 
         # Check for isolated (orphaned) nodes
-        isolated_nodes = list(nx.isolates(g.to_undirected())) if node_count > 0 else []
+        undirected_g = g.to_undirected()
+        isolated_nodes = list(nx.isolates(undirected_g)) if node_count > 0 else []
 
         # Check density and connectivity
-        undirected_g = g.to_undirected()
         density = nx.density(undirected_g) if node_count > 1 else 0.0
         is_connected = nx.is_connected(undirected_g) if node_count > 0 else False
 

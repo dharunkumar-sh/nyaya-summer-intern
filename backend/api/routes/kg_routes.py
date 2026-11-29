@@ -669,7 +669,11 @@ def sync_to_neo4j():
 
     try:
         neo4j_store = Neo4jGraphStore(neo4j_service)
-        sync_result = neo4j_store.sync_from_store(kg_instance.store)
+        from retrieval.graph_hybrid_search import graph_hybrid_search_service
+        try:
+            sync_result = neo4j_store.sync_from_store(kg_instance.store)
+        finally:
+            graph_hybrid_search_service.clear_cache()
         return success_response(
             data=sync_result,
             message="Knowledge Graph synchronized into Neo4j Aura",
@@ -929,6 +933,9 @@ def _execute_strict_mutation_flow(body: dict):
                 error_code="NEO4J_MUTATION_UNCONFIRMED",
                 status_code=500,
             )
+
+        from retrieval.graph_hybrid_search import graph_hybrid_search_service
+        graph_hybrid_search_service.clear_cache()
 
         # 3. Fresh Neo4j Cypher query to retrieve updated relevant subgraph
         # Resolves either directly around mutated seeds or within active query context

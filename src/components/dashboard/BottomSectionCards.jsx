@@ -1,5 +1,5 @@
+import { useState } from "react";
 import {
-  CheckCircle2,
   Star,
   FileText,
   ShieldCheck,
@@ -17,7 +17,9 @@ export function JustificationCard({
   totalSteps,
   rowLayout = false,
 }) {
+  const [explanationLang, setExplanationLang] = useState("en");
   const {
+    currentQuery,
     finalAnswer,
     evidenceRecords,
     insufficientEvidence,
@@ -54,9 +56,14 @@ export function JustificationCard({
     finalAnswer.justification_english ||
     finalAnswer.englishJustification ||
     finalAnswer.english_justification ||
+    finalAnswer.englishExplanation ||
+    finalAnswer.explanation_english ||
     finalAnswer.englishAnswer ||
     finalAnswer.english_answer ||
     finalAnswer.englishInterpretation ||
+    finalAnswer.explanation ||
+    finalAnswer.answer ||
+    finalAnswer.reasoning ||
     finalAnswer.subtitle ||
     "Under Tolkāppiyam Poruḷatikāram poetics, terrestrial space-time (Mutalporuḷ) and seasonal biota (Karupporuḷ) deterministically ground human emotional interiority (Uripporuḷ).";
 
@@ -125,47 +132,96 @@ export function JustificationCard({
               )}
             </div>
           ) : (
-            <div className="space-y-4">
-              {/* Concise & Legible Tamil Explanation Container */}
-              <div className="p-4 sm:p-5 rounded-xl bg-purple-50/70 border border-purple-200/90 shadow-2xs space-y-3">
-                <div className="flex items-center justify-between pb-2.5 border-b border-purple-200/80">
-                  <div className="flex items-center gap-2 min-w-0">
+            <div className="space-y-3">
+              {/* Themed Language Tab Switcher */}
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <div
+                  role="tablist"
+                  aria-label="Explanation language"
+                  className="inline-flex items-center rounded-xl border border-purple-200 bg-purple-50/70 p-1 gap-1"
+                >
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={explanationLang === "en"}
+                    onClick={() => setExplanationLang("en")}
+                    className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                      explanationLang === "en"
+                        ? "bg-purple-600 text-white shadow-xs"
+                        : "text-purple-800 hover:bg-purple-100/80"
+                    }`}
+                  >
+                    English
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={explanationLang === "ta"}
+                    onClick={() => setExplanationLang("ta")}
+                    className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                      explanationLang === "ta"
+                        ? "bg-purple-600 text-white shadow-xs"
+                        : "text-purple-800 hover:bg-purple-100/80"
+                    }`}
+                  >
+                    தமிழ் (Tamil)
+                  </button>
+                </div>
+
+                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-purple-100/90 text-purple-800 border border-purple-300/60 shrink-0">
+                  Canonical Synthesis
+                </span>
+              </div>
+
+              {/* Active Language Explanation Panel */}
+              <div
+                role="tabpanel"
+                className="p-4 sm:p-5 rounded-xl bg-purple-50/70 border border-purple-200/90 shadow-2xs space-y-3"
+              >
+                {(() => {
+                  const queryDisplay =
+                    typeof currentQuery === "string"
+                      ? currentQuery
+                      : currentQuery?.query ||
+                        currentQuery?.text ||
+                        currentQuery?.tamilText ||
+                        "";
+                  return queryDisplay ? (
+                    <div className="rounded-lg bg-white/85 border border-purple-200/70 px-3.5 py-2.5 space-y-1">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-purple-700 block">
+                        Query
+                      </span>
+                      <p className="text-xs sm:text-sm font-semibold text-slate-900 leading-snug">
+                        {queryDisplay}
+                      </p>
+                    </div>
+                  ) : null;
+                })()}
+
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2 pb-2 border-b border-purple-200/80">
                     <span className="p-1 rounded-md bg-purple-100 text-purple-700 shrink-0">
                       <Info className="w-3.5 h-3.5 text-purple-600" />
                     </span>
-                    <span
-                      className="font-bold text-xs sm:text-sm text-purple-950 tamil-font"
-                      lang="ta"
-                    >
-                      தமிழ் விளக்கம்
-                    </span>
-                    <span className="text-[11px] font-mono text-purple-600 font-medium">
-                      (Tamil Justification)
+                    <span className="font-bold text-xs sm:text-sm text-purple-950">
+                      {explanationLang === "ta" ? "விடை (தமிழ் விளக்கம்)" : "Answer"}
                     </span>
                   </div>
-                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-purple-100/90 text-purple-800 border border-purple-300/60 shrink-0">
-                    Canonical Synthesis
-                  </span>
-                </div>
-                <p
-                  className="tamil-font text-slate-900 leading-relaxed sm:leading-loose text-sm sm:text-base font-medium tracking-normal whitespace-pre-line text-left"
-                  lang="ta"
-                >
-                  {tamilJustification}
-                </p>
-              </div>
 
-              {/* English Synthesis */}
-              {englishJustification && (
-                <div className="pt-0.5 space-y-1">
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 block">
-                    Scholarly English Synthesis
-                  </span>
-                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed italic border-l-3 border-purple-400 pl-3.5">
-                    {englishJustification}
-                  </p>
+                  {explanationLang === "ta" ? (
+                    <p
+                      className="tamil-font text-slate-900 leading-relaxed sm:leading-loose text-sm sm:text-base font-medium tracking-normal whitespace-pre-line text-left"
+                      lang="ta"
+                    >
+                      {tamilJustification}
+                    </p>
+                  ) : (
+                    <p className="text-slate-800 text-xs sm:text-sm leading-relaxed whitespace-pre-line">
+                      {englishJustification || tamilJustification}
+                    </p>
+                  )}
                 </div>
-              )}
+              </div>
             </div>
           )}
         </div>
@@ -275,6 +331,7 @@ export function ProofTraceCard() {
  */
 export function FinalAnswerCard({ stepNumber, totalSteps, rowLayout = false }) {
   const { finalAnswer, insufficientEvidence } = useReasoner();
+  const [answerLang, setAnswerLang] = useState("en");
 
   if (!finalAnswer) {
     return null;
@@ -289,45 +346,88 @@ export function FinalAnswerCard({ stepNumber, totalSteps, rowLayout = false }) {
   const ratingValue = score * 5;
   const fullStarsCount = Math.floor(ratingValue);
   const remainderPercent = Math.round((ratingValue - fullStarsCount) * 100);
+  const certaintyLabel =
+    insufficientEvidence || score === 0
+      ? "Insufficient Evidence"
+      : score >= 0.85
+        ? "High Certainty"
+        : score >= 0.6
+          ? "Moderate Certainty"
+          : "Low Certainty";
 
   return (
     <div
-      className={`flex flex-col bg-white rounded-2xl shadow-md overflow-hidden w-full transition-colors ${
-        insufficientEvidence
-          ? "border-2 border-amber-400/80"
-          : "border-2 border-emerald-500/80"
+      className={`flex flex-col bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden w-full transition-colors border-t-4 ${
+        insufficientEvidence || score === 0
+          ? "border-t-amber-500"
+          : "border-t-emerald-500"
       }`}
     >
-      {/* Header: Emerald when verified, Amber when insufficient evidence */}
-      <div
-        className={`px-5 sm:px-6 py-3.5 text-white flex items-center justify-between gap-2 ${
-          insufficientEvidence
-            ? "bg-linear-to-r from-amber-700 via-amber-600 to-orange-700"
-            : "bg-linear-to-r from-emerald-700 via-emerald-600 to-teal-700"
-        }`}
-      >
-        <div className="flex items-center gap-2 min-w-0">
-          {insufficientEvidence ? (
-            <AlertTriangle className="w-5 h-5 text-amber-200 shrink-0" />
-          ) : (
-            <ShieldCheck className="w-5 h-5 text-emerald-200 shrink-0" />
-          )}
-          <h3 className="font-extrabold text-xs uppercase tracking-widest text-white truncate">
+      {/* Header */}
+      <div className="px-5 sm:px-6 py-3.5 border-b border-slate-100 bg-slate-50/60 flex items-center justify-between gap-3 flex-wrap">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <span
+            className={`p-1.5 rounded-lg shrink-0 ${
+              insufficientEvidence || score === 0
+                ? "bg-amber-100 text-amber-700"
+                : "bg-emerald-100 text-emerald-700"
+            }`}
+          >
+            {insufficientEvidence || score === 0 ? (
+              <AlertTriangle className="w-4 h-4" />
+            ) : (
+              <ShieldCheck className="w-4 h-4" />
+            )}
+          </span>
+          <h3 className="font-bold text-xs uppercase tracking-wider text-slate-900 truncate">
             {insufficientEvidence
-              ? "INSUFFICIENT CANONICAL EVIDENCE"
-              : "SYNTHESIZED EPISTEMIC VERDICT (FINAL ANSWER)"}
+              ? "Insufficient Canonical Evidence"
+              : "Final Answer"}
           </h3>
           {stepNumber && (
             <span
-              className={`text-[10px] font-mono font-bold text-white px-1.5 py-0.2 rounded border ${
-                insufficientEvidence
-                  ? "bg-amber-900/60 border-amber-300/40"
-                  : "bg-emerald-900/60 border-emerald-300/40"
+              className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded border ${
+                insufficientEvidence || score === 0
+                  ? "bg-amber-50 text-amber-800 border-amber-200"
+                  : "bg-emerald-50 text-emerald-800 border-emerald-200"
               }`}
             >
               {stepNumber}/{totalSteps || 7}
             </span>
           )}
+        </div>
+
+        <div
+          role="tablist"
+          aria-label="Final answer language"
+          className="inline-flex items-center rounded-lg border border-slate-200 bg-white p-0.5 gap-0.5"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={answerLang === "en"}
+            onClick={() => setAnswerLang("en")}
+            className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors cursor-pointer ${
+              answerLang === "en"
+                ? "bg-emerald-600 text-white shadow-2xs"
+                : "text-slate-600 hover:bg-slate-100"
+            }`}
+          >
+            English
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={answerLang === "ta"}
+            onClick={() => setAnswerLang("ta")}
+            className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors cursor-pointer ${
+              answerLang === "ta"
+                ? "bg-emerald-600 text-white shadow-2xs"
+                : "text-slate-600 hover:bg-slate-100"
+            }`}
+          >
+            தமிழ்
+          </button>
         </div>
       </div>
 
@@ -335,86 +435,48 @@ export function FinalAnswerCard({ stepNumber, totalSteps, rowLayout = false }) {
       <div
         className={`p-5 sm:p-6 flex-1 ${
           rowLayout
-            ? "flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6"
+            ? "flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6"
             : "flex flex-col justify-between space-y-4"
         }`}
       >
-        {/* Left / Main Section: Status Icon & Answers */}
-        <div className="flex items-start gap-4 flex-1 min-w-0">
-          {/* Status Check / Alert Icon */}
-          <div
-            className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-xs border-2 ${
-              insufficientEvidence
-                ? "bg-amber-100 text-amber-600 border-amber-400"
-                : "bg-emerald-100 text-emerald-600 border-emerald-400"
-            }`}
-          >
-            {insufficientEvidence ? (
-              <AlertTriangle className="w-7 h-7" />
-            ) : (
-              <CheckCircle2 className="w-7 h-7" />
-            )}
-          </div>
-
-          <div className="space-y-2 min-w-0 flex-1">
-            <div className="flex items-center gap-2 flex-wrap">
-              <span
-                className={`text-[10px] font-bold uppercase tracking-wider font-mono px-2 py-0.5 rounded border ${
-                  insufficientEvidence
-                    ? "bg-amber-50 text-amber-800 border-amber-200"
-                    : "bg-emerald-50 text-emerald-800 border-emerald-200"
-                }`}
-              >
-                {insufficientEvidence
-                  ? "Epistemic Boundary Reached"
-                  : "Canonical Epistemic Verdict"}
-              </span>
-              {finalAnswer.verdictStatus && (
-                <span className="text-xs text-slate-500 font-medium truncate">
-                  • {finalAnswer.verdictStatus}
-                </span>
-              )}
-            </div>
-
-            {/* Tamil Answer Text */}
-            <h4 className="text-base sm:text-xl font-bold text-slate-900 font-serif leading-snug">
+        {/* Left / Main Section: Answer & Sources */}
+        <div className="space-y-3 flex-1 min-w-0">
+          {answerLang === "ta" ? (
+            <p className="tamil-font text-base sm:text-lg font-semibold text-slate-900 leading-relaxed">
               {finalAnswer.tamilAnswer}
-            </h4>
-
-            {/* English Answer Text */}
-            <p className="text-xs sm:text-sm font-semibold text-slate-700 leading-relaxed">
-              {finalAnswer.englishAnswer}
             </p>
+          ) : (
+            <p className="text-sm sm:text-base font-medium text-slate-800 leading-relaxed">
+              {finalAnswer.englishAnswer || finalAnswer.tamilAnswer}
+            </p>
+          )}
 
-            {/* Subtitle / Grounding Description */}
-            {finalAnswer.subtitle && (
-              <p className="text-xs text-slate-500 leading-relaxed">
-                {finalAnswer.subtitle}
-              </p>
-            )}
+          {finalAnswer.subtitle && (
+            <p className="text-xs text-slate-500 leading-relaxed">
+              {finalAnswer.subtitle}
+            </p>
+          )}
 
-            {/* Key Grounding Sources */}
-            {!insufficientEvidence &&
-              (finalAnswer.keySources || []).length > 0 && (
-                <div className="flex items-center gap-2 flex-wrap pt-1">
-                  <span className="text-[11px] uppercase font-bold text-slate-500">
-                    Sources:
+          {!insufficientEvidence &&
+            (finalAnswer.keySources || []).length > 0 && (
+              <div className="flex items-center gap-2 flex-wrap pt-1">
+                <span className="text-[11px] uppercase font-bold text-slate-500">
+                  Sources:
+                </span>
+                {finalAnswer.keySources.map((s) => (
+                  <span
+                    key={s.id}
+                    className="text-xs font-mono font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 shadow-2xs"
+                  >
+                    {s.sutra || s.id}
                   </span>
-                  {finalAnswer.keySources.map((s) => (
-                    <span
-                      key={s.id}
-                      className="text-xs font-mono font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 shadow-2xs"
-                    >
-                      {s.sutra || s.id}
-                    </span>
-                  ))}
-                </div>
-              )}
-          </div>
+                ))}
+              </div>
+            )}
         </div>
 
         {/* Right Section: Confidence Score Card */}
-        <div className="shrink-0 lg:self-center">
+        <div className="shrink-0 lg:self-start">
           <div
             className={`p-4 rounded-xl border flex items-center justify-between gap-5 min-w-57.5 sm:min-w-65 shadow-2xs ${
               insufficientEvidence
@@ -475,17 +537,17 @@ export function FinalAnswerCard({ stepNumber, totalSteps, rowLayout = false }) {
             <div className="text-right">
               <span
                 className={`font-mono text-2xl font-extrabold leading-none ${
-                  insufficientEvidence ? "text-amber-700" : "text-emerald-700"
+                  insufficientEvidence || score === 0 ? "text-amber-700" : "text-emerald-700"
                 }`}
               >
-                {insufficientEvidence ? "0.00" : finalAnswer.confidenceScore}
+                {score === 0 ? "0%" : `${Math.round(score * 100)}%`}
               </span>
               <span
                 className={`block text-[10px] font-semibold mt-1 ${
-                  insufficientEvidence ? "text-amber-600" : "text-emerald-600"
+                  insufficientEvidence || score === 0 ? "text-amber-600" : "text-emerald-600"
                 }`}
               >
-                {insufficientEvidence ? "Below Threshold" : "High Certainty"}
+                {certaintyLabel}
               </span>
             </div>
           </div>

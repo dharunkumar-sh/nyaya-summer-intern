@@ -11,6 +11,9 @@ Coordinates:
 from __future__ import annotations
 
 import json
+from concurrent.futures import Future
+from threading import Lock
+from werkzeug.local import LocalProxy
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple, Set
 import numpy as np
@@ -541,11 +544,40 @@ class RAGRetrievalEngine:
 
     def clear_runtime_cache(self) -> None:
         """Flushes all transient runtime and graph caches."""
+        from .embeddings import SentenceTransformerEmbeddingGenerator
         from .hybrid_rag_pipeline import hybrid_rag_pipeline
+        SentenceTransformerEmbeddingGenerator.clear_query_vectors()
         hybrid_rag_pipeline.clear_runtime_cache()
 
 
-# Global singleton instance
-rag_engine = RAGRetrievalEngine()
+_active_engine = RAGRetrievalEngine()
+_rebuild_lock = Lock()
+_pending_rebuild = None
+rag_engine = LocalProxy(lambda: _active_engine)
+
+
+def rebuild_corpus_index() -> Dict[str, Any]:
+    """Publish complete indexes in one swap. Existing readers finish on their snapshot."""
+    global _active_engine, _pending_rebuild
+    with _rebuild_lock:
+        pending = _pending_rebuild
+        owner = pending is None
+        if owner:
+            pending = _pending_rebuild = Future()
+    if not owner:
+        return pending.result()
+    try:
+        candidate = RAGRetrievalEngine(embedding_model=_active_engine.encoder.model_name, auto_index=False)
+        statistics = candidate.index_corpus()
+        if statistics.get("status") == "ready":
+            _active_engine = candidate
+        pending.set_result(statistics)
+        return statistics
+    except BaseException as exc:
+        pending.set_exception(exc)
+        raise
+    finally:
+        with _rebuild_lock:
+            _pending_rebuild = None
 
 

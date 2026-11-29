@@ -14,6 +14,8 @@ import PancavayavaCard from './PancavayavaCard';
 import KnowledgeGraphCard from './KnowledgeGraphCard';
 import { useReasoner } from '../../context/ReasonerContext';
 import OverviewDashboard from './overview/OverviewDashboard';
+import SeoHead from '../seo/SeoHead';
+import NotFoundPage from '../seo/NotFoundPage';
 
 const KnowledgeGraphViewer = lazy(() => import('./KnowledgeGraphViewer'));
 const AnalyticsVisualizations = lazy(() => import('./AnalyticsVisualizations'));
@@ -22,6 +24,7 @@ const QueryLibraryView = lazy(() => import('./library/QueryLibraryView'));
 function QueryCenterView({ selectedEvidenceId, setSelectedEvidenceId }) {
   return (
     <div className="space-y-6 max-w-7xl mx-auto">
+      <h1 className="sr-only">Query Center — TolNyāya</h1>
       <section aria-label="Query and Search Section">
         <QueryInputCard />
       </section>
@@ -31,10 +34,6 @@ function QueryCenterView({ selectedEvidenceId, setSelectedEvidenceId }) {
           selectedEvidenceId={selectedEvidenceId}
           onSelectEvidence={setSelectedEvidenceId}
         />
-      </section>
-
-      <section aria-label="Retrieved Evidence Section">
-        <RetrievedEvidencePanel />
       </section>
     </div>
   );
@@ -82,6 +81,7 @@ export default function MainDashboard() {
         )}
 
         <WorkspaceBoundary key={pathname}>
+          <SeoHead />
           <Routes>
             <Route
               path="/"
@@ -107,6 +107,7 @@ export default function MainDashboard() {
               path="/knowledge-graph"
               element={
                 <div className="space-y-6">
+                  <h1 className="sr-only">Knowledge Graph Explorer — TolNyāya</h1>
                   <KnowledgeGraphViewer height="h-[680px] lg:h-[750px]" />
                   <KnowledgeGraphCard currentQuery={currentQuery} />
                 </div>
@@ -116,6 +117,7 @@ export default function MainDashboard() {
               path="/reasoning"
               element={
                 <div className="space-y-6">
+                  <h1 className="sr-only">Nyāya 5-Stage Reasoning Trace — TolNyāya</h1>
                   <ReasoningTracePipeline currentQuery={currentQuery} />
                   <PancavayavaCard
                     currentQuery={currentQuery}
@@ -133,6 +135,7 @@ export default function MainDashboard() {
               path="/evidence"
               element={
                 <div className="space-y-6">
+                  <h1 className="sr-only">Retrieved Canonical Evidence — TolNyāya</h1>
                   <RetrievedEvidencePanel />
                   <BottomSectionCards
                     selectedEvidenceId={selectedEvidenceId}
@@ -145,6 +148,7 @@ export default function MainDashboard() {
               path="/analytics"
               element={
                 <div className="space-y-6">
+                  <h1 className="sr-only">Analytics and Knowledge Graph Health — TolNyāya</h1>
                   <AnalyticsVisualizations />
                   <Card
                     title="Tolkāppiyam Epistemic Benchmark & Latency Analytics"
@@ -201,7 +205,7 @@ export default function MainDashboard() {
                 </div>
               }
             />
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </WorkspaceBoundary>
       </div>

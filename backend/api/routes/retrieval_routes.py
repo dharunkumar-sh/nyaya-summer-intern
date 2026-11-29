@@ -418,7 +418,8 @@ def get_retrieval_statistics():
 def trigger_indexing():
     """Triggers re-indexing of the classical Tamil corpus."""
     try:
-        stats = rag_engine.index_corpus()
+        from retrieval.rag_service import rebuild_corpus_index
+        stats = rebuild_corpus_index()
         return success_response(data=stats, message="Corpus re-indexing complete")
     except Exception as e:
         logger.error(f"Error re-indexing: {e}", exc_info=True)
